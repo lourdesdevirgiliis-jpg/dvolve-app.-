@@ -342,6 +342,76 @@
   .week-chip.today .wd{ color: var(--gold-light); }
   .week-chip.today .wn{ color:#F7F1E7; }
 
+  .week-chip .wdone{ height:6px; width:6px; border-radius:50%; background:transparent; margin:6px auto 0; }
+  .week-chip.did .wdone{ background:var(--gold); }
+  .week-chip.today.did .wdone{ background:var(--gold-light); }
+
+  /* ---- Racha y logros ---- */
+  .streak-card{
+    display:flex; flex-wrap:wrap; gap:22px 34px; align-items:center;
+    padding:24px 28px; border-radius:18px; margin-bottom:22px;
+    background:var(--espresso); color:#F7F1E7;
+  }
+  .streak-main{ display:flex; align-items:center; gap:18px; }
+  .streak-num{
+    font-family:var(--font-serif); font-size:3.4rem; line-height:1; color:var(--gold-light);
+    min-width:56px; text-align:center;
+  }
+  .streak-label b{ display:block; font-family:var(--font-serif); font-weight:500; font-size:1.2rem; }
+  .streak-label span{ display:block; font-size:0.8rem; opacity:0.78; margin-top:3px; max-width:230px; line-height:1.4; }
+  .streak-week{ flex:1 1 220px; min-width:200px; }
+  .streak-week-top{ display:flex; justify-content:space-between; font-size:0.8rem; opacity:0.9; margin-bottom:8px; }
+  .streak-bar{ height:9px; border-radius:999px; background:rgba(247,241,231,0.18); overflow:hidden; }
+  .streak-bar span{ display:block; height:100%; width:0; border-radius:999px; background:var(--gold-light); transition:width .5s ease; }
+  .streak-next{ font-size:0.76rem; opacity:0.72; margin-top:9px; }
+  .ach-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:14px; margin-top:16px; }
+  .fu-nav{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:14px 0; }
+  .fu-nav b{ font-family:var(--font-serif); font-size:1.2rem; color:var(--espresso); font-weight:500; min-width:150px; text-align:center; }
+  .fu-btn{ border:1px solid var(--hairline); background:var(--card); border-radius:999px; padding:7px 15px; font:inherit; font-size:0.82rem; color:var(--espresso); cursor:pointer; }
+  .fu-btn:disabled{ opacity:0.4; cursor:default; }
+  .fu-table{ width:100%; border-collapse:collapse; font-size:0.88rem; }
+  .fu-table th{ text-align:left; font-weight:500; font-size:0.74rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-soft); padding:8px 10px; border-bottom:1px solid var(--hairline); }
+  .fu-table td{ padding:11px 10px; border-bottom:1px solid var(--hairline); color:var(--ink); }
+  .fu-table tr.fu-row{ cursor:pointer; }
+  .fu-table tr.fu-row:hover td{ background:rgba(176,141,87,0.08); }
+  .fu-table tr.fu-sel td{ background:rgba(176,141,87,0.16); }
+  .fu-quiet{ color:#9a4a5c; font-size:0.78rem; }
+  .fu-day{ border:1px solid var(--hairline); border-radius:14px; padding:12px 16px; margin-bottom:10px; background:var(--card); }
+  .fu-day h4{ font-family:var(--font-serif); font-weight:500; font-size:1.05rem; color:var(--espresso); margin:0 0 6px; }
+  .fu-day h4 span{ font-family:inherit; font-size:0.78rem; color:var(--ink-soft); margin-left:6px; }
+  .fu-day ul{ list-style:none; margin:0; padding:0; }
+  .fu-day li{ font-size:0.88rem; color:var(--ink); padding:3px 0; }
+  .fu-day.empty{ opacity:0.55; }
+  .fu-day.empty p{ margin:0; font-size:0.82rem; color:var(--ink-soft); }
+  .wk-tabs{ display:flex; gap:8px; margin:14px 0 4px; }
+  .wk-tab{ border:1px solid var(--hairline); background:transparent; border-radius:999px; padding:7px 16px; font:inherit; font-size:0.82rem; color:var(--ink-soft); cursor:pointer; }
+  .wk-tab.active{ background:var(--espresso); color:var(--gold-light); border-color:var(--espresso); }
+  .wk-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:12px; margin:16px 0; }
+  .wk-stat{ border:1px solid var(--hairline); border-radius:14px; padding:16px 10px; text-align:center; background:var(--card); }
+  .wk-stat b{ display:block; font-family:var(--font-serif); font-size:2rem; color:var(--espresso); font-weight:500; line-height:1.1; }
+  .wk-stat span{ font-size:0.76rem; color:var(--ink-soft); }
+  .wk-msg{ font-family:var(--font-serif); font-style:italic; font-size:1.15rem; color:var(--espresso); line-height:1.4; margin:8px 0 16px; }
+  .wk-actions{ display:flex; flex-wrap:wrap; gap:14px; align-items:center; }
+  .wk-btn{ background:var(--espresso); color:var(--gold-light); border:none; border-radius:999px; padding:12px 22px; font:inherit; font-size:0.9rem; cursor:pointer; }
+  .wk-btn:disabled{ opacity:0.6; }
+  .wk-opt{ font-size:0.82rem; color:var(--ink-soft); display:flex; align-items:center; gap:6px; }
+  .streak-link{ background:none; border:none; color:var(--gold-light); text-decoration:underline; font:inherit; font-size:0.78rem; cursor:pointer; padding:0; margin-top:8px; }
+  .ach-group-title{ font-family:var(--font-serif); font-size:1.1rem; color:var(--espresso); margin:26px 0 0; }
+  .ach-group-title span{ font-family:var(--font-sans, inherit); font-size:0.75rem; color:var(--ink-soft); margin-left:6px; }
+  .ach-badge{
+    border:1px solid var(--hairline); border-radius:14px; padding:16px 10px 14px; text-align:center;
+    background:var(--card);
+  }
+  .ach-badge .ach-ico{
+    width:46px; height:46px; margin:0 auto 10px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-size:1.3rem;
+    background:var(--espresso); color:var(--gold-light);
+  }
+  .ach-badge .ach-name{ font-family:var(--font-serif); font-size:0.98rem; color:var(--espresso); line-height:1.2; }
+  .ach-badge .ach-desc{ font-size:0.72rem; color:var(--ink-soft); margin-top:4px; line-height:1.35; }
+  .ach-badge.locked{ opacity:0.5; }
+  .ach-badge.locked .ach-ico{ background:var(--hairline); color:var(--ink-soft); filter:grayscale(1); }
+
   .section-heading{ margin-bottom:18px; }
 
   /* ---- Foto del día: tarjeta + overlays ---- */
@@ -1158,6 +1228,29 @@
     font-size:0.85rem; margin:0 14px 8px 0; cursor:pointer;
   }
   .video-assign-item input{ cursor:pointer; }
+  .video-assign-tools{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px; }
+  .video-assign-tools input[type="text"]{
+    flex:1 1 160px; min-width:0; padding:7px 12px; font-family:inherit; font-size:0.82rem;
+    border:1px solid var(--hairline); border-radius:999px; background:var(--cream); color:var(--ink);
+  }
+  .video-assign-link{
+    font-size:0.76rem; color:var(--gold); cursor:pointer; text-decoration:underline; background:none; border:none; font-family:inherit; padding:2px 4px;
+  }
+  .video-assign-count{ font-size:0.76rem; color:var(--ink-soft); margin-left:auto; }
+  .video-assign-list{ max-height:230px; overflow:auto; }
+  .video-pdf{ margin-top:14px; padding-top:14px; border-top:1px dashed var(--hairline); }
+  .video-pdf-label{ font-size:0.78rem; color:var(--ink-soft); margin-bottom:8px; }
+  .video-pdf-open{
+    display:inline-flex; align-items:center; gap:8px; padding:11px 20px; border-radius:999px;
+    background:var(--espresso); color:var(--cream) !important; font-size:0.86rem; text-decoration:none; cursor:pointer;
+  }
+  .video-pdf-edit{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:10px; }
+  .video-pdf-btn{
+    border:1px dashed var(--gold); color:var(--gold); background:transparent; border-radius:999px;
+    padding:8px 16px; font-size:0.8rem; font-family:inherit; cursor:pointer;
+  }
+  .video-pdf-name{ font-size:0.78rem; color:var(--ink-soft); }
+  body.viewer-mode .video-pdf-edit, body.viewer-mode .exercise-yt-label{ display:none !important; }
 
   .podcast-item{
     display:flex; justify-content:space-between; align-items:center;
@@ -1328,6 +1421,19 @@
       </div>
 
       <div class="week-strip" id="week-strip"></div>
+
+      <div class="streak-card" id="streak-card" style="display:none">
+        <div class="streak-main">
+          <div class="streak-num" id="streak-num">0</div>
+          <div class="streak-label"><b id="streak-unit">semanas seguidas</b><span id="streak-msg"></span></div>
+        </div>
+        <div class="streak-week">
+          <div class="streak-week-top"><span>Esta semana</span><b id="streak-week-count">0 de 3</b></div>
+          <div class="streak-bar"><span id="streak-bar-fill"></span></div>
+          <div class="streak-next" id="streak-next"></div>
+          <button class="streak-link" id="streak-summary-link" type="button">Ver mi resumen semanal →</button>
+        </div>
+      </div>
 
       <div class="photo-card" id="photo-card-btn">
         <span class="photo-card-icon">
@@ -1567,6 +1673,12 @@
         <p class="exercise-desc" id="recipe-detail-steps" contenteditable="true">Describí acá el paso a paso de la receta.</p>
       </div>
 
+      <div class="panel" id="recipe-made-panel" style="display:none">
+        <h2>¿La cocinaste?</h2>
+        <p class="panel-sub" id="recipe-made-sub">Marcala y queda en tu registro de logros.</p>
+        <button class="add-exercise-btn" id="recipe-made-btn" type="button">🍳 ¡La hice hoy!</button>
+      </div>
+
       <div class="panel">
         <h2>Ocasiones</h2>
         <p class="panel-sub">Para qué ocasiones es buena esta receta.</p>
@@ -1647,6 +1759,27 @@
         <div class="stat"><div class="num" id="stat-week">-1.2 kg</div><div class="label" data-tkey="stat-label-4" contenteditable="true">Esta semana</div></div>
       </div>
 
+      <div class="panel" id="weekly-panel" style="display:none">
+        <h2>Tu resumen semanal</h2>
+        <p class="panel-sub" id="wk-range"></p>
+        <div class="wk-tabs">
+          <button class="wk-tab active" type="button" data-off="0">Esta semana</button>
+          <button class="wk-tab" type="button" data-off="1">Semana pasada</button>
+        </div>
+        <div class="wk-grid" id="wk-grid"></div>
+        <p class="wk-msg" id="wk-msg"></p>
+        <div class="wk-actions">
+          <button class="wk-btn" id="wk-share-btn" type="button">📤 Compartir</button>
+          <button class="wk-btn" id="wk-download-btn" type="button">⬇️ Descargar imagen</button>
+        </div>
+      </div>
+
+      <div class="panel" id="achievements-panel" style="display:none">
+        <h2>Tus logros</h2>
+        <p class="panel-sub" id="ach-sub">Se desbloquean solos a medida que entrenás y te registrás.</p>
+        <div id="ach-grid"></div>
+      </div>
+
       <div class="panel">
         <h2 data-tkey="chart-heading" contenteditable="true">Evolución de peso</h2>
         <p class="panel-sub" data-tkey="chart-sub" contenteditable="true">Últimas semanas · los datos se guardan de verdad</p>
@@ -1687,10 +1820,30 @@
       <div class="admin-tabs">
         <button class="admin-tab active" data-admin="usuarios">Usuarios</button>
         <button class="admin-tab" data-admin="datos">Datos de alumnas</button>
+        <button class="admin-tab" data-admin="seguimiento">Seguimiento</button>
         <button class="admin-tab" data-admin="nutricion">Nutrición</button>
         <button class="admin-tab" data-admin="marca">Marca</button>
         <button class="admin-tab" data-admin="contenido">Entrenamientos</button>
         <button class="admin-tab" data-admin="multimedia">Multimedia</button>
+      </div>
+
+      <div class="admin-panel" id="admin-seguimiento">
+        <div class="panel">
+          <h2>Seguimiento semanal</h2>
+          <p class="panel-sub">Todo lo que cada alumna registra en la app, semana por semana. Tocá una alumna para ver el detalle día por día.</p>
+          <div class="fu-nav">
+            <button class="fu-btn" id="fu-prev" type="button">← Semana anterior</button>
+            <b id="fu-range">—</b>
+            <button class="fu-btn" id="fu-next" type="button">Semana siguiente →</button>
+            <button class="fu-btn" id="fu-refresh" type="button">↻ Actualizar</button>
+          </div>
+          <div id="fu-summary"><p class="panel-sub">Cargando…</p></div>
+        </div>
+        <div class="panel" id="fu-detail-panel" style="display:none">
+          <h2 id="fu-detail-title">Detalle</h2>
+          <p class="panel-sub" id="fu-detail-sub"></p>
+          <div id="fu-detail"></div>
+        </div>
       </div>
 
       <div class="admin-panel active" id="admin-usuarios">
@@ -2678,6 +2831,7 @@
       sections.forEach(s => s.classList.toggle('active', s.id === target));
       document.querySelector('.main').scrollTo(0,0);
       if(target === 'progreso'){ drawChart(); }
+      if(target === 'coaching' && currentRole === 'coach'){ studentsFetchedAt = 0; renderCoachingMonths(); }
     });
   });
 
@@ -2696,6 +2850,114 @@
       adminPanels.forEach(p => { p.style.display = (p.id === target) ? 'block' : 'none'; });
     });
   });
+
+
+  // ---- Seguimiento (coach): todo lo que registró cada alumna, semana por semana ----
+  let fuActivity = [];       // [{user_id, day, kind, ref}]
+  let fuOffset = 0;          // 0 = esta semana, 1 = anterior...
+  let fuSelected = null;     // id de alumna elegida
+  const FU_MAX_WEEKS = 16;
+  const FU_DAYNAMES = ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+
+  async function loadFollowup(){
+    const box = document.getElementById('fu-summary');
+    if(box) box.innerHTML = '<p class="panel-sub">Cargando…</p>';
+    if(!cachedRealStudents.length) await fetchRealStudents();
+    const since = new Date(); since.setDate(since.getDate() - FU_MAX_WEEKS * 7 - 7);
+    const all = [];
+    try{
+      for(let page = 0; page < 8; page++){
+        const { data, error } = await sb.from('student_activity').select('user_id,day,kind,ref')
+          .gte('day', localDateStr(since)).order('day', { ascending:false }).range(page*1000, page*1000 + 999);
+        if(error){
+          if(box) box.innerHTML = '<p class="panel-sub">⚠️ No se pudo cargar el seguimiento. ¿Corriste el archivo 5-RACHAS.sql en Supabase?</p>';
+          return;
+        }
+        all.push(...(data || []));
+        if(!data || data.length < 1000) break;
+      }
+    }catch(err){
+      if(box) box.innerHTML = '<p class="panel-sub">⚠️ No se pudo cargar el seguimiento. Revisá tu conexión.</p>';
+      return;
+    }
+    fuActivity = all;
+    renderFollowup();
+  }
+
+  function fuWeekRange(){
+    const start = mondayOf(new Date()); start.setDate(start.getDate() - 7 * fuOffset);
+    const end = new Date(start); end.setDate(end.getDate() + 6);
+    return { start, end, a: localDateStr(start), b: localDateStr(end) };
+  }
+  function fuAgo(dayStr){
+    if(!dayStr) return 'Todavía sin actividad';
+    const diff = Math.round((parseLocalDate(localDateStr()) - parseLocalDate(dayStr)) / 86400000);
+    if(diff <= 0) return 'Hoy';
+    if(diff === 1) return 'Ayer';
+    return 'Hace ' + diff + ' días';
+  }
+  function fuLine(a){
+    const ref = a.ref || '';
+    if(a.kind === 'entreno') return '💪 Completó su entrenamiento' + (ref ? ' · ' + escapeHtml(ref) : '');
+    if(a.kind === 'receta'){ const t = ref.indexOf(':') > -1 ? ref.slice(ref.indexOf(':') + 1) : ref; return '🍳 Cocinó: ' + escapeHtml(t); }
+    if(a.kind === 'registro') return '📝 Se registró (cómo se siente)';
+    if(a.kind === 'comentario') return '💬 Te dejó un comentario' + (ref ? ' en ' + escapeHtml(ref.split(':')[0]) : '');
+    return '✔️ ' + escapeHtml(a.kind);
+  }
+
+  function renderFollowup(){
+    const wr = fuWeekRange();
+    const rangeEl = document.getElementById('fu-range');
+    const fmt = d => d.getDate() + '/' + (d.getMonth()+1);
+    rangeEl.textContent = (fuOffset === 0 ? 'Esta semana · ' : '') + fmt(wr.start) + ' al ' + fmt(wr.end);
+    document.getElementById('fu-prev').disabled = fuOffset >= FU_MAX_WEEKS;
+    document.getElementById('fu-next').disabled = fuOffset <= 0;
+
+    const box = document.getElementById('fu-summary');
+    if(!cachedRealStudents.length){ box.innerHTML = '<p class="panel-sub">Todavía no hay alumnas con cuenta.</p>'; return; }
+    const rows = cachedRealStudents.map(st => {
+      const mine = fuActivity.filter(a => a.user_id === st.id);
+      const inW = mine.filter(a => a.day >= wr.a && a.day <= wr.b);
+      const trained = new Set(inW.filter(a => a.kind === 'entreno').map(a => a.day)).size;
+      const cooked = new Set(inW.filter(a => a.kind === 'receta').map(a => a.day + '|' + a.ref)).size;
+      const logs = new Set(inW.filter(a => a.kind === 'registro').map(a => a.day)).size;
+      const last = mine.reduce((m, a) => (a.day > m ? a.day : m), '');
+      const quiet = !last || (parseLocalDate(localDateStr()) - parseLocalDate(last)) / 86400000 >= 7;
+      return { st, trained, cooked, logs, last, quiet, total: inW.length };
+    });
+    box.innerHTML = '<div style="overflow-x:auto"><table class="fu-table"><thead><tr><th>Alumna</th><th>Días en movimiento</th><th>Recetas</th><th>Registros</th><th>Última actividad</th></tr></thead><tbody>' +
+      rows.map(r => '<tr class="fu-row ' + (fuSelected === r.st.id ? 'fu-sel' : '') + '" data-id="' + r.st.id + '"><td><b>' + escapeHtml(r.st.name || r.st.email) + '</b></td><td>' + r.trained + '</td><td>' + r.cooked + '</td><td>' + r.logs + '</td><td>' + fuAgo(r.last) + (r.quiet ? ' <span class="fu-quiet">· hace rato no aparece</span>' : '') + '</td></tr>').join('') +
+      '</tbody></table></div>';
+    box.querySelectorAll('.fu-row').forEach(tr => tr.addEventListener('click', () => { fuSelected = tr.dataset.id; renderFollowup(); }));
+    renderFollowupDetail();
+  }
+
+  function renderFollowupDetail(){
+    const panel = document.getElementById('fu-detail-panel');
+    const st = cachedRealStudents.find(x => x.id === fuSelected);
+    if(!st){ panel.style.display = 'none'; return; }
+    panel.style.display = '';
+    const wr = fuWeekRange();
+    document.getElementById('fu-detail-title').textContent = st.name || st.email;
+    document.getElementById('fu-detail-sub').textContent = 'Semana del ' + wr.start.getDate() + '/' + (wr.start.getMonth()+1) + ' al ' + wr.end.getDate() + '/' + (wr.end.getMonth()+1);
+    const mine = fuActivity.filter(a => a.user_id === st.id && a.day >= wr.a && a.day <= wr.b);
+    let html = '';
+    for(let i = 0; i < 7; i++){
+      const d = new Date(wr.start); d.setDate(d.getDate() + i);
+      const ds = localDateStr(d);
+      const items = mine.filter(a => a.day === ds);
+      const head = '<h4>' + FU_DAYNAMES[i] + '<span>' + d.getDate() + '/' + (d.getMonth()+1) + '</span></h4>';
+      html += items.length
+        ? '<div class="fu-day">' + head + '<ul>' + items.map(a => '<li>' + fuLine(a) + '</li>').join('') + '</ul></div>'
+        : '<div class="fu-day empty">' + head + '<p>Sin registros</p></div>';
+    }
+    document.getElementById('fu-detail').innerHTML = html;
+  }
+
+  document.getElementById('fu-prev').addEventListener('click', () => { if(fuOffset < FU_MAX_WEEKS){ fuOffset++; renderFollowup(); } });
+  document.getElementById('fu-next').addEventListener('click', () => { if(fuOffset > 0){ fuOffset--; renderFollowup(); } });
+  document.getElementById('fu-refresh').addEventListener('click', () => { studentsFetchedAt = 0; cachedRealStudents = []; loadFollowup(); });
+  document.querySelector('.admin-tab[data-admin="seguimiento"]').addEventListener('click', () => { fuOffset = 0; loadFollowup(); });
 
   // ---- Progress chart (hand-drawn canvas line chart, real stored data) ----
   function drawChart(){
@@ -3005,7 +3267,8 @@
       const isToday = d.toDateString() === now.toDateString();
       const chip = document.createElement('div');
       chip.className = 'week-chip' + (isToday ? ' today' : '');
-      chip.innerHTML = `<div class="wd">${dayNames[d.getDay()]}</div><div class="wn">${d.getDate()}</div>`;
+      chip.dataset.date = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+      chip.innerHTML = `<div class="wd">${dayNames[d.getDay()]}</div><div class="wn">${d.getDate()}</div><div class="wdone"></div>`;
       strip.appendChild(chip);
     }
   }
@@ -3417,6 +3680,7 @@
         return;
       }
       showAppNotice('Registro guardado ✓', true);
+      logActivity('registro', true);
     }catch(err){
       console.error('No se pudo guardar el registro', err);
       showAppNotice('⚠️ No se pudo guardar tu registro. Revisá tu conexión.', false);
@@ -3480,6 +3744,8 @@
       document.getElementById('new-user-password').value = '';
       renderRealUsersTable();
       refreshStudentSelects();
+      studentsFetchedAt = 0;
+      renderCoachingMonths();
     }catch(err){
       statusEl.style.color = '#A8446E';
       statusEl.textContent = 'Error inesperado: ' + err.message;
@@ -4102,6 +4368,410 @@
     return card;
   }
 
+
+  // ---- Racha semanal y logros (tabla student_activity, ver 5-RACHAS.sql) ----
+  let myActivity = [];   // [{ day:'2026-12-11', kind:'entreno' | 'registro' }]
+  let activityTableOk = true;
+
+  function pad2(n){ return String(n).padStart(2,'0'); }
+  function localDateStr(d){
+    d = d || new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate());
+  }
+  function mondayOf(d){
+    const m = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    m.setDate(m.getDate() - ((m.getDay() + 6) % 7));
+    return m;
+  }
+  function parseLocalDate(str){
+    const p = str.split('-').map(Number);
+    return new Date(p[0], p[1]-1, p[2]);
+  }
+  function thisWeekStartTs(){ return mondayOf(new Date()).getTime(); }
+
+  const ACH_GROUPS = { entreno:'💪 Entrenamiento', semanas:'🔥 Constancia', receta:'🍳 Recetas', registro:'📝 Registros' };
+  const ACHIEVEMENTS = [
+    { g:'entreno', id:'s1',   ico:'🌱', name:'Primer paso',        desc:'Completaste tu primer entrenamiento', test:s => s.sessions >= 1 },
+    { g:'entreno', id:'s5',   ico:'💪', name:'5 entrenamientos',   desc:'Cinco días en los que te mostraste', test:s => s.sessions >= 5 },
+    { g:'entreno', id:'s10',  ico:'✨', name:'10 entrenamientos',  desc:'Ya es un hábito que se está armando', test:s => s.sessions >= 10 },
+    { g:'entreno', id:'s25',  ico:'🏅', name:'25 entrenamientos',  desc:'Veinticinco veces elegiste cuidarte', test:s => s.sessions >= 25 },
+    { g:'entreno', id:'s50',  ico:'🏆', name:'50 entrenamientos',  desc:'Medio centenar. Mirá hasta dónde llegaste', test:s => s.sessions >= 50 },
+    { g:'entreno', id:'s100', ico:'👑', name:'100 entrenamientos', desc:'Cien. Sos constancia pura', test:s => s.sessions >= 100 },
+    { g:'entreno', id:'back', ico:'🔄', name:'Volviste',           desc:'Retomaste después de una pausa. Volver también es avanzar', test:s => s.comeback },
+    { g:'entreno', id:'both', ico:'⚡', name:'Cuerpo y cocina',    desc:'El mismo día entrenaste y cocinaste una receta', test:s => s.bothSameDay },
+    { g:'semanas', id:'w1',   ico:'🔥', name:'Primera semana completa', desc:'Cumpliste todos los entrenamientos de una semana', test:s => s.best >= 1 },
+    { g:'semanas', id:'w2',   ico:'🔥', name:'Racha de 2 semanas', desc:'Dos semanas seguidas cumpliendo tu plan', test:s => s.best >= 2 },
+    { g:'semanas', id:'w4',   ico:'🌟', name:'Racha de 4 semanas', desc:'Un mes entero sosteniéndote', test:s => s.best >= 4 },
+    { g:'semanas', id:'w8',   ico:'💎', name:'Racha de 8 semanas', desc:'Dos meses de constancia', test:s => s.best >= 8 },
+    { g:'semanas', id:'w12',  ico:'🌙', name:'Racha de 12 semanas', desc:'Tres meses. Esto ya es parte de vos', test:s => s.best >= 12 },
+    { g:'receta',  id:'c1',   ico:'🍳', name:'Primera receta',     desc:'Cocinaste tu primera receta de DVOLVE', test:s => s.cooked >= 1 },
+    { g:'receta',  id:'c5',   ico:'🥗', name:'5 recetas cocinadas', desc:'Cinco veces elegiste nutrirte con intención', test:s => s.cooked >= 5 },
+    { g:'receta',  id:'c10',  ico:'👩‍🍳', name:'10 recetas cocinadas', desc:'Ya cocinar es parte de tu semana', test:s => s.cooked >= 10 },
+    { g:'receta',  id:'c25',  ico:'🍽️', name:'25 recetas cocinadas', desc:'Tu cocina es tu aliada', test:s => s.cooked >= 25 },
+    { g:'receta',  id:'d3',   ico:'🧭', name:'Exploradora',        desc:'Probaste 3 recetas distintas', test:s => s.distinct >= 3 },
+    { g:'receta',  id:'d10',  ico:'🌈', name:'Recetario en marcha', desc:'Probaste 10 recetas distintas', test:s => s.distinct >= 10 },
+    { g:'receta',  id:'all',  ico:'🎯', name:'Cocina completa',    desc:'Cocinaste algo dulce, un almuerzo, una bebida y una merienda', test:s => s.catsDone >= 4 },
+    { g:'receta',  id:'fav',  ico:'❤️', name:'Tu favorita',        desc:'Repetiste la misma receta 3 veces', test:s => s.maxRepeat >= 3 },
+    { g:'receta',  id:'kw',   ico:'🛒', name:'Semana en la cocina', desc:'Cocinaste en 3 días distintos de la misma semana', test:s => s.cookWeek >= 3 },
+    { g:'receta',  id:'occ',  ico:'🎉', name:'Preparada para la ocasión', desc:'Cocinaste una receta pensada para una ocasión especial', test:s => s.occasionCooked },
+    { g:'receta',  id:'ca3',  ico:'🍰', name:'Dulces con equilibrio', desc:'Cocinaste 3 recetas dulces', test:s => s.byCat.dulces >= 3 },
+    { g:'receta',  id:'cb3',  ico:'🥤', name:'Hidratación creativa', desc:'Preparaste 3 bebidas', test:s => s.byCat.bebidas >= 3 },
+    { g:'receta',  id:'cm3',  ico:'🥪', name:'Meriendas pensadas',  desc:'Cocinaste 3 meriendas', test:s => s.byCat.meriendas >= 3 },
+    { g:'receta',  id:'cz3',  ico:'🍲', name:'Almuerzos caseros',   desc:'Cocinaste 3 almuerzos', test:s => s.byCat.almuerzos >= 3 },
+    { g:'registro', id:'r1',  ico:'📝', name:'Te registraste',     desc:'Anotaste cómo te sentís por primera vez', test:s => s.logs >= 1 },
+    { g:'registro', id:'r7',  ico:'📔', name:'7 registros',        desc:'Siete veces te escuchaste y lo anotaste', test:s => s.logs >= 7 },
+    { g:'registro', id:'r20', ico:'📚', name:'20 registros',       desc:'Seguirte de cerca es conocerte mejor', test:s => s.logs >= 20 }
+  ];
+
+  function assignedWeekGoal(){
+    let n = 0;
+    try{
+      const week = (myRoutine && myRoutine.week) || {};
+      Object.keys(week).forEach(d => {
+        const a = week[d];
+        if(a && ((a.exercises && a.exercises.length) || a.templateName)) n++;
+      });
+    }catch(e){ n = 0; }
+    return n > 0 ? n : 3;
+  }
+
+  function computeActivityStats(){
+    const goal = assignedWeekGoal();
+    const trainDays = new Set(myActivity.filter(a => a.kind === 'entreno').map(a => a.day));
+    const logDays = new Set(myActivity.filter(a => a.kind === 'registro').map(a => a.day));
+    const perWeek = {};
+    trainDays.forEach(day => {
+      const k = localDateStr(mondayOf(parseLocalDate(day)));
+      perWeek[k] = (perWeek[k] || 0) + 1;
+    });
+    const today = new Date();
+    const curKey = localDateStr(mondayOf(today));
+    const curCount = perWeek[curKey] || 0;
+    const curDone = curCount >= goal;
+
+    // Racha actual: semanas anteriores seguidas que llegaron a la meta + la actual si ya llegó
+    let streak = 0;
+    let cursor = mondayOf(today);
+    cursor.setDate(cursor.getDate() - 7);
+    for(let i = 0; i < 104; i++){
+      if((perWeek[localDateStr(cursor)] || 0) >= goal){ streak++; cursor.setDate(cursor.getDate() - 7); }
+      else break;
+    }
+    if(curDone) streak++;
+
+    // Mejor racha de toda la historia
+    const keys = Object.keys(perWeek).sort();
+    let best = 0, run = 0, prev = null;
+    keys.forEach(k => {
+      if(perWeek[k] >= goal){
+        if(prev){
+          const exp = parseLocalDate(prev); exp.setDate(exp.getDate() + 7);
+          run = (localDateStr(exp) === k) ? run + 1 : 1;
+        } else run = 1;
+        prev = k;
+        if(run > best) best = run;
+      } else { prev = null; run = 0; }
+    });
+
+    // Recetas cocinadas (kind 'receta', ref = 'categoria:titulo')
+    const cookRows = myActivity.filter(a => a.kind === 'receta');
+    const cookKeys = new Set(cookRows.map(a => a.day + '|' + (a.ref || '')));
+    const refCount = {}, byCat = { dulces:0, almuerzos:0, bebidas:0, meriendas:0 }, cookDays = new Set(), cookPerWeek = {};
+    let occasionCooked = false;
+    cookKeys.forEach(k => {
+      const day = k.split('|')[0], ref = k.split('|').slice(1).join('|');
+      refCount[ref] = (refCount[ref] || 0) + 1;
+      cookDays.add(day);
+      const cat = ref.split(':')[0];
+      if(byCat[cat] !== undefined) byCat[cat]++;
+      try{
+        const title = ref.slice(cat.length + 1);
+        const rec = ((STATE.recipeBook || {})[cat] || []).find(r => r.title === title);
+        if(rec && Array.isArray(rec.occasions) && rec.occasions.length) occasionCooked = true;
+      }catch(e){}
+    });
+    cookDays.forEach(day => {
+      const k = localDateStr(mondayOf(parseLocalDate(day)));
+      cookPerWeek[k] = (cookPerWeek[k] || 0) + 1;
+    });
+    const sortedTrain = Array.from(trainDays).sort();
+    let comeback = false;
+    for(let i = 1; i < sortedTrain.length; i++){
+      const gap = (parseLocalDate(sortedTrain[i]) - parseLocalDate(sortedTrain[i-1])) / 86400000;
+      if(gap >= 8){ comeback = true; break; }
+    }
+    let bothSameDay = false;
+    trainDays.forEach(d => { if(cookDays.has(d)) bothSameDay = true; });
+
+    return {
+      goal, sessions: trainDays.size, logs: logDays.size, curCount, curDone, streak, best, trainDays, logDays,
+      cooked: cookKeys.size, distinct: Object.keys(refCount).length,
+      maxRepeat: Object.keys(refCount).reduce((m,k) => Math.max(m, refCount[k]), 0),
+      byCat, catsDone: Object.keys(byCat).filter(c => byCat[c] > 0).length,
+      cookWeek: Object.keys(cookPerWeek).reduce((m,k) => Math.max(m, cookPerWeek[k]), 0),
+      occasionCooked, comeback, bothSameDay, cookDays
+    };
+  }
+
+  async function loadMyActivity(){
+    if(!currentUser || currentRole === 'coach') return;
+    try{
+      const since = new Date(); since.setDate(since.getDate() - 800);
+      const { data, error } = await sb.from('student_activity').select('day,kind,ref').eq('user_id', currentUser.id).gte('day', localDateStr(since));
+      if(error){ activityTableOk = false; console.warn('student_activity no disponible todavía:', error.message); myActivity = []; }
+      else { activityTableOk = true; myActivity = data || []; }
+    }catch(err){ activityTableOk = false; myActivity = []; }
+    renderStreak(true);
+    if(typeof renderRecipeMadeButton === 'function') renderRecipeMadeButton();
+  }
+
+  async function logActivity(kind, on, ref){
+    ref = ref || '';
+    const anyRef = (!on && kind === 'entreno');
+    if(!currentUser || currentRole === 'coach' || !activityTableOk) return;
+    const day = localDateStr();
+    try{
+      if(on){
+        const { error } = await sb.from('student_activity').upsert({ user_id: currentUser.id, day, kind, ref }, { onConflict: 'user_id,day,kind,ref' });
+        if(error){ console.warn('No se pudo guardar la actividad:', error.message); return; }
+        if(!myActivity.some(a => a.day === day && a.kind === kind && (a.ref||'') === ref)) myActivity.push({ day, kind, ref });
+      } else {
+        let q = sb.from('student_activity').delete().eq('user_id', currentUser.id).eq('day', day).eq('kind', kind);
+        if(!anyRef) q = q.eq('ref', ref);
+        const { error } = await q;
+        // (si no es entrenamiento, se borra solo esa receta / ese ítem)
+        // (entrenamiento: se borra sin importar el nombre de rutina)
+        if(error){ console.warn('No se pudo quitar la actividad:', error.message); return; }
+        myActivity = myActivity.filter(a => !(a.day === day && a.kind === kind && (anyRef || (a.ref||'') === ref)));
+      }
+    }catch(err){ console.warn('Actividad:', err); return; }
+    renderStreak(false);
+  }
+
+
+  // ---- Resumen semanal (con imagen para compartir) ----
+  let weeklyOffset = 0;
+  const WEEKLY_LOGO = 'data:image/png;base64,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';
+  const WEEKLY_PHRASE = 'Lo que buscás afuera, primero tiene que habitar adentro';
+  function weekData(offset){
+    const start = mondayOf(new Date()); start.setDate(start.getDate() - 7 * offset);
+    const end = new Date(start); end.setDate(end.getDate() + 6);
+    const a = localDateStr(start), b = localDateStr(end);
+    const inW = d => d >= a && d <= b;
+    const st = computeActivityStats();
+    const trained = new Set(myActivity.filter(x => x.kind === 'entreno' && inW(x.day)).map(x => x.day)).size;
+    const cooked = new Set(myActivity.filter(x => x.kind === 'receta' && inW(x.day)).map(x => x.day + '|' + x.ref)).size;
+    const logs = new Set(myActivity.filter(x => x.kind === 'registro' && inW(x.day)).map(x => x.day)).size;
+    const activeDays = new Set(myActivity.filter(x => inW(x.day)).map(x => x.day)).size;
+    const badges = ACHIEVEMENTS.filter(a => a.test(st)).length;
+    const fmt = d => d.getDate() + '/' + (d.getMonth()+1);
+    return { offset, trained, goal: st.goal, cooked, logs, activeDays, badges, streak: st.streak, range: fmt(start) + ' al ' + fmt(end) };
+  }
+  function weekItems(w){
+    return [
+      [w.trained + '/' + w.goal, 'días en movimiento'],
+      [String(w.cooked), w.cooked === 1 ? 'receta cocinada' : 'recetas cocinadas'],
+      [String(w.streak), w.streak === 1 ? 'semana de racha' : 'semanas de racha'],
+      [String(w.logs), w.logs === 1 ? 'registro' : 'registros'],
+      [String(w.badges), w.badges === 1 ? 'logro ganado' : 'logros ganados']
+    ];
+  }
+  function weekMessage(w){
+    if(w.trained >= w.goal) return 'Cumpliste tu semana. Esto es constancia, y se nota.';
+    if(w.trained > 0) return w.offset === 0 ? 'Vas en camino. Lo que hiciste ya cuenta.' : 'Hiciste ' + w.trained + ' de ' + w.goal + ' y eso cuenta. Esta semana seguís vos.';
+    return w.offset === 0 ? 'La semana recién arranca. Un paso chiquito alcanza para empezar.' : 'Fue una semana distinta, y está bien. Lo importante es volver.';
+  }
+  function renderWeekly(){
+    const panel = document.getElementById('weekly-panel');
+    if(!panel) return;
+    if(currentRole === 'coach' || !currentUser || !activityTableOk){ panel.style.display = 'none'; return; }
+    panel.style.display = '';
+    const w = weekData(weeklyOffset);
+    document.getElementById('wk-range').textContent = 'Semana del ' + w.range;
+    document.getElementById('wk-grid').innerHTML = weekItems(w).map(it => '<div class="wk-stat"><b>' + it[0] + '</b><span>' + it[1] + '</span></div>').join('');
+    document.getElementById('wk-msg').textContent = weekMessage(w);
+    document.querySelectorAll('.wk-tab').forEach(t => t.classList.toggle('active', Number(t.dataset.off) === weeklyOffset));
+  }
+  function wrapText(ctx, text, x, y, maxW, lh){
+    const words = text.split(' '); let line = '';
+    words.forEach(word => {
+      const test = line ? line + ' ' + word : word;
+      if(ctx.measureText(test).width > maxW && line){ ctx.fillText(line, x, y); line = word; y += lh; }
+      else line = test;
+    });
+    if(line){ ctx.fillText(line, x, y); y += lh; }
+    return y;
+  }
+  async function buildWeeklyImage(w, withWeight){
+    try{ await document.fonts.ready; }catch(e){}
+    const c = document.createElement('canvas'); c.width = 1080; c.height = 1350;
+    const g = c.getContext('2d');
+    const serif = "'Cormorant Garamond', Georgia, serif", sans = "'Poppins', 'Helvetica Neue', Arial, sans-serif";
+    const grad = g.createLinearGradient(0, 0, 0, 1350); grad.addColorStop(0, '#3B2A38'); grad.addColorStop(1, '#221B16');
+    g.fillStyle = grad; g.fillRect(0, 0, 1080, 1350);
+    g.strokeStyle = 'rgba(205,184,140,0.28)'; g.lineWidth = 2; g.setLineDash([10, 14]);
+    g.beginPath(); g.arc(1010, 120, 260, 0, Math.PI*2); g.stroke();
+    g.beginPath(); g.arc(70, 1250, 200, 0, Math.PI*2); g.stroke(); g.setLineDash([]);
+    g.textAlign = 'center';
+    g.fillStyle = '#CDB88C'; g.font = '600 34px ' + sans;
+    if('letterSpacing' in g) g.letterSpacing = '12px';
+    g.fillText('DVOLVE', 540, 168);
+    try{
+      const lg = await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = WEEKLY_LOGO; });
+      const lh = 76, lw = lh * lg.width / lg.height;
+      g.drawImage(lg, 540 - lw / 2, 46, lw, lh);
+    }catch(e){}
+    if('letterSpacing' in g) g.letterSpacing = '0px';
+    g.fillStyle = '#F5EDDD'; g.font = '500 112px ' + serif; g.fillText('Mi semana', 540, 292);
+    g.fillStyle = '#CDB88C'; g.font = 'italic 500 52px ' + serif; g.fillText(currentUserName || '', 540, 362);
+    g.fillStyle = 'rgba(245,237,221,0.7)'; g.font = '400 28px ' + sans; g.fillText('Semana del ' + w.range, 540, 410);
+
+    weekItems(w).forEach((it, i) => {
+      const n = weekItems(w).length, row = Math.floor(i / 3), inRow = Math.min(3, n - row * 3);
+      const x = 540 - (inRow * 290 + (inRow - 1) * 15) / 2 + (i % 3) * 305, y = 470 + row * 250;
+      g.fillStyle = 'rgba(245,237,221,0.07)'; g.strokeStyle = 'rgba(205,184,140,0.35)'; g.lineWidth = 2;
+      g.beginPath(); g.roundRect(x, y, 290, 220, 26); g.fill(); g.stroke();
+      g.fillStyle = '#F5EDDD'; g.font = '500 84px ' + serif; g.fillText(it[0], x + 145, y + 110);
+      g.fillStyle = '#CDB88C'; g.font = '400 25px ' + sans; g.fillText(it[1], x + 145, y + 165);
+    });
+    g.fillStyle = '#F5EDDD'; g.font = 'italic 500 46px ' + serif;
+    wrapText(g, weekMessage(w), 540, 1050, 820, 60);
+    g.strokeStyle = 'rgba(205,184,140,0.5)'; g.lineWidth = 2; g.beginPath(); g.moveTo(440, 1150); g.lineTo(640, 1150); g.stroke();
+    g.fillStyle = '#CDB88C'; g.font = '500 36px ' + serif;
+    wrapText(g, '“' + WEEKLY_PHRASE + '”', 540, 1195, 800, 46);
+    g.fillStyle = 'rgba(245,237,221,0.7)'; g.font = '400 26px ' + sans; g.fillText('dvolve.com.ar', 540, 1322);
+    return new Promise(res => c.toBlob(res, 'image/png'));
+  }
+  async function weeklyBlob(){
+    const w = weekData(weeklyOffset);
+    return buildWeeklyImage(w, false);
+  }
+  function weeklyFileName(){
+    const w = weekData(weeklyOffset);
+    const nm = (currentUserName || 'alumna').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    return 'semana-dvolve-' + nm + '-' + w.range.replace(/ al /,'-a-').replace(/\//g,'-') + '.png';
+  }
+  async function shareWeekly(){
+    const btn = document.getElementById('wk-share-btn'); btn.disabled = true;
+    try{
+      const blob = await weeklyBlob();
+      const file = new File([blob], weeklyFileName(), { type: 'image/png' });
+      if(navigator.canShare && navigator.canShare({ files:[file] })){
+        try{ await navigator.share({ files:[file], title:'Mi semana en DVOLVE' }); }catch(e){ /* canceló */ }
+      } else { downloadBlob(blob); }
+    }catch(err){ console.error(err); showAppNotice('No se pudo crear la imagen.', false); }
+    btn.disabled = false;
+  }
+  function downloadBlob(blob){
+    const url = URL.createObjectURL(blob); const a = document.createElement('a');
+    a.href = url; a.download = weeklyFileName(); document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    showAppNotice('Imagen descargada ✓', true);
+  }
+  async function downloadWeekly(){
+    const btn = document.getElementById('wk-download-btn'); btn.disabled = true;
+    try{ downloadBlob(await weeklyBlob()); }
+    catch(err){ console.error(err); showAppNotice('No se pudo crear la imagen.', false); }
+    btn.disabled = false;
+  }
+  document.addEventListener('click', e => {
+    const t = e.target.closest('.wk-tab');
+    if(t){ weeklyOffset = Number(t.dataset.off); renderWeekly(); return; }
+    if(e.target.closest('#wk-share-btn')){ shareWeekly(); return; }
+    if(e.target.closest('#wk-download-btn')){ downloadWeekly(); return; }
+    if(e.target.closest('#streak-summary-link')){
+      const nav = document.querySelector('.nav-item[data-target="progreso"]'); if(nav) nav.click();
+      setTimeout(() => { const p = document.getElementById('weekly-panel'); if(p) p.scrollIntoView({ behavior:'smooth' }); }, 150);
+    }
+  });
+
+  function seenBadgesKey(){ return 'dv_badges_' + (currentUser ? currentUser.id : 'x'); }
+  function checkNewBadges(unlocked, silent){
+    let seen = null;
+    try{ const raw = localStorage.getItem(seenBadgesKey()); seen = raw ? JSON.parse(raw) : null; }catch(e){ seen = null; }
+    const ids = unlocked.map(a => a.id);
+    if(seen === null || silent){
+      try{ localStorage.setItem(seenBadgesKey(), JSON.stringify(ids)); }catch(e){}
+      return;
+    }
+    const fresh = unlocked.filter(a => !seen.includes(a.id));
+    if(fresh.length){
+      try{ localStorage.setItem(seenBadgesKey(), JSON.stringify(ids)); }catch(e){}
+      showAppNotice('🏅 ¡Nuevo logro desbloqueado: ' + fresh[0].name + '!', true);
+    }
+  }
+
+  function renderStreak(silent){
+    const card = document.getElementById('streak-card');
+    const panel = document.getElementById('achievements-panel');
+    if(!card) return;
+    if(currentRole === 'coach' || !currentUser){
+      card.style.display = 'none';
+      if(panel) panel.style.display = 'none';
+      const wp = document.getElementById('weekly-panel'); if(wp) wp.style.display = 'none';
+      return;
+    }
+    if(!activityTableOk){ card.style.display = 'none'; if(panel) panel.style.display = 'none'; return; }
+    const st = computeActivityStats();
+    card.style.display = 'flex';
+    if(panel) panel.style.display = '';
+
+    document.getElementById('streak-num').textContent = st.streak;
+    document.getElementById('streak-unit').textContent = st.streak === 1 ? 'semana seguida' : 'semanas seguidas';
+    let msg;
+    if(st.streak === 0 && st.sessions === 0) msg = 'Empezá tu racha: completá tus entrenamientos de la semana.';
+    else if(st.streak === 0) msg = 'Cada semana es una nueva oportunidad. Lo importante es volver.';
+    else if(st.curDone) msg = '¡Semana cumplida! Estás sosteniendo tu proceso.';
+    else msg = 'Vas muy bien. Completá esta semana y seguís sumando.';
+    document.getElementById('streak-msg').textContent = msg;
+
+    document.getElementById('streak-week-count').textContent = Math.min(st.curCount, st.goal) + ' de ' + st.goal + ' entrenamientos';
+    document.getElementById('streak-bar-fill').style.width = Math.min(100, Math.round(st.curCount / st.goal * 100)) + '%';
+
+    // Próximo logro de la lista (el primero que falte)
+    const unlocked = ACHIEVEMENTS.filter(a => a.test(st));
+    const next = ACHIEVEMENTS.find(a => !a.test(st));
+    const nextEl = document.getElementById('streak-next');
+    if(nextEl){
+      if(!next) nextEl.textContent = '¡Desbloqueaste todos los logros! 👑';
+      else {
+        let falta = '';
+        const m = next.id.match(/^s(\d+)$/);
+        if(m) falta = ' · te faltan ' + Math.max(0, parseInt(m[1],10) - st.sessions);
+        nextEl.textContent = 'Próximo logro: ' + next.name + falta;
+      }
+    }
+
+    // Logros
+    const grid = document.getElementById('ach-grid');
+    if(grid){
+      grid.innerHTML = Object.keys(ACH_GROUPS).map(g => {
+        const items = ACHIEVEMENTS.filter(a => a.g === g);
+        const got = items.filter(a => a.test(st)).length;
+        return `<div class="ach-group-title">${ACH_GROUPS[g]} <span>${got}/${items.length}</span></div><div class="ach-grid">` +
+          items.map(a => {
+            const ok = a.test(st);
+            return `<div class="ach-badge ${ok ? '' : 'locked'}"><div class="ach-ico">${a.ico}</div><div class="ach-name">${a.name}</div><div class="ach-desc">${a.desc}</div></div>`;
+          }).join('') + '</div>';
+      }).join('');
+      const sub = document.getElementById('ach-sub');
+      if(sub) sub.textContent = unlocked.length + ' de ' + ACHIEVEMENTS.length + ' logros desbloqueados';
+    }
+
+    // Sesiones reales en "Tu progreso"
+    const statSessions = document.getElementById('stat-sessions');
+    if(statSessions) statSessions.textContent = st.sessions;
+
+    // Puntito en la semana del inicio
+    document.querySelectorAll('#week-strip .week-chip').forEach(chip => {
+      const ds = chip.dataset.date;
+      chip.classList.toggle('did', !!(ds && st.trainDays.has(ds)));
+    });
+
+    renderWeekly();
+    checkNewBadges(unlocked, !!silent);
+  }
+
   // ---- Vista de la alumna: su propia rutina, privada, día por día ----
   // ---- Registro de la alumna: ejercicios completados + notas para la coach ----
   let myCheckins = {};   // dia -> { completed:[], exercise_notes:{}, day_note:'', day_completed:false }
@@ -4116,7 +4786,14 @@
     try{
       const { data } = await sb.from('student_checkins').select('*').eq('user_id', currentUser.id);
       myCheckins = {};
+      const weekStart = thisWeekStartTs();
       (data || []).forEach(r => {
+        // Los tildes se renuevan cada lunes: si el registro es de una semana anterior, arranca en blanco
+        const upd = r.updated_at ? new Date(r.updated_at).getTime() : 0;
+        if(upd && upd < weekStart){
+          myCheckins[r.day] = { completed: [], exercise_notes: {}, day_note: '', day_completed: false };
+          return;
+        }
         myCheckins[r.day] = {
           completed: Array.isArray(r.completed) ? r.completed : [],
           exercise_notes: r.exercise_notes || {},
@@ -4172,6 +4849,7 @@
     }
     await loadMyCheckins();
     renderExercises();
+    await loadMyActivity();
   }
 
   function renderExercises(){
@@ -4221,6 +4899,9 @@
             updateDayCompletedChip();
             if(chk.day_completed && !wasCompleted){
               showAppNotice('💪 ¡Día completado! Bien ahí.', true);
+              logActivity('entreno', true, (assigned && assigned.templateName) || '');
+            } else if(!chk.day_completed && wasCompleted){
+              logActivity('entreno', false);
             }
           });
           body.appendChild(checkRow);
@@ -4453,7 +5134,13 @@
     }catch(err){ /* plan nuevo, se arranca vacío */ }
     try{
       const { data: cks } = await sb.from('student_checkins').select('*').eq('user_id', student.id);
-      (cks || []).forEach(r => { planCheckins[r.day] = r; });
+      const ws = thisWeekStartTs();
+      (cks || []).forEach(r => {
+        // Registros de semanas anteriores no se muestran como "completados" esta semana
+        const upd = r.updated_at ? new Date(r.updated_at).getTime() : 0;
+        if(upd && upd < ws) return;
+        planCheckins[r.day] = r;
+      });
     }catch(err){ /* sin registros todavía */ }
     renderPlanDay();
     panel.scrollIntoView({ behavior: 'smooth' });
@@ -4867,13 +5554,16 @@
   // ---- Alumnas reales: se piden a Supabase (no a STATE), así "Datos de alumnas" y ----
   // "Nutrición" muestran a las alumnas de verdad, no solo las 2 de ejemplo ----
   let cachedRealStudents = [];
+  let studentsFetchedAt = 0;
   async function fetchRealStudents(){
     try{
       const { data, error } = await sb.from('profiles').select('id,name,email,role').eq('role','alumna').order('name');
       if(error) throw error;
       cachedRealStudents = data || [];
+      studentsFetchedAt = Date.now();
     }catch(err){
       cachedRealStudents = [];
+      studentsFetchedAt = 0;
     }
     return cachedRealStudents;
   }
@@ -4921,6 +5611,7 @@
         user_id: studentId, area, author, message: text.trim()
       });
       if(error) throw error;
+      if(currentRole !== 'coach') logActivity('comentario', true, (area || '') + ':' + Date.now());
       return true;
     }catch(err){
       showAppNotice('⚠️ No se pudo enviar el comentario. Probá de nuevo.', false);
@@ -5135,7 +5826,7 @@
     const month = STATE.coaching.months[activeCoachingMonth];
     if(!month) return;
     const isCoach = currentRole === 'coach';
-    if(isCoach && cachedRealStudents.length === 0) await fetchRealStudents();
+    if(isCoach && (cachedRealStudents.length === 0 || Date.now() - studentsFetchedAt > 15000)) await fetchRealStudents();
     const myEmail = currentUser ? currentUser.email : null;
     const entries = month.videos.map((v, idx) => ({ v, idx }))
       .filter(({v}) => isCoach || (Array.isArray(v.assignedTo) && v.assignedTo.includes(myEmail)));
@@ -5166,6 +5857,18 @@
           ${escapeHtml(s.name || s.email)}
         </label>`).join('') || '<p class="comment-empty">Todavía no hay alumnas registradas.</p>';
 
+      const assignedCount = Array.isArray(v.assignedTo) ? v.assignedTo.length : 0;
+      const pdfHtml = `
+        <div class="video-pdf" ${(!v.pdfUrl && !isCoach) ? 'style="display:none"' : ''}>
+          <p class="video-pdf-label">${isCoach ? 'PDF con ejercicios (opcional)' : 'Ejercicios para hacer'}</p>
+          ${v.pdfUrl ? `<a class="video-pdf-open" href="${escapeHtml(v.pdfUrl)}" target="_blank" rel="noopener">📄 Abrir ${escapeHtml(v.pdfName || 'PDF de ejercicios')}</a>` : ''}
+          <div class="video-pdf-edit">
+            <button type="button" class="video-pdf-btn">${v.pdfUrl ? 'Cambiar PDF' : '+ Subir PDF'}</button>
+            ${v.pdfUrl ? '<span class="video-pdf-remove" style="font-size:0.78rem;color:#A8446E;cursor:pointer;text-decoration:underline">Quitar PDF</span>' : ''}
+            <input type="file" accept="application/pdf,.pdf" class="video-pdf-input" style="display:none">
+          </div>
+        </div>`;
+
       card.innerHTML = `
         <div class="book-title" contenteditable="true" data-field="title">${v.title}</div>
         <div class="book-desc" contenteditable="true" data-field="desc">${v.desc}</div>
@@ -5177,9 +5880,16 @@
           <input type="text" class="exercise-yt-input" placeholder="O pegá el link de YouTube" value="${escapeHtml(v.ytUrl || '')}">
         </div>
         <span class="exercise-yt-label">Si subís un video Y pegás un link, se muestra el link de YouTube.</span>
+        ${pdfHtml}
         <div class="video-assign">
-          <p class="video-assign-label">¿Quién puede ver este video?</p>
-          ${assignRows}
+          <p class="video-assign-label">¿Quién puede ver este video? <span class="video-assign-count">${assignedCount} de ${cachedRealStudents.length}</span></p>
+          <div class="video-assign-tools">
+            ${cachedRealStudents.length > 6 ? '<input type="text" class="video-assign-search" placeholder="Buscar alumna…">' : ''}
+            <button type="button" class="video-assign-link" data-act="all">Todas</button>
+            <button type="button" class="video-assign-link" data-act="none">Ninguna</button>
+            <button type="button" class="video-assign-link" data-act="refresh">↻ Actualizar lista</button>
+          </div>
+          <div class="video-assign-list">${assignRows}</div>
         </div>
         <span class="book-remove">Eliminar video</span>
       `;
@@ -5230,6 +5940,65 @@
           saveState();
         });
       });
+
+      const updateAssignCount = () => {
+        const c = card.querySelector('.video-assign-count');
+        if(c) c.textContent = `${(month.videos[idx].assignedTo || []).length} de ${cachedRealStudents.length}`;
+      };
+      card.querySelectorAll('.video-assign-item input[type="checkbox"]').forEach(cb => cb.addEventListener('change', updateAssignCount));
+      card.querySelectorAll('.video-assign-link').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const act = btn.dataset.act;
+          if(act === 'refresh'){ studentsFetchedAt = 0; renderCoachingMonths(); return; }
+          const boxes = [...card.querySelectorAll('.video-assign-item')].filter(l => l.style.display !== 'none').map(l => l.querySelector('input'));
+          boxes.forEach(cb => {
+            cb.checked = (act === 'all');
+            cb.dispatchEvent(new Event('change'));
+          });
+        });
+      });
+      const searchInput = card.querySelector('.video-assign-search');
+      if(searchInput){
+        searchInput.addEventListener('input', () => {
+          const q = searchInput.value.trim().toLowerCase();
+          card.querySelectorAll('.video-assign-item').forEach(l => {
+            l.style.display = (!q || l.textContent.toLowerCase().includes(q)) ? '' : 'none';
+          });
+        });
+      }
+
+      const pdfBtn = card.querySelector('.video-pdf-btn');
+      const pdfInput = card.querySelector('.video-pdf-input');
+      if(pdfBtn && pdfInput){
+        pdfBtn.addEventListener('click', () => pdfInput.click());
+        pdfInput.addEventListener('change', async () => {
+          const file = pdfInput.files[0];
+          if(!file) return;
+          if(file.type !== 'application/pdf' && !/\.pdf$/i.test(file.name)){
+            showAppNotice('⚠️ Tiene que ser un archivo PDF.', false);
+            return;
+          }
+          pdfBtn.textContent = 'Subiendo…';
+          pdfBtn.disabled = true;
+          const url = await uploadFileToStorage(file, 'coaching-pdfs');
+          if(url){
+            month.videos[idx].pdfUrl = url;
+            month.videos[idx].pdfName = file.name.replace(/\.pdf$/i, '');
+            saveState();
+            renderCoachingMonths();
+          } else {
+            pdfBtn.textContent = '+ Subir PDF';
+            pdfBtn.disabled = false;
+          }
+        });
+        const pdfRemove = card.querySelector('.video-pdf-remove');
+        if(pdfRemove) pdfRemove.addEventListener('click', () => {
+          delete month.videos[idx].pdfUrl;
+          delete month.videos[idx].pdfName;
+          saveState();
+          renderCoachingMonths();
+        });
+      }
 
       card.querySelector('.book-remove').addEventListener('click', () => {
         month.videos.splice(idx, 1);
@@ -6003,7 +6772,32 @@
     });
 
     renderRecipeOccasionTags(recipe);
+    renderRecipeMadeButton();
   }
+
+  function currentRecipeRef(){
+    const r = STATE.recipeBook[currentRecipeCat] && STATE.recipeBook[currentRecipeCat][currentRecipeIdx];
+    return r ? currentRecipeCat + ':' + (r.title || '') : '';
+  }
+  function renderRecipeMadeButton(){
+    const panel = document.getElementById('recipe-made-panel');
+    const btn = document.getElementById('recipe-made-btn');
+    if(!panel || !btn) return;
+    if(currentRole === 'coach' || !currentUser || !activityTableOk){ panel.style.display = 'none'; return; }
+    panel.style.display = '';
+    const ref = currentRecipeRef(), today = localDateStr();
+    const times = new Set(myActivity.filter(a => a.kind === 'receta' && a.ref === ref).map(a => a.day)).size;
+    const doneToday = myActivity.some(a => a.kind === 'receta' && a.ref === ref && a.day === today);
+    btn.textContent = doneToday ? '✓ La hice hoy (tocá para sacar)' : '🍳 ¡La hice hoy!';
+    document.getElementById('recipe-made-sub').textContent = times ? ('La cocinaste ' + times + (times === 1 ? ' vez.' : ' veces.') + ' Cada una suma a tus logros.') : 'Marcala y queda en tu registro de logros.';
+  }
+  document.getElementById('recipe-made-btn').addEventListener('click', async () => {
+    const ref = currentRecipeRef(); if(!ref) return;
+    const doneToday = myActivity.some(a => a.kind === 'receta' && a.ref === ref && a.day === localDateStr());
+    await logActivity('receta', !doneToday, ref);
+    if(!doneToday) showAppNotice('🍳 ¡Receta registrada!', true);
+    renderRecipeMadeButton();
+  });
 
   // Chips de ocasión dentro de la receta: la coach toca para marcar/desmarcar.
   // Para la alumna quedan visibles pero no clickeables (bloqueado por CSS, body.viewer-mode .recipe-occ-tag).
