@@ -376,6 +376,7 @@
   .fu-table tr.fu-row:hover td{ background:rgba(176,141,87,0.08); }
   .fu-table tr.fu-sel td{ background:rgba(176,141,87,0.16); }
   .fu-quiet{ color:#9a4a5c; font-size:0.78rem; }
+  .fu-sub{ font-family:var(--font-serif); font-weight:500; font-size:1.2rem; color:var(--espresso); margin:22px 0 4px; }
   .fu-day{ border:1px solid var(--hairline); border-radius:14px; padding:12px 16px; margin-bottom:10px; background:var(--card); }
   .fu-day h4{ font-family:var(--font-serif); font-weight:500; font-size:1.05rem; color:var(--espresso); margin:0 0 6px; }
   .fu-day h4 span{ font-family:inherit; font-size:0.78rem; color:var(--ink-soft); margin-left:6px; }
@@ -1769,6 +1770,7 @@
         <div class="wk-grid" id="wk-grid"></div>
         <p class="wk-msg" id="wk-msg"></p>
         <div class="wk-actions">
+          <button class="wk-btn" id="wk-demo-btn" type="button" style="display:none;background:transparent;color:var(--espresso);border:1px dashed var(--gold);">✨ Ver con datos de ejemplo (Lula)</button>
           <button class="wk-btn" id="wk-share-btn" type="button">📤 Compartir</button>
           <button class="wk-btn" id="wk-download-btn" type="button">⬇️ Descargar imagen</button>
         </div>
@@ -1842,6 +1844,8 @@
         <div class="panel" id="fu-detail-panel" style="display:none">
           <h2 id="fu-detail-title">Detalle</h2>
           <p class="panel-sub" id="fu-detail-sub"></p>
+          <div id="fu-extras"></div>
+          <h3 class="fu-sub">Día por día</h3>
           <div id="fu-detail"></div>
         </div>
       </div>
@@ -2952,6 +2956,42 @@
         : '<div class="fu-day empty">' + head + '<p>Sin registros</p></div>';
     }
     document.getElementById('fu-detail').innerHTML = html;
+    renderFollowupExtras(st);
+  }
+
+  const fuGoals = {};
+  async function fuGoalFor(id){
+    if(fuGoals[id]) return fuGoals[id];
+    let n = 0;
+    try{
+      const { data } = await sb.from('student_routines').select('training_plan').eq('user_id', id).maybeSingle();
+      const week = (data && data.training_plan && data.training_plan.week) || {};
+      Object.keys(week).forEach(d => { const a = week[d]; if(a && ((a.exercises && a.exercises.length) || a.templateName)) n++; });
+    }catch(e){}
+    fuGoals[id] = n > 0 ? n : 3;
+    return fuGoals[id];
+  }
+  async function renderFollowupExtras(st){
+    const goal = await fuGoalFor(st.id);
+    if(fuSelected !== st.id) return;
+    const act = fuActivity.filter(a => a.user_id === st.id);
+    const w = weekData(fuOffset, act, goal);
+    const stats = computeActivityStats(act, goal);
+    const name = st.name || st.email;
+    const el = document.getElementById('fu-extras');
+    el.innerHTML =
+      '<h3 class="fu-sub">Resumen semanal de ' + escapeHtml(name) + '</h3>' +
+      '<div class="wk-grid">' + weekItems(w).map(it => '<div class="wk-stat"><b>' + it[0] + '</b><span>' + it[1] + '</span></div>').join('') + '</div>' +
+      '<p class="wk-msg">' + weekMessage(w) + '</p>' +
+      '<div class="wk-actions"><button class="wk-btn" id="fu-download" type="button">⬇️ Descargar resumen de ' + escapeHtml(name.split(' ')[0]) + '</button></div>' +
+      '<h3 class="fu-sub">Logros de ' + escapeHtml(name) + ' · ' + ACHIEVEMENTS.filter(a => a.test(stats)).length + ' de ' + ACHIEVEMENTS.length + '</h3>' +
+      achGridHtml(stats);
+    document.getElementById('fu-download').addEventListener('click', async () => {
+      const blob = await buildWeeklyImage(w, false, name.split(' ')[0]);
+      const url = URL.createObjectURL(blob); const a = document.createElement('a');
+      a.href = url; a.download = 'semana-dvolve-' + name.split(' ')[0].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-') + '-' + w.range.replace(/ al /,'-a-').replace(/\//g,'-') + '.png';
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+    });
   }
 
   document.getElementById('fu-prev').addEventListener('click', () => { if(fuOffset < FU_MAX_WEEKS){ fuOffset++; renderFollowup(); } });
@@ -3380,6 +3420,7 @@
       renderTemplateSelect();
       renderRealUsersTable();
       renderLibrary();
+      loadMyActivity();
     } else {
       loadMyRoutine();
     }
@@ -4424,6 +4465,7 @@
   ];
 
   function assignedWeekGoal(){
+    if(demoOn) return 5;
     let n = 0;
     try{
       const week = (myRoutine && myRoutine.week) || {};
@@ -4435,10 +4477,11 @@
     return n > 0 ? n : 3;
   }
 
-  function computeActivityStats(){
-    const goal = assignedWeekGoal();
-    const trainDays = new Set(myActivity.filter(a => a.kind === 'entreno').map(a => a.day));
-    const logDays = new Set(myActivity.filter(a => a.kind === 'registro').map(a => a.day));
+  function computeActivityStats(act, goalOv){
+    const A = act || myActivity;
+    const goal = goalOv || assignedWeekGoal();
+    const trainDays = new Set(A.filter(a => a.kind === 'entreno').map(a => a.day));
+    const logDays = new Set(A.filter(a => a.kind === 'registro').map(a => a.day));
     const perWeek = {};
     trainDays.forEach(day => {
       const k = localDateStr(mondayOf(parseLocalDate(day)));
@@ -4474,7 +4517,7 @@
     });
 
     // Recetas cocinadas (kind 'receta', ref = 'categoria:titulo')
-    const cookRows = myActivity.filter(a => a.kind === 'receta');
+    const cookRows = A.filter(a => a.kind === 'receta');
     const cookKeys = new Set(cookRows.map(a => a.day + '|' + (a.ref || '')));
     const refCount = {}, byCat = { dulces:0, almuerzos:0, bebidas:0, meriendas:0 }, cookDays = new Set(), cookPerWeek = {};
     let occasionCooked = false;
@@ -4514,7 +4557,7 @@
   }
 
   async function loadMyActivity(){
-    if(!currentUser || currentRole === 'coach') return;
+    if(!currentUser) return;
     try{
       const since = new Date(); since.setDate(since.getDate() - 800);
       const { data, error } = await sb.from('student_activity').select('day,kind,ref').eq('user_id', currentUser.id).gte('day', localDateStr(since));
@@ -4528,7 +4571,7 @@
   async function logActivity(kind, on, ref){
     ref = ref || '';
     const anyRef = (!on && kind === 'entreno');
-    if(!currentUser || currentRole === 'coach' || !activityTableOk) return;
+    if(!currentUser || !activityTableOk || demoOn) return;
     const day = localDateStr();
     try{
       if(on){
@@ -4551,18 +4594,38 @@
 
   // ---- Resumen semanal (con imagen para compartir) ----
   let weeklyOffset = 0;
+  // Modo ejemplo (solo coach): llena las pantallas con datos de Lula, sin guardar nada
+  let demoOn = false, realActivityBackup = null;
+  function buildDemoActivity(){
+    const out = [], mon = mondayOf(new Date());
+    const add = (off, kind, ref) => { const d = new Date(mon); d.setDate(d.getDate() + off); out.push({ day: localDateStr(d), kind, ref: ref || '' }); };
+    for(let w = 0; w <= 5; w++) for(let d = 0; d < 5; d++) add(-7 * w + d, 'entreno', 'Rutina ' + (d + 1));
+    add(-35 + 5, 'entreno', 'Rutina 6');
+    [['dulces:Bowl de yogur y frutos rojos', 0], ['almuerzos:Pollo grillado con vegetales', 1]].forEach(r => add(r[1], 'receta', r[0]));
+    [['almuerzos:Pollo grillado con vegetales', -7], ['bebidas:Licuado verde energizante', -9], ['meriendas:Tostadas con palta y huevo', -10], ['dulces:Bowl de yogur y frutos rojos', -14], ['almuerzos:Pollo grillado con vegetales', -16], ['dulces:Bowl de yogur y frutos rojos', -21], ['bebidas:Licuado verde energizante', -23], ['meriendas:Tostadas con palta y huevo', -24], ['almuerzos:Pollo grillado con vegetales', -28]].forEach(r => add(r[1], 'receta', r[0]));
+    [0, 2, 4, -7, -14, -20, -27, -33].forEach(o => add(o, 'registro'));
+    return out;
+  }
+  function toggleDemo(){
+    demoOn = !demoOn;
+    if(demoOn){ realActivityBackup = myActivity; myActivity = buildDemoActivity(); weeklyNameOverride = 'Lula'; }
+    else { myActivity = realActivityBackup || []; weeklyNameOverride = ''; }
+    renderStreak(true);
+  }
+  let weeklyNameOverride = '';
   const WEEKLY_LOGO = 'data:image/png;base64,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';
   const WEEKLY_PHRASE = 'Lo que buscás afuera, primero tiene que habitar adentro';
-  function weekData(offset){
+  function weekData(offset, act, goalOv){
+    const A = act || myActivity;
     const start = mondayOf(new Date()); start.setDate(start.getDate() - 7 * offset);
     const end = new Date(start); end.setDate(end.getDate() + 6);
     const a = localDateStr(start), b = localDateStr(end);
     const inW = d => d >= a && d <= b;
-    const st = computeActivityStats();
-    const trained = new Set(myActivity.filter(x => x.kind === 'entreno' && inW(x.day)).map(x => x.day)).size;
-    const cooked = new Set(myActivity.filter(x => x.kind === 'receta' && inW(x.day)).map(x => x.day + '|' + x.ref)).size;
-    const logs = new Set(myActivity.filter(x => x.kind === 'registro' && inW(x.day)).map(x => x.day)).size;
-    const activeDays = new Set(myActivity.filter(x => inW(x.day)).map(x => x.day)).size;
+    const st = computeActivityStats(act, goalOv);
+    const trained = new Set(A.filter(x => x.kind === 'entreno' && inW(x.day)).map(x => x.day)).size;
+    const cooked = new Set(A.filter(x => x.kind === 'receta' && inW(x.day)).map(x => x.day + '|' + x.ref)).size;
+    const logs = new Set(A.filter(x => x.kind === 'registro' && inW(x.day)).map(x => x.day)).size;
+    const activeDays = new Set(A.filter(x => inW(x.day)).map(x => x.day)).size;
     const badges = ACHIEVEMENTS.filter(a => a.test(st)).length;
     const fmt = d => d.getDate() + '/' + (d.getMonth()+1);
     return { offset, trained, goal: st.goal, cooked, logs, activeDays, badges, streak: st.streak, range: fmt(start) + ' al ' + fmt(end) };
@@ -4584,8 +4647,10 @@
   function renderWeekly(){
     const panel = document.getElementById('weekly-panel');
     if(!panel) return;
-    if(currentRole === 'coach' || !currentUser || !activityTableOk){ panel.style.display = 'none'; return; }
+    if(!currentUser || !activityTableOk){ panel.style.display = 'none'; return; }
     panel.style.display = '';
+    const demoBtn = document.getElementById('wk-demo-btn');
+    if(demoBtn){ demoBtn.style.display = currentRole === 'coach' ? '' : 'none'; demoBtn.textContent = demoOn ? '↩ Volver a mis datos reales' : '✨ Ver con datos de ejemplo (Lula)'; }
     const w = weekData(weeklyOffset);
     document.getElementById('wk-range').textContent = 'Semana del ' + w.range;
     document.getElementById('wk-grid').innerHTML = weekItems(w).map(it => '<div class="wk-stat"><b>' + it[0] + '</b><span>' + it[1] + '</span></div>').join('');
@@ -4602,7 +4667,7 @@
     if(line){ ctx.fillText(line, x, y); y += lh; }
     return y;
   }
-  async function buildWeeklyImage(w, withWeight){
+  async function buildWeeklyImage(w, withWeight, nameOv){
     try{ await document.fonts.ready; }catch(e){}
     const c = document.createElement('canvas'); c.width = 1080; c.height = 1350;
     const g = c.getContext('2d');
@@ -4623,7 +4688,7 @@
     }catch(e){}
     if('letterSpacing' in g) g.letterSpacing = '0px';
     g.fillStyle = '#F5EDDD'; g.font = '500 112px ' + serif; g.fillText('Mi semana', 540, 292);
-    g.fillStyle = '#CDB88C'; g.font = 'italic 500 52px ' + serif; g.fillText(currentUserName || '', 540, 362);
+    g.fillStyle = '#CDB88C'; g.font = 'italic 500 52px ' + serif; g.fillText(nameOv || weeklyNameOverride || currentUserName || '', 540, 362);
     g.fillStyle = 'rgba(245,237,221,0.7)'; g.font = '400 28px ' + sans; g.fillText('Semana del ' + w.range, 540, 410);
 
     weekItems(w).forEach((it, i) => {
@@ -4677,6 +4742,7 @@
   document.addEventListener('click', e => {
     const t = e.target.closest('.wk-tab');
     if(t){ weeklyOffset = Number(t.dataset.off); renderWeekly(); return; }
+    if(e.target.closest('#wk-demo-btn')){ toggleDemo(); return; }
     if(e.target.closest('#wk-share-btn')){ shareWeekly(); return; }
     if(e.target.closest('#wk-download-btn')){ downloadWeekly(); return; }
     if(e.target.closest('#streak-summary-link')){
@@ -4701,11 +4767,23 @@
     }
   }
 
+  function achGridHtml(st){
+    return Object.keys(ACH_GROUPS).map(g => {
+        const items = ACHIEVEMENTS.filter(a => a.g === g);
+        const got = items.filter(a => a.test(st)).length;
+        return `<div class="ach-group-title">${ACH_GROUPS[g]} <span>${got}/${items.length}</span></div><div class="ach-grid">` +
+          items.map(a => {
+            const ok = a.test(st);
+            return `<div class="ach-badge ${ok ? '' : 'locked'}"><div class="ach-ico">${a.ico}</div><div class="ach-name">${a.name}</div><div class="ach-desc">${a.desc}</div></div>`;
+          }).join('') + '</div>';
+      }).join('');
+  }
+
   function renderStreak(silent){
     const card = document.getElementById('streak-card');
     const panel = document.getElementById('achievements-panel');
     if(!card) return;
-    if(currentRole === 'coach' || !currentUser){
+    if(!currentUser){
       card.style.display = 'none';
       if(panel) panel.style.display = 'none';
       const wp = document.getElementById('weekly-panel'); if(wp) wp.style.display = 'none';
@@ -4745,15 +4823,7 @@
     // Logros
     const grid = document.getElementById('ach-grid');
     if(grid){
-      grid.innerHTML = Object.keys(ACH_GROUPS).map(g => {
-        const items = ACHIEVEMENTS.filter(a => a.g === g);
-        const got = items.filter(a => a.test(st)).length;
-        return `<div class="ach-group-title">${ACH_GROUPS[g]} <span>${got}/${items.length}</span></div><div class="ach-grid">` +
-          items.map(a => {
-            const ok = a.test(st);
-            return `<div class="ach-badge ${ok ? '' : 'locked'}"><div class="ach-ico">${a.ico}</div><div class="ach-name">${a.name}</div><div class="ach-desc">${a.desc}</div></div>`;
-          }).join('') + '</div>';
-      }).join('');
+      grid.innerHTML = achGridHtml(st);
       const sub = document.getElementById('ach-sub');
       if(sub) sub.textContent = unlocked.length + ' de ' + ACHIEVEMENTS.length + ' logros desbloqueados';
     }
@@ -6783,7 +6853,7 @@
     const panel = document.getElementById('recipe-made-panel');
     const btn = document.getElementById('recipe-made-btn');
     if(!panel || !btn) return;
-    if(currentRole === 'coach' || !currentUser || !activityTableOk){ panel.style.display = 'none'; return; }
+    if(!currentUser || !activityTableOk){ panel.style.display = 'none'; return; }
     panel.style.display = '';
     const ref = currentRecipeRef(), today = localDateStr();
     const times = new Set(myActivity.filter(a => a.kind === 'receta' && a.ref === ref).map(a => a.day)).size;
