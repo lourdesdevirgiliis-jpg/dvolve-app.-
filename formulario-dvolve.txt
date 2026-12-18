@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DVOLVE · Formulario de ingreso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#2B1E2E; --plum:#804E6C; --lilac:#A890D8; --lilac-soft:#E4DBF4;
+    --cream:#F7F0E4; --butter:#E9CEA9; --gold:#BDA481; --sand:#CCBCAC; --teal:#526970;
+    --serif:'Cormorant Garamond',Georgia,serif; --sans:'Inter',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--cream);color:var(--night);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+  .progress{position:sticky;top:0;z-index:20;height:5px;background:rgba(43,30,46,.12)}
+  .progress span{display:block;height:100%;width:0;background:var(--lilac);transition:width .3s ease}
+  header.hero{background:var(--night);color:var(--cream);padding:56px 22px 64px;text-align:center;position:relative;overflow:hidden}
+  header.hero:before{content:"";position:absolute;right:-170px;top:-170px;width:420px;height:420px;border:1.5px dashed rgba(189,164,129,.45);border-radius:50%}
+  header.hero:after{content:"";position:absolute;left:-130px;bottom:-150px;width:320px;height:320px;border:1.5px dashed rgba(168,144,216,.35);border-radius:50%}
+  .hero>*{position:relative;z-index:1}
+  .hero .logo{display:block;margin:0 auto 14px;height:56px;width:auto}
+  .eyebrow{font-weight:300;letter-spacing:.42em;text-transform:uppercase;font-size:.78rem;color:var(--gold);margin:0 0 14px;padding-left:.42em}
+  h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.8rem,10vw,4.8rem);line-height:1;margin:0;color:var(--cream);letter-spacing:.14em;padding-left:.14em}
+  .hero .script{font-family:var(--serif);font-style:italic;font-size:clamp(1.5rem,5vw,2rem);color:var(--lilac);margin:10px 0 0}
+  .wrap{max-width:720px;margin:0 auto;padding:0 18px}
+  .intro{background:#fff;border:1px solid rgba(43,30,46,.1);border-radius:20px;padding:26px 24px;margin:-34px auto 28px;position:relative;z-index:2;box-shadow:0 10px 30px rgba(43,30,46,.08)}
+  .intro p{margin:0 0 12px}
+  .intro p:last-child{margin:0}
+  .intro .pill{display:inline-block;background:var(--butter);color:var(--night);border-radius:999px;padding:5px 14px;font-size:.82rem;font-weight:500;margin-bottom:12px}
+  .intro-h{font-family:var(--serif);font-weight:600;font-size:1.7rem;line-height:1.1;color:var(--plum);margin:22px 0 8px}
+  .intro .pill + .intro-h{margin-top:4px}
+  .feat{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 4px}
+  .feat > div{background:var(--cream);border:1px solid var(--sand);border-radius:14px;padding:14px 14px 10px}
+  .feat span{display:block;font-family:var(--serif);font-style:italic;font-size:1.4rem;color:var(--lilac);line-height:1}
+  .feat b{display:block;font-family:var(--serif);font-size:1.25rem;font-weight:600;color:var(--night);margin:2px 0 4px}
+  .feat p{font-size:.88rem;margin:0 0 6px;color:var(--night)}
+  .gain{list-style:none;margin:10px 0 6px;padding:0}
+  .gain li{position:relative;padding:0 0 0 30px;margin-bottom:11px}
+  .gain li::before{content:"\2713";position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;background:var(--lilac);color:var(--night);font-size:.8rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .gain-end{font-family:var(--serif);font-size:1.2rem;line-height:1.35;color:var(--plum);border-left:3px solid var(--gold);padding-left:14px;margin:14px 0 6px}
+  .how{margin:8px 0 14px;padding-left:22px}
+  .how li{margin-bottom:6px}
+  @media (max-width:520px){.feat{grid-template-columns:1fr}}
+  .intro .req-note{font-size:.86rem;color:var(--teal)}
+  section.block{margin-bottom:30px}
+  .block-head{display:flex;align-items:baseline;gap:12px;margin:0 0 14px;padding-bottom:10px;border-bottom:1.5px solid var(--gold)}
+  .block-head .n{font-family:var(--serif);font-size:2.4rem;line-height:1;color:var(--lilac);font-style:italic}
+  .block-head h2{font-family:var(--serif);font-weight:600;font-size:1.9rem;line-height:1.1;margin:0;color:var(--plum)}
+  .block-head p{margin:2px 0 0;font-size:.88rem;color:var(--teal)}
+  .q{background:#fff;border:1px solid rgba(43,30,46,.1);border-radius:16px;padding:20px 20px 18px;margin-bottom:14px}
+  .q.err{border-color:#B0476B;box-shadow:0 0 0 3px rgba(176,71,107,.14)}
+  .q > label.t,.q > .t{display:block;font-weight:500;font-size:1.02rem;margin:0 0 4px}
+  .q .t .star{color:var(--plum);margin-left:3px}
+  .q .help{font-size:.85rem;color:var(--teal);margin:0 0 12px}
+  .q .msg{display:none;color:#9A2F55;font-size:.84rem;margin-top:8px}
+  .q.err .msg{display:block}
+  input[type=text],input[type=date],textarea{width:100%;font:inherit;color:var(--night);background:var(--cream);border:1.5px solid var(--sand);border-radius:12px;padding:12px 14px;margin-top:8px}
+  textarea{min-height:108px;resize:vertical}
+  input:focus,textarea:focus{outline:none;border-color:var(--lilac);box-shadow:0 0 0 3px rgba(168,144,216,.28)}
+  .opts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+  .opt{position:relative}
+  .opt input{position:absolute;opacity:0;pointer-events:none}
+  .opt .star{display:inline;border:0;padding:0;background:none;margin-left:3px;color:var(--plum);cursor:inherit}
+  .opt .star:before{display:none}
+  .opt > span{display:flex;align-items:center;gap:12px;border:1.5px solid var(--sand);border-radius:12px;padding:12px 14px;cursor:pointer;background:var(--cream);transition:background .15s,border-color .15s}
+  .opt > span:before{content:"";flex:0 0 20px;height:20px;border:1.5px solid var(--plum);border-radius:50%;background:#fff}
+  .opt.multi span:before{border-radius:6px}
+  .opt input:checked + span{background:var(--lilac-soft);border-color:var(--lilac)}
+  .opt input:checked + span:before{background:var(--lilac) radial-gradient(circle,var(--night) 0 3.5px,transparent 4.5px);border-color:var(--night)}
+  .opt.multi input:checked + span:before{background:var(--lilac);border-color:var(--night);box-shadow:inset 0 0 0 3px #fff inset}
+  .opt input:focus-visible + span{outline:3px solid rgba(168,144,216,.55);outline-offset:2px}
+  .other-input{display:none;margin-top:8px}
+  .other-input.show{display:block}
+  .scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+  .scale .opt span{justify-content:center;padding:14px 0;font-weight:600;font-size:1.1rem}
+  .scale .opt span:before{display:none}
+  .scale-ends{display:flex;justify-content:space-between;font-size:.8rem;color:var(--teal);margin-top:7px}
+  .submit-zone{text-align:center;padding:10px 0 50px}
+  button.main{font:inherit;font-weight:600;font-size:1.02rem;background:var(--lilac);color:var(--night);border:none;border-radius:999px;padding:16px 34px;cursor:pointer;min-width:240px}
+  button.main:hover{background:#9A82CF}
+  button.ghost{font:inherit;font-weight:500;background:transparent;color:var(--night);border:1.5px solid var(--night);border-radius:999px;padding:14px 26px;cursor:pointer}
+  .submit-zone .hint{font-size:.85rem;color:var(--teal);margin:12px 0 0}
+  .submit-zone .hint.bad{color:#9A2F55;font-weight:500}
+  #thanks{display:none;padding:10px 0 60px}
+  #thanks .card{background:var(--night);color:var(--cream);border-radius:24px;padding:38px 26px;text-align:center;position:relative;overflow:hidden}
+  #thanks .card:before{content:"";position:absolute;right:-120px;top:-120px;width:300px;height:300px;border:1.5px dashed rgba(189,164,129,.45);border-radius:50%}
+  #thanks h2{font-family:var(--serif);font-size:2.6rem;font-weight:500;margin:0 0 6px;position:relative}
+  #thanks .script{font-family:var(--serif);font-style:italic;color:var(--lilac);font-size:1.5rem;margin:0 0 16px;position:relative}
+  #thanks p{position:relative;margin:0 0 12px}
+  #thanks .warn{background:rgba(233,206,169,.16);border:1px solid var(--butter);border-radius:14px;padding:12px 14px;text-align:left}
+  #thanks .steps{background:rgba(247,240,228,.08);border-radius:16px;padding:16px 18px;text-align:left;margin:18px 0;position:relative}
+  #thanks .steps ol{margin:0;padding-left:20px}
+  #thanks .btns{display:flex;flex-direction:column;gap:12px;align-items:center;position:relative}
+  #thanks button.ghost{color:var(--cream);border-color:var(--gold)}
+  #thanks .flash{min-height:1.4em;font-size:.88rem;color:var(--butter);position:relative}
+  footer .sign{font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--plum);margin-bottom:4px}
+  footer{text-align:center;font-size:.8rem;color:var(--teal);padding:0 18px 30px}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"><span id="bar"></span></div>
+
+<header class="hero">
+  <img class="logo" src="data:image/png;base64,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" alt="" width="56" height="57">
+  <p class="eyebrow">Formulario de ingreso</p>
+  <h1>DVOLVE</h1>
+  <p class="script">nutrición · entrenamiento · coaching</p>
+</header>
+
+<main class="wrap" id="formwrap">
+  <div class="intro">
+    <span class="pill">Tarda unos 10 minutos</span>
+    <h2 class="intro-h">Qué es DVOLVE</h2>
+    <p>DVOLVE es un programa de <b>bienestar integral</b> que combina <b>nutrición, entrenamiento y coaching</b> en un solo lugar. Trabajamos sobre tres pilares: <b>Cuerpo, Mente y Evolución</b>.</p>
+    <p>Para mí, el bienestar es <b>hacer lo mejor que podés con los recursos que tenés hoy</b>. No hay dietas extremas, no hay culpa y no medimos tu valor en kilos. Partimos de tu realidad, tal cual es.</p>
+
+    <h2 class="intro-h">Qué vas a encontrar</h2>
+    <div class="feat">
+      <div><span>01</span><b>Entrenamiento</b><p>Rutinas armadas para vos, día por día, para hacer en casa o en el gimnasio, a tu tiempo y con lo que tengas.</p></div>
+      <div><span>02</span><b>Alimentación</b><p>Plan nutricional, recetarios y una guía para los antojos y las emergencias. Ordenar tu comida sin dietas rígidas.</p></div>
+      <div><span>03</span><b>Coaching</b><p>Videos y ejercicios de coaching ontológico para trabajar cómo te hablás, tus hábitos y tu constancia.</p></div>
+      <div><span>04</span><b>Tu espacio en la app</b><p>Entrás desde el celular a dvolve.com.ar, marcás lo que vas haciendo, sumás logros y ves tu resumen semanal.</p></div>
+    </div>
+
+    <h2 class="intro-h">Lo que te vas a llevar</h2>
+    <ul class="gain">
+      <li><b>Energía y fuerza real.</b> Un cuerpo que se mueve, se siente capaz y te sostiene en tu día.</li>
+      <li><b>Una relación en paz con la comida.</b> Saber qué, cuánto y cuándo comer, sin culpa ni dietas extremas.</li>
+      <li><b>Hábitos que se quedan.</b> Una rutina simple que podés sostener con tu tiempo y tu vida, no solo unas semanas.</li>
+      <li><b>Claridad mental y confianza.</b> Herramientas de coaching para cambiar cómo te hablás y salir de lo que hoy te frena.</li>
+      <li><b>Constancia sin presión.</b> Seguimiento, logros y un resumen semanal para ver tu avance y celebrarlo.</li>
+      <li><b>Compañía en el camino.</b> Alguien que te acompaña, te escucha y adapta el plan cuando la vida cambia.</li>
+    </ul>
+    <p class="gain-end">Al terminar, no solo vas a hacer cosas distintas: <b>vas a sentirte distinta</b>. Más fuerte, con los pies en la tierra y con la certeza de que podés lograr lo que te propongas.</p>
+
+    <h2 class="intro-h">Cómo sigue</h2>
+    <ol class="how">
+      <li>Completás este formulario con calma. Es tan importante como tu primera sesión.</li>
+      <li>Lo leo yo, personalmente, y te escribo por WhatsApp.</li>
+      <li>Armamos juntas tu proceso, a tu ritmo.</li>
+    </ol>
+    <p class="req-note">Las preguntas con <b>*</b> son obligatorias. Tus respuestas se usan solo para armar tu proceso y las trato con total confidencialidad. — Lula</p>
+  </div>
+
+  <form id="f" novalidate></form>
+  <input type="text" id="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">
+
+  <div class="submit-zone">
+    <button class="main" id="send" type="button">Terminar y enviar mis respuestas</button>
+    <p class="hint" id="hint">Al terminar, tus respuestas me llegan a mí directamente.</p>
+  </div>
+
+  <div id="thanks">
+    <div class="card">
+      <h2>¡Gracias!</h2>
+      <p class="script" id="thanksName">Ya está todo listo</p>
+      <div id="okMode">
+        
+        <p>Tus respuestas ya me llegaron. Las leo con calma y te escribo por WhatsApp para contarte los próximos pasos.</p>
+        <div class="btns" style="margin-top:18px"><button class="ghost" id="dlBtn2" type="button">Descargar una copia de mis respuestas</button></div>
+        <div id="callBox" style="display:none;margin:18px 0 0"><p>Si querés, podés <b>elegir ya mismo el día y la hora</b> de nuestra llamada:</p><div class="btns" style="margin-top:12px"><a id="callBtn" target="_blank" rel="noopener" style="display:block;text-decoration:none;text-align:center;background:#A890D8;color:#2B1E2E;font-weight:600;padding:15px 22px;border-radius:999px">Agendar una llamada conmigo</a></div></div>
+      </div>
+      <div id="failMode" style="display:none">
+        <p class="warn"><b>Hubo un problema con la conexión</b> y tus respuestas todavía <b>no me llegaron</b>. No las perdiste: están guardadas en este archivo. Hacé esto y listo:</p>
+        <div class="steps"><ol>
+          <li>Tocá <b>Compartir mis respuestas</b> y elegí WhatsApp (o descargalas).</li>
+          <li>Mandame el archivo por WhatsApp.</li>
+          <li>Yo lo leo con calma y te escribo para empezar.</li>
+        </ol></div>
+        <div class="btns">
+          <button class="main" id="shareBtn" type="button">Compartir mis respuestas</button>
+          <button class="ghost" id="dlBtn" type="button">Descargar el archivo</button>
+          <button class="ghost" id="copyBtn" type="button">Copiar las respuestas</button>
+        </div>
+      </div>
+      <p class="flash" id="flash" role="status"></p>
+    </div>
+  </div>
+</main>
+<footer><div class="sign">Lourdes De Virgiliis</div>DVOLVE · tu proceso, a tu ritmo</footer>
+
+<script>
+(function(){
+  var SECTIONS = [
+    { title:'Sobre vos', sub:'Para saber con quién estoy hablando.', qs:[
+      { id:'nombre', type:'short', label:'Nombre y apellido', req:true },
+      { id:'whatsapp', type:'short', label:'Tu número de WhatsApp', help:'Con código de área. Por ahí te escribo.', req:true, mode:'tel' },
+      { id:'instagram', type:'short', label:'Tu Instagram', help:'Solo si querés compartirlo.' },
+      { id:'nacimiento', type:'date', label:'Fecha de nacimiento', req:true },
+      { id:'ciudad', type:'short', label:'¿Desde qué ciudad y país vas a entrenar?' },
+      { id:'conociste', type:'choice', label:'¿Cómo conociste DVOLVE?', req:true, opts:['Instagram','Me la recomendó alguien','Una charla o evento','Otra'] }
+    ]},
+    { title:'Tu momento', sub:'Lo que te trajo hasta acá.', qs:[
+      { id:'porque', type:'long', label:'¿Qué está pasando hoy en tu vida que te hizo querer empezar?', req:true, ph:'Contame con tus palabras…' },
+      { id:'areas', type:'multi', label:'¿Qué querés trabajar en DVOLVE?', help:'Elegí todo lo que sientas.', req:true, opts:['Entrenamiento y fuerza','Alimentación ordenada','Mi relación con la comida','Autoestima y cómo me hablo','Constancia y hábitos','Energía y descanso','Manejo del estrés y la ansiedad','Otra'] },
+      { id:'principal', type:'short', label:'Si tuvieras que elegir UNA sola cosa para trabajar primero, ¿cuál sería?', req:true },
+      { id:'cuerpo', type:'short', label:'¿Cómo te sentís hoy con tu cuerpo?', help:'Una palabra o una frase.', req:true },
+      { id:'energia', type:'scale', label:'¿Cómo está tu energía en el día a día?', req:true, lo:'Agotada', hi:'Con mucha energía' }
+    ]},
+    { title:'Entrenamiento', sub:'Para armar una rutina que puedas sostener.', qs:[
+      { id:'entrena', type:'choice', label:'¿Entrenás actualmente?', req:true, opts:['No, hace tiempo que no','Lo intento, pero me cuesta sostenerlo','Sí, 1 o 2 veces por semana','Sí, 3 o más veces por semana'] },
+      { id:'donde', type:'multi', label:'¿Dónde vas a entrenar?', req:true, opts:['Gimnasio','En casa','Al aire libre','Un poco de cada uno'] },
+      { id:'material', type:'multi', label:'¿Con qué materiales contás?', help:'Si no tenés nada, no pasa nada: se arma igual.', opts:['Mancuernas','Bandas elásticas','Pelota','Soga','Tobilleras con peso','Colchoneta','Ninguno todavía','Otro'] },
+      { id:'dias', type:'choice', label:'¿Cuántos días por semana podés entrenar de verdad?', req:true, opts:['2 días','3 días','4 días','5 días o más'] },
+      { id:'tiempo', type:'choice', label:'¿Cuánto tiempo tenés por sesión?', req:true, opts:['20 a 30 minutos','30 a 45 minutos','45 a 60 minutos','Más de 1 hora'] },
+      { id:'objetivoEntreno', type:'multi', label:'¿Qué querés lograr con el entrenamiento?', opts:['Ganar fuerza','Tonificar','Fortalecer glúteos y piernas','Mejorar mi resistencia','Movilidad y postura','Sentirme con más energía','Volver a entrenar sin dolor'] },
+      { id:'lesiones', type:'long', label:'¿Tenés lesiones, molestias o alguna condición de salud que tenga en cuenta al armar tu rutina?', help:'Si no, escribí "ninguna".', ph:'Lesiones, dolores, cirugías, embarazo, etc.' }
+    ]},
+    { title:'Alimentación', sub:'Sin dietas rígidas: partimos de cómo comés hoy.', qs:[
+      { id:'comidas', type:'choice', label:'¿Cuántas comidas hacés en un día normal?', req:true, opts:['1 o 2','3','4','5 o más','Cambia cada día'] },
+      { id:'cocina', type:'choice', label:'¿Quién cocina en tu casa?', req:true, opts:['Yo','Otra persona','Compartimos','Como mucho afuera o pido'] },
+      { id:'dificultad', type:'multi', label:'¿Con qué te cuesta más a la hora de comer?', req:true, opts:['Organizarme','Tener tiempo para cocinar','Los antojos','Comer por ansiedad o por emoción','Picotear','Saltearme comidas','Comidas afuera y eventos','No sé qué comer','Ninguna en particular'] },
+      { id:'diaTipico', type:'long', label:'Contame cómo es un día típico de comida', help:'Desayuno, almuerzo, merienda, cena y colaciones. Lo que sea, tal cual.', req:true, ph:'Desayuno: … Almuerzo: …' },
+      { id:'restricciones', type:'long', label:'¿Tenés alergias, intolerancias o alimentos que no comés o no te gustan?', ph:'Si no, escribí "ninguna".' },
+      { id:'agua', type:'choice', label:'¿Cuánta agua tomás por día?', opts:['Poca (menos de 1 litro)','Entre 1 y 2 litros','Más de 2 litros','No lo sé'] },
+      { id:'planPrevio', type:'choice', label:'¿Hiciste algún plan de alimentación antes?', opts:['Sí, con una nutricionista','Sí, por mi cuenta o de internet','Nunca'] }
+    ]},
+    { title:'Mente y coaching', sub:'Lo que no se ve en una rutina, pero lo cambia todo.', qs:[
+      { id:'frena', type:'long', label:'¿Qué sentís que hoy te frena?', req:true, ph:'Pensamientos, hábitos, situaciones, miedos…' },
+      { id:'hablas', type:'choice', label:'¿Cómo te hablás cuando algo no sale como esperabas?', req:true, opts:['Con mucha exigencia','Con juicio','Depende del día','Con cariño y paciencia'] },
+      { id:'sueno', type:'choice', label:'¿Cuántas horas dormís por noche?', opts:['Menos de 5','Entre 5 y 6','Entre 7 y 8','Más de 8'] },
+      { id:'estres', type:'scale', label:'¿Cuánto estrés sentís hoy?', req:true, lo:'Muy poco', hi:'Muchísimo' },
+      { id:'necesitas', type:'multi', label:'¿Qué necesitás de mí en este proceso?', opts:['Motivación','Que me marque el rumbo','Flexibilidad para adaptar el plan','Escucha sin juicio','Que me exija un poco','Ayuda para organizarme'] }
+    ]},
+    { title:'Para cerrar', sub:'Último tramo.', qs:[
+      { id:'recursos', type:'multi', label:'Hoy, ¿con qué recursos contás para tu proceso?', help:'Hacer lo mejor que puedas con lo que tenés.', req:true, opts:['Tiempo','Energía','Presupuesto','Apoyo de mi entorno','Espacio para entrenar','Mucha motivación','Otro'] },
+      { id:'lista', type:'scale', label:'¿Qué tan lista te sentís para empezar?', req:true, lo:'Todavía dudo', hi:'Lista ya' },
+      { id:'tresMeses', type:'long', label:'¿Cómo te imaginás dentro de 3 meses si el proceso va bien?', req:true, ph:'Cómo te sentís, qué hacés distinto…' },
+      { id:'extra', type:'long', label:'¿Hay algo más que quieras contarme?' },
+      { id:'llamada', type:'choice', label:'¿Te gustaría que agendemos una llamada para conocernos?', help:'Una charla corta, sin compromiso, para que me cuentes más y resolvamos tus dudas.', opts:['Sí, quiero una llamada','Prefiero que me escribas por WhatsApp','Todavía no estoy segura'] },
+      { id:'franja', type:'multi', label:'Si querés llamada, ¿en qué días y horarios te queda cómodo?', help:'Podés marcar varias. Horario de Argentina.', opts:['Lunes a viernes por la mañana','Lunes a viernes por la tarde','Lunes a viernes por la noche','Sábados','Otro'] },
+      { id:'consent', type:'check', label:'Acepto que mis respuestas se usen solo para armar mi proceso en DVOLVE y que se traten con confidencialidad.', req:true }
+    ]}
+  ];
+
+  var form = document.getElementById('f');
+  var ALL = [];
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+  function render(){
+    var html = '';
+    SECTIONS.forEach(function(sec, si){
+      html += '<section class="block"><div class="block-head"><span class="n">'+(si+1)+'</span><div><h2>'+esc(sec.title)+'</h2><p>'+esc(sec.sub)+'</p></div></div>';
+      sec.qs.forEach(function(q){
+        ALL.push(q);
+        var star = q.req ? '<span class="star" aria-hidden="true">*</span>' : '';
+        html += '<div class="q" data-q="'+q.id+'" id="q-'+q.id+'">';
+        if(q.type === 'check'){
+          html += '<div class="opts" style="margin-top:0"><label class="opt multi"><input type="checkbox" id="'+q.id+'" name="'+q.id+'"><span>'+esc(q.label)+star+'</span></label></div>';
+        } else {
+          var lab = q.type==='short'||q.type==='long'||q.type==='date' ? '<label class="t" for="'+q.id+'">' : '<div class="t" id="l-'+q.id+'">';
+          var labEnd = q.type==='short'||q.type==='long'||q.type==='date' ? '</label>' : '</div>';
+          html += lab + esc(q.label) + star + labEnd;
+          if(q.help) html += '<p class="help">'+esc(q.help)+'</p>';
+          if(q.type==='short') html += '<input type="text" id="'+q.id+'" name="'+q.id+'" autocomplete="off"'+(q.mode==='tel'?' inputmode="tel"':'')+'>';
+          if(q.type==='date') html += '<input type="date" id="'+q.id+'" name="'+q.id+'">';
+          if(q.type==='long') html += '<textarea id="'+q.id+'" name="'+q.id+'" placeholder="'+esc(q.ph||'')+'"></textarea>';
+          if(q.type==='choice' || q.type==='multi'){
+            html += '<div class="opts" role="'+(q.type==='choice'?'radiogroup':'group')+'" aria-labelledby="l-'+q.id+'">';
+            q.opts.forEach(function(o, oi){
+              var id = q.id+'-'+oi, other = /^Otr[ao]$/.test(o);
+              html += '<label class="opt '+(q.type==='multi'?'multi':'')+'"><input type="'+(q.type==='choice'?'radio':'checkbox')+'" name="'+q.id+'" id="'+id+'" value="'+esc(o)+'"'+(other?' data-other="1"':'')+'><span>'+esc(o)+'</span></label>';
+            });
+            html += '</div><input type="text" class="other-input" id="'+q.id+'-otro" placeholder="Contame cuál" aria-label="Otra opción">';
+          }
+          if(q.type==='scale'){
+            html += '<div class="scale" role="radiogroup" aria-labelledby="l-'+q.id+'">';
+            for(var n=1;n<=5;n++) html += '<label class="opt"><input type="radio" name="'+q.id+'" id="'+q.id+'-'+n+'" value="'+n+'"><span>'+n+'</span></label>';
+            html += '</div><div class="scale-ends"><span>1 · '+esc(q.lo)+'</span><span>5 · '+esc(q.hi)+'</span></div>';
+          }
+        }
+        html += '<div class="msg" role="alert">Esta pregunta es obligatoria.</div></div>';
+      });
+      html += '</section>';
+    });
+    form.innerHTML = html;
+  }
+
+  function value(q){
+    if(q.type==='short'||q.type==='long'||q.type==='date') return document.getElementById(q.id).value.trim();
+    if(q.type==='check') return document.getElementById(q.id).checked ? 'Sí' : '';
+    if(q.type==='scale'){ var c = form.querySelector('input[name="'+q.id+'"]:checked'); return c ? c.value : ''; }
+    var vals = [];
+    form.querySelectorAll('input[name="'+q.id+'"]:checked').forEach(function(i){
+      if(i.dataset.other){ var t = document.getElementById(q.id+'-otro').value.trim(); vals.push('Otra: '+(t||'(sin especificar)')); }
+      else vals.push(i.value);
+    });
+    return vals;
+  }
+  function isEmpty(v){ return Array.isArray(v) ? v.length===0 : v===''; }
+
+  function progress(){
+    var req = ALL.filter(function(q){return q.req;}), done = req.filter(function(q){return !isEmpty(value(q));}).length;
+    document.getElementById('bar').style.width = Math.round(done/req.length*100)+'%';
+  }
+
+  var DRAFT = 'dvolve_borrador_v1';
+  function saveDraft(){
+    try{
+      var d = {}; ALL.forEach(function(q){ d[q.id] = value(q); });
+      d.__otros = {}; ALL.forEach(function(q){ var o = document.getElementById(q.id+'-otro'); if(o) d.__otros[q.id] = o.value; });
+      localStorage.setItem(DRAFT, JSON.stringify(d));
+    }catch(e){}
+  }
+  function loadDraft(){
+    try{
+      var raw = localStorage.getItem(DRAFT); if(!raw) return;
+      var d = JSON.parse(raw);
+      ALL.forEach(function(q){
+        var v = d[q.id]; if(v===undefined) return;
+        if(q.type==='short'||q.type==='long'||q.type==='date') document.getElementById(q.id).value = v;
+        else if(q.type==='check') document.getElementById(q.id).checked = (v==='Sí');
+        else if(q.type==='scale'){ var r = document.getElementById(q.id+'-'+v); if(r) r.checked = true; }
+        else (Array.isArray(v)?v:[]).forEach(function(x){
+          var i = form.querySelector('input[name="'+q.id+'"][value="'+(window.CSS&&CSS.escape?x.replace(/"/g,'\\"'):x)+'"]');
+          if(!i && /^Otra: /.test(x)){ i = form.querySelector('input[name="'+q.id+'"][data-other]'); if(i) document.getElementById(q.id+'-otro').value = x.replace(/^Otra: /,'').replace('(sin especificar)',''); }
+          if(i) i.checked = true;
+        });
+        var o = document.getElementById(q.id+'-otro'); if(o && d.__otros && d.__otros[q.id]) o.value = d.__otros[q.id];
+      });
+      syncOther();
+    }catch(e){}
+  }
+  function syncOther(){
+    ALL.forEach(function(q){
+      var o = document.getElementById(q.id+'-otro'); if(!o) return;
+      var on = !!form.querySelector('input[name="'+q.id+'"][data-other]:checked');
+      o.classList.toggle('show', on);
+    });
+  }
+
+  render(); loadDraft(); progress();
+  form.addEventListener('input', function(e){
+    var q = e.target.closest ? e.target.closest('.q') : null;
+    if(q) q.classList.remove('err');
+    syncOther(); progress(); saveDraft();
+  });
+  form.addEventListener('change', function(){ syncOther(); progress(); saveDraft(); });
+  form.addEventListener('submit', function(e){ e.preventDefault(); });
+
+  var lastText = '', lastName = 'respuestas';
+  function buildText(){
+    var d = new Date();
+    var fecha = d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear();
+    var out = 'DVOLVE · FORMULARIO DE INGRESO\nRespondido el '+fecha+'\n';
+    var i = 0;
+    SECTIONS.forEach(function(sec, si){
+      out += '\n==== '+(si+1)+'. '+sec.title.toUpperCase()+' ====\n';
+      sec.qs.forEach(function(q){
+        var v = value(q);
+        if(q.type==='check') return;
+        var ans = Array.isArray(v) ? (v.length ? v.join(', ') : '(sin respuesta)') : (v===''?'(sin respuesta)':v);
+        if(q.type==='date' && /^\d{4}-\d{2}-\d{2}$/.test(v)) ans = v.split('-').reverse().join('/');
+        if(q.type==='scale' && v) ans = v+' de 5';
+        out += '\n'+q.label+'\n  → '+ans.replace(/\n/g,'\n    ')+'\n';
+      });
+    });
+    out += '\nAcepto el uso confidencial de mis respuestas: Sí\n';
+    return out;
+  }
+  function fileName(){
+    var n = (value(ALL.filter(function(q){return q.id==='nombre';})[0])||'respuestas').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    return 'dvolve-' + (n||'respuestas') + '.txt';
+  }
+
+  document.getElementById('send').addEventListener('click', function(){
+    var first = null, hint = document.getElementById('hint');
+    ALL.forEach(function(q){
+      var box = document.getElementById('q-'+q.id), bad = false;
+      if(q.req && isEmpty(value(q))) bad = true;
+      box.classList.toggle('err', bad);
+      if(bad && !first) first = box;
+    });
+    if(first){
+      hint.textContent = 'Te faltan algunas respuestas obligatorias (marcadas en rojo).';
+      hint.className = 'hint bad';
+      first.scrollIntoView({behavior:'smooth', block:'center'});
+      return;
+    }
+    hint.className = 'hint'; hint.textContent = '';
+    lastText = buildText(); lastName = fileName();
+    var btn = document.getElementById('send');
+    if(document.getElementById('web').value){ showThanks(true); return; }   // anti-spam: un robot llenó el campo oculto
+    btn.disabled = true; btn.textContent = 'Enviando…';
+    sendToServer().then(function(ok){ btn.disabled = false; btn.textContent = 'Terminar y enviar mis respuestas'; showThanks(ok); });
+  });
+
+  // Pegá acá el link de tu agenda (Google Calendar / Calendly). Si queda vacío, el botón no aparece.
+  var CALL_URL = 'https://calendar.app.google/uKR4Dk7gKYC8akua9';
+  var MAIL_TO = 'dvolveprogram@gmail.com';
+  var SB_URL = 'https://xaguhsfmxqexiocxqtae.supabase.co', SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhhZ3Voc2ZteHFleGlvY3hxdGFlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ4MzYzMjYsImV4cCI6MjEwMDQxMjMyNn0.yhIhUHXDu3xATybfFXrkQs4ZmsAxMV3dP54uF2w7wfc';
+  function sendToServer(){
+    var items = [];
+    SECTIONS.forEach(function(sec){
+      sec.qs.forEach(function(q){
+        if(q.type==='check') return;
+        var v = value(q), ans = Array.isArray(v) ? v.join(', ') : v;
+        if(q.type==='date' && /^\d{4}-\d{2}-\d{2}$/.test(v)) ans = v.split('-').reverse().join('/');
+        items.push({ seccion: sec.title, pregunta: q.label, respuesta: ans });
+      });
+    });
+    sendMail(items);
+    var body = { nombre: value(ALL.filter(function(q){return q.id==='nombre';})[0]), whatsapp: value(ALL.filter(function(q){return q.id==='whatsapp';})[0]), answers: items };
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 15000);
+    return fetch(SB_URL + '/rest/v1/intake_responses', {
+      method:'POST',
+      headers:{ 'apikey':SB_KEY, 'Authorization':'Bearer '+SB_KEY, 'Content-Type':'application/json', 'Prefer':'return=minimal' },
+      body: JSON.stringify(body), signal: ctrl ? ctrl.signal : undefined
+    }).then(function(r){ clearTimeout(timer); return r.ok; }).catch(function(){ clearTimeout(timer); return false; });
+  }
+
+  function sendMail(items){
+    try{
+      var data = { _subject:'Nueva solicitud DVOLVE', _template:'table', _captcha:'false', _honey:'' };
+      data['Nombre'] = value(ALL.filter(function(q){return q.id==='nombre';})[0]);
+      data['WhatsApp'] = value(ALL.filter(function(q){return q.id==='whatsapp';})[0]);
+      items.forEach(function(it, n){ data[(n<9?'0':'')+(n+1)+'. '+it.pregunta] = it.respuesta || '(sin respuesta)'; });
+      fetch('https://formsubmit.co/ajax/' + MAIL_TO, { method:'POST', headers:{ 'Content-Type':'application/json', 'Accept':'application/json' }, body: JSON.stringify(data) }).catch(function(){});
+    }catch(e){}
+  }
+
+  function showThanks(ok){
+    var nm = value(ALL.filter(function(q){return q.id==='nombre';})[0]).split(' ')[0];
+    document.getElementById('thanksName').textContent = nm ? ('Te leo con atención, '+nm) : 'Ya está todo listo';
+    document.getElementById('okMode').style.display = ok ? 'block' : 'none';
+    if(CALL_URL){ document.getElementById('callBtn').href = CALL_URL; document.getElementById('callBox').style.display = 'block'; }
+    document.getElementById('failMode').style.display = ok ? 'none' : 'block';
+    document.getElementById('formwrap').querySelector('.intro').style.display = 'none';
+    form.style.display = 'none';
+    document.querySelector('.submit-zone').style.display = 'none';
+    document.querySelector('header.hero').style.paddingBottom = '90px';
+    var t = document.getElementById('thanks'); t.style.display = 'block';
+    t.style.marginTop = '-50px'; t.style.position='relative'; t.style.zIndex='2';
+    window.scrollTo({top:0, behavior:'smooth'});
+    document.getElementById('bar').style.width = '100%';
+    if(ok){ try{ localStorage.removeItem(DRAFT); }catch(e){} }
+  }
+
+  function flash(msg){ var f = document.getElementById('flash'); f.textContent = msg; setTimeout(function(){ f.textContent=''; }, 5000); }
+  function download(){
+    var blob = new Blob([lastText], {type:'text/plain;charset=utf-8'});
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = lastName;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+    flash('Listo, el archivo se descargó. Mandámelo por WhatsApp.');
+  }
+  document.getElementById('dlBtn').addEventListener('click', download);
+  document.getElementById('dlBtn2').addEventListener('click', download);
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var file;
+    try{ file = new File([lastText], lastName, {type:'text/plain'}); }catch(e){}
+    if(file && navigator.canShare && navigator.canShare({files:[file]})){
+      navigator.share({files:[file], title:'Mis respuestas · DVOLVE'}).catch(function(){});
+    } else { download(); }
+  });
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var done = function(){ flash('Copiado. Pegalo en un mensaje y mandámelo.'); };
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(lastText).then(done, function(){ flash('No se pudo copiar. Usá "Descargar el archivo".'); }); }
+    else { flash('No se pudo copiar. Usá "Descargar el archivo".'); }
+  });
+})();
+</script>
+</body>
+</html>
