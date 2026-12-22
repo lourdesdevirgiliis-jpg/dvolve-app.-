@@ -1321,6 +1321,27 @@
     .main{ padding: 26px 18px 60px; }
   }
   /* Botón de cerrar sesión: siempre visible, flotando arriba de todo, en cualquier tamaño de pantalla */
+  #floating-save-btn{
+    position: fixed;
+    bottom: 18px;
+    right: 160px;
+    z-index: 999;
+    background: #A890D8;
+    color: #2B1E2E;
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    box-shadow: 0 8px 24px -6px rgba(0,0,0,0.45);
+    display: none;
+    border: none;
+    cursor: pointer;
+  }
+  #floating-save-btn.saving{ opacity: .75; }
+  #floating-save-btn.done{ background: #3E7C4F; color: #fff; }
+  #floating-save-btn.bad{ background: #A8446E; color: #fff; }
   #floating-logout-btn{
     position: fixed;
     bottom: 18px;
@@ -1342,6 +1363,7 @@
 <body>
 
 <!-- ================= LOGIN ================= -->
+<button id="floating-save-btn" type="button">💾 Guardar</button>
 <button id="floating-logout-btn" type="button">Cerrar sesión</button>
 
 <section class="login-screen" id="login-screen">
@@ -2712,6 +2734,7 @@
     loginScreen.style.display = 'none';
     appShell.classList.add('active');
     document.getElementById('floating-logout-btn').style.display = 'block';
+    document.getElementById('floating-save-btn').style.display = (currentRole === 'coach') ? 'block' : 'none';
     loadState();
   }
 
@@ -2808,6 +2831,7 @@
     document.body.classList.remove('viewer-mode');
     appShell.classList.remove('active');
     document.getElementById('floating-logout-btn').style.display = 'none';
+    document.getElementById('floating-save-btn').style.display = 'none';
     loginScreen.style.display = 'flex';
   }
   document.getElementById('logout-btn').addEventListener('click', doLogout);
@@ -3465,12 +3489,31 @@
       if(error){
         console.error('No se pudo guardar en Supabase:', error.message);
         showAppNotice('⚠️ El último cambio NO se guardó: ' + error.message, false);
+        return false;
+      } else {
+        showAppNotice('✓ Guardado', true);
+        return true;
       }
     }catch(err){
       console.error('No se pudo guardar en Supabase', err);
       showAppNotice('⚠️ El último cambio NO se guardó. Revisá tu conexión.', false);
+      return false;
     }
   }
+
+  // ---- Botón "Guardar": la coach lo toca y se guarda todo lo que editó ----
+  document.getElementById('floating-save-btn').addEventListener('click', async () => {
+    const btn = document.getElementById('floating-save-btn');
+    if(btn.classList.contains('saving')) return;
+    // Si todavía está escribiendo en un campo, lo "suelta" para que ese texto también quede
+    try{ if(document.activeElement && document.activeElement !== document.body) document.activeElement.blur(); }catch(e){}
+    btn.className = 'saving'; btn.textContent = 'Guardando…';
+    await new Promise(r => setTimeout(r, 250));
+    const ok = await saveState();
+    btn.className = ok ? 'done' : 'bad';
+    btn.textContent = ok ? '✓ Guardado' : '⚠️ No se guardó';
+    setTimeout(() => { btn.className = ''; btn.textContent = '💾 Guardar'; }, ok ? 2200 : 5000);
+  });
 
   function deepClone(obj){
     try{ return structuredClone(obj); }
