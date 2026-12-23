@@ -1409,6 +1409,7 @@
   .admin-tab.active{ background:var(--espresso); color:var(--gold-light); border-color:var(--espresso); }
 
   .users-table td, .users-table th{ text-align:left; }
+  .user-del-btn{ margin-left:8px; color:#A8446E !important; border-color:#A8446E !important; background:transparent !important; }
   .role-tag{
     font-size:0.72rem; padding:3px 10px; border-radius:999px;
     background: rgba(176,141,87,0.15); color:var(--gold);
@@ -2068,7 +2069,7 @@
           <h2>Alumnas registradas</h2>
           <p class="panel-sub">Estas ya pueden entrar con su email y contraseña. Con "Modificar plan" le armás la rutina semanal a cada una.</p>
           <table class="table users-table">
-            <thead><tr><th>Nombre</th><th>Email</th><th>Rol</th><th>Plan</th></tr></thead>
+            <thead><tr><th>Nombre</th><th>Email</th><th>Rol</th><th>Acciones</th></tr></thead>
             <tbody id="users-tbody"></tbody>
           </table>
         </div>
@@ -4127,6 +4128,26 @@
     });
   }
 
+  async function deleteStudentAccount(u, btn){
+    if(currentRole !== 'coach') return;
+    const nombre = u.name || u.email;
+    if(!confirm('¿Eliminar la cuenta de ' + nombre + ' (' + u.email + ')?\n\nSe borra su cuenta y TODO lo que registró: entrenamientos, rachas, respuestas a ejercicios y comentarios.\n\nNo se puede deshacer.')) return;
+    if(!confirm('Última confirmación: ¿eliminás definitivamente a ' + nombre + '?')) return;
+    const old = btn.textContent; btn.disabled = true; btn.textContent = 'Eliminando…';
+    try{
+      const { error } = await sb.rpc('delete_student', { p_user: u.id });
+      if(error) throw error;
+      studentsFetchedAt = 0; cachedRealStudents = cachedRealStudents.filter(x => x.id !== u.id);
+      showAppNotice('Cuenta de ' + nombre + ' eliminada ✓', true);
+      renderRealUsersTable();
+      if(typeof refreshStudentSelects === 'function') refreshStudentSelects();
+    }catch(err){
+      btn.disabled = false; btn.textContent = old;
+      const faltaSql = /function|schema cache|does not exist|Could not find/i.test(err.message || '');
+      showAppNotice(faltaSql ? '⚠️ Falta correr 9-ELIMINAR-ALUMNA.sql en Supabase.' : '⚠️ No se pudo eliminar: ' + (err.message || 'error'), false);
+    }
+  }
+
   async function renderRealUsersTable(){
     const tbody = document.getElementById('users-tbody');
     if(!tbody) return;
@@ -4144,6 +4165,12 @@
           btn.textContent = 'Modificar plan';
           btn.addEventListener('click', () => openPlanEditor(u));
           tr.lastElementChild.appendChild(btn);
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'add-shopping-item-btn user-del-btn';
+          del.textContent = 'Eliminar cuenta';
+          del.addEventListener('click', () => deleteStudentAccount(u, del));
+          tr.lastElementChild.appendChild(del);
         }
         tbody.appendChild(tr);
       });
