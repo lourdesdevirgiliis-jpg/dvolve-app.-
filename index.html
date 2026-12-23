@@ -595,6 +595,15 @@
     pointer-events: auto !important;
     opacity: 1;
   }
+  /* Textos editables: que el espacio entre palabras se vea y se escriba bien en iPad/iPhone (Safari) */
+  [contenteditable="true"]{
+    white-space: pre-wrap;
+    word-break: break-word;
+    -webkit-user-select: text;
+    user-select: text;
+    -webkit-user-modify: read-write;
+    -webkit-touch-callout: default;
+  }
   body.viewer-mode [contenteditable]{
     pointer-events: none;
     cursor: default;
