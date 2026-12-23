@@ -6003,6 +6003,29 @@
     });
   }
 
+  // Títulos editables dentro de botones (meses, categorías, etc.): en iPad/Safari la barra espaciadora
+  // "aprieta" el botón y no escribe el espacio. Acá se escribe el espacio a mano y se frena el click del botón.
+  (function(){
+    const inBtn = t => t && t.closest && t.isContentEditable !== false && t.closest('[contenteditable="true"]') && t.closest('[contenteditable="true"]').closest('button');
+    function isSpace(e){ return e.key === ' ' || e.code === 'Space' || e.key === 'Spacebar'; }
+    document.addEventListener('keydown', e => {
+      if(!isSpace(e) || !inBtn(e.target)) return;
+      e.preventDefault(); e.stopPropagation();
+      if(!e.repeat || true) document.execCommand('insertText', false, ' ');
+    }, true);
+    document.addEventListener('keyup', e => {
+      if(isSpace(e) && inBtn(e.target)){ e.preventDefault(); e.stopPropagation(); }
+    }, true);
+    document.addEventListener('keypress', e => {
+      if(isSpace(e) && inBtn(e.target)){ e.preventDefault(); e.stopPropagation(); }
+    }, true);
+    // Enter dentro de un título editable: que cierre el teclado en vez de "apretar" el botón
+    document.addEventListener('keydown', e => {
+      if(e.key !== 'Enter' || !inBtn(e.target)) return;
+      e.preventDefault(); e.stopPropagation(); e.target.blur();
+    }, true);
+  })();
+
   // ---- Coaching: videos personalizados por mes (4 meses, cada video asignado a alumnas puntuales) ----
   let activeCoachingMonth = 0;
 
