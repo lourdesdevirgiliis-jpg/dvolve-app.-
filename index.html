@@ -617,6 +617,7 @@
   body.viewer-mode #add-user-form,
   body.viewer-mode .flyer-title,
   body.viewer-mode .video-assign,
+  body.viewer-mode .ex-coach-only,
   body.viewer-mode .recipe-open-btn ~ .edit-photo{
     display: none !important;
   }
@@ -1236,6 +1237,109 @@
   .resource-card h4{ font-family: var(--font-serif); font-size:1.15rem; font-weight:500; margin:8px 0 4px; color:var(--espresso); }
   .resource-card p{ color:var(--ink-soft); font-size:0.82rem; }
 
+
+
+  /* ---- Coaching: estética nueva (banner, recorrido de meses, tarjetas) ---- */
+  #banner-coaching{
+    display:block; aspect-ratio:auto; min-height:190px; max-height:none; border-radius:30px; padding:36px 44px; cursor:pointer;
+    background:linear-gradient(120deg,#804E6C 0%,#5b3550 60%,#2B1E2E 100%); box-shadow:0 18px 40px -22px rgba(43,30,46,.55);
+  }
+  #banner-coaching:before{ content:""; position:absolute; right:-40px; top:-60px; width:280px; height:280px; border-radius:50%; background:rgba(168,144,216,.35); z-index:1; pointer-events:none; }
+  #banner-coaching:after{ content:""; position:absolute; right:150px; bottom:-90px; width:200px; height:200px; border-radius:50%; background:rgba(233,206,169,.22); z-index:1; pointer-events:none; }
+  #banner-coaching.has-media{ min-height:230px; }
+  #banner-coaching.has-media:before{ inset:0; right:auto; top:0; width:100%; height:100%; border-radius:0; background:linear-gradient(90deg,rgba(43,30,46,.78),rgba(43,30,46,.25)); }
+  #banner-coaching.has-media:after{ display:none; }
+  #banner-coaching .coa-hero-text{ position:relative; z-index:2; max-width:640px; }
+  #banner-coaching h1{ font-size:clamp(2.1rem,4.6vw,2.9rem); font-weight:500; color:#F7F0E4; outline:none; }
+  #banner-coaching .sub{ color:#e9dcc9; font-size:0.98rem; margin-top:6px; outline:none; }
+  #banner-coaching .banner-placeholder{ position:absolute; top:16px; right:18px; z-index:3; font-size:0.72rem; padding:6px 14px; border-radius:999px; background:rgba(247,240,228,.16); color:#F7F0E4; }
+  body.viewer-mode #banner-coaching .banner-placeholder{ display:none !important; }
+  .month-path{ display:flex; align-items:flex-start; margin:26px 4px 8px; overflow-x:auto; padding-bottom:6px; }
+  .mstep{ flex:1 0 118px; text-align:center; position:relative; cursor:pointer; padding:0 4px; }
+  .mstep:not(:last-child):after{ content:""; position:absolute; top:21px; left:calc(50% + 30px); right:calc(-50% + 30px); height:3px; background:#CCBCAC; border-radius:3px; }
+  .mstep.done:not(:last-child):after{ background:#A890D8; }
+  .mcirc{ width:44px; height:44px; border-radius:50%; margin:0 auto 9px; display:flex; align-items:center; justify-content:center; font-size:0.95rem; font-weight:500; background:#F7F0E4; border:2px solid #CCBCAC; color:#9a8c98; transition:all .2s; }
+  .mstep.done .mcirc{ background:#A890D8; border-color:#A890D8; color:#2B1E2E; }
+  .mstep.on .mcirc{ background:#2B1E2E; border-color:#2B1E2E; color:#E9CEA9; box-shadow:0 0 0 6px rgba(168,144,216,.35); }
+  .mstep.add .mcirc{ border-style:dashed; background:transparent; font-size:1.3rem; color:#9a8c98; }
+  .mlabel{ font-size:0.86rem; font-weight:500; color:var(--espresso); outline:none; border-bottom:1px dashed transparent; display:inline-block; min-width:40px; line-height:1.3; }
+  .mlabel:focus{ border-bottom-color:var(--gold); }
+  .msub{ display:block; font-size:0.72rem; color:#8a7d8a; margin-top:2px; }
+  .ex-section-title{ font-family:inherit; font-size:0.72rem; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:#804E6C; margin:30px 4px 4px; }
+  .ex-set{ border:none; border-radius:26px; box-shadow:0 10px 30px rgba(43,30,46,.07); position:relative; overflow:hidden; }
+  .ex-num{ position:absolute; right:24px; top:12px; font-family:var(--font-serif); font-size:4.2rem; line-height:1; color:#A890D8; opacity:.28; pointer-events:none; }
+  .ex-chips{ margin:2px 0 12px; }
+  .ex-chip{ display:inline-block; font-size:0.72rem; padding:5px 13px; border-radius:999px; background:rgba(168,144,216,.25); color:#2B1E2E; margin-right:6px; }
+  .ex-chip.gold{ background:rgba(233,206,169,.65); }
+  .ex-chip.dark{ background:#2B1E2E; color:#E9CEA9; }
+  .coaching-video-card{ border:none; border-radius:26px; box-shadow:0 10px 30px rgba(43,30,46,.07); }
+  .ex-send{ background:#2B1E2E; color:#E9CEA9; }
+  .ex-choice:has(input:checked){ border-color:#A890D8; background:#F4EFFC; }
+
+  /* ---- Mensaje de Lula en la página principal ---- */
+  .lula-note{ position:relative; margin:18px 0 6px; padding:22px 30px 18px; border-radius:26px; background:linear-gradient(135deg,#F1E8FB 0%,#F7F0E4 70%); box-shadow:0 10px 30px rgba(43,30,46,.07); overflow:hidden; }
+  .lula-note-quote{ position:absolute; right:20px; top:-18px; font-family:var(--font-serif); font-size:8rem; line-height:1; color:#A890D8; opacity:.28; pointer-events:none; }
+  .lula-note-k{ font-size:0.7rem; letter-spacing:.2em; text-transform:uppercase; color:#804E6C; font-weight:500; margin-bottom:8px; position:relative; }
+  .lula-note-text{ font-family:var(--font-serif); font-style:italic; font-size:clamp(1.35rem,2.6vw,1.75rem); line-height:1.3; color:#2B1E2E; white-space:pre-wrap; position:relative; max-width:760px; }
+  .lula-note-sign{ margin-top:10px; font-size:0.85rem; color:#804E6C; position:relative; }
+  .lula-editor{ margin:10px 0 6px; padding:18px 22px; border:1.5px dashed #A890D8; border-radius:22px; background:rgba(168,144,216,.08); }
+  .lula-ed-top{ display:flex; flex-wrap:wrap; gap:4px 12px; align-items:baseline; margin-bottom:10px; }
+  .lula-ed-top span{ font-size:0.78rem; color:var(--ink-soft); }
+  .lula-ed-row{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:8px 0; }
+  .lula-ed-row label{ font-size:0.82rem; color:var(--ink-soft); }
+  #lula-text{ width:100%; padding:12px 14px; border-radius:14px; border:1px solid var(--hairline); background:#fff; font-family:var(--font-serif); font-style:italic; font-size:1.2rem; line-height:1.35; color:#2B1E2E; resize:vertical; }
+  #lula-text:focus{ outline:none; border-color:#A890D8; }
+  .lula-current{ font-size:0.84rem; color:#4a3a4a; background:#fff; border-radius:12px; padding:9px 14px; margin:6px 0 8px; line-height:1.4; }
+  .lula-current i{ font-family:var(--font-serif); font-size:1.05rem; }
+  .lula-current button{ margin-left:8px; background:none; border:none; color:#804E6C; text-decoration:underline; cursor:pointer; font:inherit; font-size:0.8rem; }
+  .lula-ed-hint{ font-size:0.74rem; color:var(--ink-soft); margin-top:4px; }
+  /* Ejercicios por mes (preguntas escritas) */
+  .ex-set{ padding:24px 26px; background:var(--card); margin-bottom:22px; }
+  .ex-set-kicker{ font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold); margin-bottom:6px; }
+  .ex-set .book-title{ font-size:1.3rem; margin-bottom:6px; }
+  .ex-set .book-desc{ margin-bottom:14px; }
+  .ex-q{ margin-top:16px; }
+  .ex-q-row{ display:flex; gap:10px; align-items:flex-start; }
+  .ex-q-num{ font-family:var(--font-serif); color:var(--gold); font-size:1.1rem; line-height:1.4; min-width:22px; }
+  .ex-q-text{ flex:1; font-size:0.95rem; color:var(--espresso); line-height:1.45; min-height:1.4em; outline:none; border-bottom:1px dashed transparent; }
+  .ex-q-text:focus{ border-bottom-color:var(--gold); }
+  .ex-q-del{ color:#A8446E; cursor:pointer; font-size:0.9rem; padding:0 4px; }
+  .ex-answer{ width:100%; margin-top:8px; padding:12px 14px; border-radius:12px; border:1px solid var(--hairline); background:var(--cream); font-family:inherit; font-size:0.92rem; line-height:1.5; color:var(--ink); resize:vertical; min-height:90px; }
+  .ex-answer:focus{ outline:none; border-color:var(--gold); }
+  .ex-q-type{ margin:8px 0 0 32px; padding:5px 12px; border:1px solid var(--hairline); border-radius:999px; background:var(--cream); font:inherit; font-size:0.78rem; color:var(--ink-soft); }
+  .ex-opts-edit{ margin:8px 0 0 32px; }
+  .ex-opt-row{ display:flex; align-items:center; gap:8px; margin-bottom:6px; }
+  .ex-opt-dot{ width:14px; height:14px; border:1.5px solid var(--gold); border-radius:50%; flex-shrink:0; }
+  .ex-opts-edit.multi .ex-opt-dot{ border-radius:4px; }
+  .ex-opt-text{ flex:1; font-size:0.9rem; outline:none; border-bottom:1px dashed transparent; min-height:1.3em; }
+  .ex-opt-text:focus{ border-bottom-color:var(--gold); }
+  .ex-opts-multi{ display:flex; align-items:center; gap:8px; font-size:0.8rem; color:var(--ink-soft); margin-top:8px; cursor:pointer; }
+  .ex-choices{ margin:10px 0 0 32px; }
+  .ex-choice{ display:flex; align-items:flex-start; gap:10px; padding:11px 14px; margin-bottom:8px; border:1px solid var(--hairline); border-radius:12px; background:var(--cream); font-size:0.92rem; cursor:pointer; line-height:1.4; }
+  .ex-choice input{ margin-top:3px; accent-color:var(--gold); width:17px; height:17px; flex-shrink:0; }
+  .ex-choice:has(input:checked){ border-color:var(--gold); background:#fff; }
+  .ex-hint{ font-size:0.75rem; color:var(--ink-soft); margin:6px 0 0 32px; }
+  .ex-actions{ display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:18px; }
+  .ex-send{ background:var(--espresso); color:var(--gold-light); border:none; border-radius:999px; padding:11px 24px; font:inherit; font-size:0.88rem; cursor:pointer; }
+  .ex-send:disabled{ opacity:0.5; cursor:default; }
+  .ex-status{ font-size:0.8rem; color:var(--ink-soft); }
+  .ex-status.ok{ color:#4E7A5A; }
+  .ex-add-q{ margin-top:14px; font-size:0.82rem; color:var(--gold); cursor:pointer; text-decoration:underline; background:none; border:none; font-family:inherit; padding:2px 0; }
+  .ex-who-all{ display:flex; align-items:center; gap:8px; font-size:0.88rem; margin-bottom:10px; cursor:pointer; }
+  .ex-section-sub{ font-size:0.82rem; color:var(--ink-soft); margin-bottom:16px; }
+  .rsp-card{ border:1px solid var(--hairline); border-radius:14px; background:var(--card); margin-bottom:14px; overflow:hidden; }
+  .rsp-who{ padding:14px 18px; background:var(--espresso); color:var(--gold-light); display:flex; flex-wrap:wrap; gap:4px 14px; align-items:baseline; }
+  .rsp-who b{ font-family:var(--font-serif); font-size:1.15rem; font-weight:500; }
+  .rsp-who span{ font-size:0.8rem; opacity:0.8; }
+  .rsp-set{ padding:16px 18px; border-top:1px solid var(--hairline); }
+  .rsp-set:first-of-type{ border-top:none; }
+  .rsp-badge{ display:inline-block; font-size:10px; letter-spacing:0.14em; text-transform:uppercase; background:var(--cream); color:var(--gold); border:1px solid var(--hairline); border-radius:999px; padding:3px 11px; }
+  .rsp-set-title{ font-family:var(--font-serif); font-size:1.1rem; color:var(--espresso); margin:8px 0 2px; }
+  .rsp-set-meta{ font-size:0.78rem; color:var(--ink-soft); margin-bottom:6px; }
+  .rsp-qn{ font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold); margin-top:14px; }
+  .rsp-copy{ margin-top:12px; }
+  .rsp-sel{ padding:8px 14px; border:1px solid var(--hairline); border-radius:999px; background:var(--card); font:inherit; font-size:0.85rem; color:var(--espresso); }
+  .rsp-filters{ display:flex; flex-wrap:wrap; gap:10px; margin:14px 0 18px; align-items:center; }
   .coaching-video-card{
     border:1px solid var(--hairline); border-radius:14px; padding:20px;
     background:var(--card); margin-bottom:22px;
@@ -1464,6 +1568,32 @@
           <h1 id="dashboard-greeting">Hola</h1>
           <p class="hero-line" id="dashboard-motivational">"<span id="motivational-text" contenteditable="true">El progreso no se mide en un día, se construye en cada sesión que elegís mostrarte.</span>"</p>
         </div>
+      </div>
+
+      <div class="lula-note" id="lula-note" style="display:none">
+        <span class="lula-note-quote">&ldquo;</span>
+        <div class="lula-note-k">De Lula para vos</div>
+        <div class="lula-note-text" id="lula-note-text"></div>
+        <div class="lula-note-sign">— Lula 💜</div>
+      </div>
+
+      <div class="lula-editor" id="lula-editor" style="display:none">
+        <div class="lula-ed-top">
+          <b>✍️ Tu mensaje para las alumnas</b>
+          <span>Aparece en su página principal, abajo del saludo.</span>
+        </div>
+        <div class="lula-ed-row">
+          <label for="lula-target">¿Para quién?</label>
+          <select id="lula-target" class="rsp-sel"></select>
+        </div>
+        <div class="lula-current" id="lula-current" style="display:none"></div>
+        <textarea id="lula-text" rows="3" maxlength="400" placeholder="Primero elegí para quién es el mensaje…"></textarea>
+        <div class="lula-ed-row">
+          <button type="button" class="ex-send" id="lula-save">Guardar mensaje</button>
+          <button type="button" class="fu-btn" id="lula-clear">Quitar mensaje</button>
+          <span class="ex-status" id="lula-status"></span>
+        </div>
+        <p class="lula-ed-hint">Si le escribís otra vez a la misma persona, el mensaje nuevo reemplaza al anterior. Si una alumna no tiene mensaje propio, ve el general. Los que tienen ✓ ya tienen mensaje.</p>
       </div>
 
       <div class="week-strip" id="week-strip"></div>
@@ -1734,25 +1864,27 @@
 
     <!-- COACHING -->
     <section class="section" id="coaching">
-      <div class="topbar">
-        <div>
-          <h1 data-tkey="section-coa-title" contenteditable="true">Coaching</h1>
-          <p class="sub" data-tkey="section-coa-sub" contenteditable="true">Tu biblioteca de acompañamiento — sumá todo lo que quieras.</p>
-        </div>
+      <div class="topbar" style="justify-content:flex-end;margin-bottom:14px;">
         <div class="avatar">M</div>
       </div>
 
       <div class="section-banner" id="banner-coaching">
-        <div class="banner-placeholder"><span class="plus">+</span>Subí una foto o un video corto</div>
+        <div class="banner-placeholder">📷 Cambiar foto de fondo</div>
         <input type="file" accept="image/*,video/*">
+        <div class="coa-hero-text">
+          <h1 data-tkey="section-coa-title" contenteditable="true">Coaching</h1>
+          <p class="sub" data-tkey="section-coa-sub" contenteditable="true">Un recorrido para conocerte, quererte y confiar en vos.</p>
+        </div>
       </div>
 
-      <div class="admin-tabs" id="coaching-month-tabs"></div>
+      <div class="month-path" id="coaching-month-tabs"></div>
 
       <!-- MESES: videos personalizados por alumna -->
       <div class="coaching-panel" id="coaching-months-panel">
         <div id="coaching-month-videos"></div>
         <button class="add-exercise-btn" id="add-coaching-video-btn">+ Agregar video a este mes</button>
+        <div id="coaching-month-exercises"></div>
+        <button class="add-exercise-btn" id="add-coaching-exercises-btn">+ Agregar ejercicios para completar</button>
       </div>
 
       <!-- E-BOOKS: opción extra, no es el contenido principal -->
@@ -1853,10 +1985,25 @@
         <button class="admin-tab" data-admin="datos">Datos de alumnas</button>
         <button class="admin-tab" data-admin="seguimiento">Seguimiento</button>
         <button class="admin-tab" data-admin="solicitudes" id="tab-solicitudes">Solicitudes</button>
+        <button class="admin-tab" data-admin="respuestas" id="tab-respuestas">Respuestas</button>
         <button class="admin-tab" data-admin="nutricion">Nutrición</button>
         <button class="admin-tab" data-admin="marca">Marca</button>
         <button class="admin-tab" data-admin="contenido">Entrenamientos</button>
         <button class="admin-tab" data-admin="multimedia">Multimedia</button>
+      </div>
+
+      <div class="admin-panel" id="admin-respuestas">
+        <div class="panel">
+          <h2>Respuestas de las alumnas</h2>
+          <p class="panel-sub">Lo que cada alumna escribió en los ejercicios de cada mes. Solo lo ves vos y la propia alumna.</p>
+          <div class="rsp-filters">
+            <select id="rsp-student" class="rsp-sel"><option value="">Todas las alumnas</option></select>
+            <select id="rsp-month" class="rsp-sel"><option value="">Todos los meses</option></select>
+            <select id="rsp-set" class="rsp-sel"><option value="">Todos los bloques</option></select>
+            <button class="fu-btn" id="rsp-refresh" type="button">↻ Actualizar</button>
+          </div>
+          <div id="rsp-list"><p class="panel-sub">Cargando…</p></div>
+        </div>
       </div>
 
       <div class="admin-panel" id="admin-solicitudes">
@@ -2745,6 +2892,7 @@
     document.getElementById('floating-logout-btn').style.display = 'block';
     document.getElementById('floating-save-btn').style.display = (currentRole === 'coach') ? 'block' : 'none';
     loadState();
+    initLulaNote();
   }
 
   loginForm.addEventListener('submit', async (e) => {
@@ -2835,7 +2983,7 @@
 
   async function doLogout(){
     await sb.auth.signOut();
-    currentUser = null;
+    currentUser = null; myAnswers = {}; myAnswersLoaded = false; lulaRows = {}; document.getElementById('lula-note').style.display = 'none';
     viewerLockObserver.disconnect();
     document.body.classList.remove('viewer-mode');
     appShell.classList.remove('active');
@@ -4075,7 +4223,7 @@
   document.querySelectorAll('.section-banner').forEach(banner => {
     if(banner.id === 'recipe-detail-banner') return;   // este es por receta, se maneja aparte
     const input = banner.querySelector('input[type="file"]');
-    banner.addEventListener('click', () => input.click());
+    banner.addEventListener('click', (e) => { if(e.target.closest('[contenteditable="true"]')) return; input.click(); });
     input.addEventListener('click', e => e.stopPropagation());
     input.addEventListener('change', async () => {
       const file = input.files[0];
@@ -4093,6 +4241,7 @@
   function applyBannerMedia(banner, url, isVideo){
     const placeholder = banner.querySelector('.banner-placeholder');
     if(placeholder) placeholder.style.display = 'none';
+    if(banner.id === 'banner-coaching') banner.classList.add('has-media');
     let media = banner.querySelector('img, video');
     if(media) media.remove();
     if(isVideo){
@@ -6029,30 +6178,442 @@
   // ---- Coaching: videos personalizados por mes (4 meses, cada video asignado a alumnas puntuales) ----
   let activeCoachingMonth = 0;
 
+  function monthIsDone(m){
+    if(currentRole === 'coach' || !currentUser) return false;
+    const email = currentUser.email;
+    const sets = (Array.isArray(m.exercises) ? m.exercises : []).filter(x => exSetVisibleFor(x, false, email) && Array.isArray(x.questions) && x.questions.length);
+    if(!sets.length) return false;
+    return sets.every(x => x.questions.every(q => { const a = myAnswers[x.id + '|' + q.id]; return a && a.text && a.text.trim(); }));
+  }
+
   function renderCoachingMonthTabs(){
     const wrap = document.getElementById('coaching-month-tabs');
     if(!wrap || !STATE.coaching.months) return;
     wrap.innerHTML = '';
+    const isCoach = currentRole === 'coach';
     STATE.coaching.months.forEach((m, idx) => {
-      const btn = document.createElement('button');
-      btn.className = 'admin-tab' + (idx === activeCoachingMonth ? ' active' : '');
-      btn.innerHTML = `<span contenteditable="true" data-field="label">${escapeHtml(m.label)}</span>`;
-      btn.addEventListener('click', (e) => {
-        if(e.target.closest('[contenteditable="true"]')) return;
+      const done = monthIsDone(m), on = idx === activeCoachingMonth;
+      const step = document.createElement('div');
+      step.className = 'mstep' + (on ? ' on' : '') + (done ? ' done' : '');
+      step.innerHTML = '<div class="mcirc">' + (done && !on ? '✓' : (idx + 1)) + '</div>' +
+        '<div class="mlabel"' + (isCoach ? ' contenteditable="true"' : '') + '>' + escapeHtml(m.label) + '</div>' +
+        '<span class="msub">' + (on ? (isCoach ? 'editando' : 'estás acá') : (done ? 'Completo ✓' : (/^\s*mes\s*\d+\s*$/i.test(m.label) ? '' : 'Mes ' + (idx + 1)))) + '</span>';
+      step.addEventListener('click', (e) => {
+        if(isCoach && on && e.target.closest('.mlabel')) return;   // editar el nombre del mes
+        if(on) return;
         activeCoachingMonth = idx;
         renderCoachingMonths();
       });
-      const label = btn.querySelector('[contenteditable]');
-      label.addEventListener('click', e => e.stopPropagation());
-      label.addEventListener('blur', () => {
-        STATE.coaching.months[idx].label = label.textContent.trim() || m.label;
-        saveState();
-      });
-      wrap.appendChild(btn);
+      const label = step.querySelector('.mlabel');
+      if(isCoach){
+        label.addEventListener('click', e => { if(on) e.stopPropagation(); });
+        label.addEventListener('blur', () => {
+          STATE.coaching.months[idx].label = label.textContent.trim() || m.label;
+          saveState();
+        });
+      }
+      wrap.appendChild(step);
     });
+    if(isCoach){
+      const add = document.createElement('div');
+      add.className = 'mstep add ex-coach-only';
+      add.innerHTML = '<div class="mcirc">+</div><div class="mlabel" style="color:#8a7d8a">Agregar mes</div>';
+      add.addEventListener('click', () => {
+        STATE.coaching.months.push({ label: 'Mes ' + (STATE.coaching.months.length + 1), videos: [], exercises: [] });
+        activeCoachingMonth = STATE.coaching.months.length - 1;
+        saveState(); renderCoachingMonths();
+      });
+      wrap.appendChild(add);
+    }
   }
 
+
+  // ---- Mensaje de Lula en la página principal (tabla coach_messages, ver 8-MENSAJES.sql) ----
+  let lulaRows = {};   // { target: message }
+  function lulaShowNote(text){
+    const box = document.getElementById('lula-note');
+    const t = (text || '').trim();
+    if(!t){ box.style.display = 'none'; return; }
+    document.getElementById('lula-note-text').textContent = t;
+    box.style.display = '';
+  }
+  function lulaMark(id){ return (lulaRows[id] && lulaRows[id].trim()) ? ' ✓' : ''; }
+  function lulaFillTarget(keep){
+    const sel = document.getElementById('lula-target');
+    const want = (keep === undefined) ? sel.value : keep;
+    sel.innerHTML = '<option value="">— Elegí para quién —</option>' +
+      '<option value="all">Todas las alumnas (mensaje general)' + lulaMark('all') + '</option>' +
+      cachedRealStudents.map(s => '<option value="' + escapeHtml(s.id) + '">' + escapeHtml(s.name || s.email) + lulaMark(s.id) + '</option>').join('');
+    sel.value = want;
+    if(sel.value !== want) sel.value = '';
+    lulaRefreshCurrent();
+  }
+  // Muestra qué ve hoy la persona elegida y deja el cuadro de escritura vacío para un mensaje nuevo
+  function lulaRefreshCurrent(){
+    const sel = document.getElementById('lula-target'), ta = document.getElementById('lula-text'), cur = document.getElementById('lula-current');
+    const t = sel.value;
+    ta.disabled = !t;
+    ta.placeholder = t ? 'Escribí un mensaje nuevo…' : 'Primero elegí para quién es el mensaje…';
+    if(!t){ cur.style.display = 'none'; lulaShowNote(''); return; }
+    const own = (lulaRows[t] || '').trim(), gen = (lulaRows.all || '').trim();
+    let shown = own, html;
+    if(own){ html = 'Hoy ve: <i>“' + escapeHtml(own) + '”</i> <button type="button" id="lula-edit-cur">Editar este</button>'; }
+    else if(t !== 'all' && gen){ shown = gen; html = 'Todavía no tiene mensaje propio. Hoy ve el general: <i>“' + escapeHtml(gen) + '”</i>'; }
+    else { shown = ''; html = 'Todavía no tiene mensaje.'; }
+    cur.innerHTML = html + (own ? '<br><span style="color:#8a7d8a;font-size:0.76rem">Si guardás uno nuevo, reemplaza a este.</span>' : '');
+    cur.style.display = '';
+    lulaShowNote(shown);
+    const eb = document.getElementById('lula-edit-cur');
+    if(eb) eb.addEventListener('click', () => { ta.value = own; ta.focus(); lulaShowNote(own); });
+  }
+  async function initLulaNote(){
+    try{
+      const isCoach = currentRole === 'coach';
+      document.getElementById('lula-editor').style.display = isCoach ? '' : 'none';
+      const { data, error } = await sb.from('coach_messages').select('target,message');
+      if(error){
+        if(isCoach){ document.getElementById('lula-status').textContent = '⚠️ Falta correr 8-MENSAJES.sql en Supabase.'; }
+        return;
+      }
+      lulaRows = {};
+      (data || []).forEach(r => { lulaRows[r.target] = r.message || ''; });
+      if(isCoach){
+        if(cachedRealStudents.length === 0) await fetchRealStudents();
+        lulaFillTarget('');
+      } else if(currentUser){
+        lulaShowNote(lulaRows[currentUser.id] && lulaRows[currentUser.id].trim() ? lulaRows[currentUser.id] : lulaRows['all']);
+      }
+    }catch(e){ console.warn('mensaje de Lula no disponible', e); }
+  }
+  (function(){
+    const sel = document.getElementById('lula-target'), ta = document.getElementById('lula-text'), st = document.getElementById('lula-status');
+    const nameOf = id => id === 'all' ? 'todas las alumnas' : ((cachedRealStudents.find(x => x.id === id) || {}).name || 'ella');
+    sel.addEventListener('change', () => { ta.value = ''; st.textContent = ''; lulaRefreshCurrent(); });
+    ta.addEventListener('input', () => { st.textContent = ''; lulaShowNote(ta.value.trim() ? ta.value : ''); if(!ta.value.trim()) lulaRefreshCurrent(); });
+    document.getElementById('lula-save').addEventListener('click', async () => {
+      const target = sel.value, msg = ta.value.trim();
+      st.classList.remove('ok');
+      if(!target){ st.textContent = 'Elegí para quién es el mensaje.'; return; }
+      if(!msg){ st.textContent = 'Escribí un mensaje, o usá "Quitar mensaje".'; return; }
+      st.textContent = 'Guardando…';
+      const { error } = await sb.from('coach_messages').upsert({ target, message: msg, updated_at: new Date().toISOString() }, { onConflict: 'target' });
+      if(error){ st.textContent = '⚠️ No se pudo guardar. ¿Corriste 8-MENSAJES.sql?'; return; }
+      const nombre = nameOf(target), tenia = !!(lulaRows[target] || '').trim();
+      lulaRows[target] = msg;
+      ta.value = '';
+      lulaFillTarget('');      // vuelve a "Elegí para quién", listo para escribirle a otra persona
+      st.classList.add('ok');
+      st.textContent = 'Guardado ✓ ' + (target === 'all' ? 'Lo ven todas las que no tengan uno propio.' : (tenia ? nombre + ' ahora ve tu mensaje nuevo (el anterior se reemplazó).' : nombre + ' ya ve tu mensaje.')) + ' Podés escribirle a otra persona.';
+    });
+    document.getElementById('lula-clear').addEventListener('click', async () => {
+      const target = sel.value;
+      st.classList.remove('ok');
+      if(!target){ st.textContent = 'Elegí a quién querés quitarle el mensaje.'; return; }
+      if(!lulaRows[target]){ st.textContent = 'No hay mensaje para quitar.'; return; }
+      if(!confirm('¿Quitar el mensaje de ' + nameOf(target) + '?')) return;
+      const { error } = await sb.from('coach_messages').delete().eq('target', target);
+      if(error){ st.textContent = '⚠️ No se pudo quitar.'; return; }
+      delete lulaRows[target]; ta.value = ''; lulaFillTarget(target);
+      st.classList.add('ok'); st.textContent = 'Mensaje quitado ✓';
+    });
+  })();
+
+  // ---- Ejercicios por mes: preguntas escritas por la coach, respuestas de cada alumna (tabla exercise_answers, ver 7-EJERCICIOS.sql) ----
+  function exId(p){ return p + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+  let myAnswers = {};            // { 'setId|questionId': 'texto' } de la alumna logueada
+  let myAnswersLoaded = false;
+  let exTableOk = true;
+  async function loadMyAnswers(){
+    if(currentRole === 'coach' || !currentUser) return;
+    try{
+      const { data, error } = await sb.from('exercise_answers').select('set_id,question_id,answer,updated_at').eq('user_id', currentUser.id);
+      if(error){ exTableOk = false; console.warn('exercise_answers no disponible:', error.message); return; }
+      myAnswers = {};
+      (data || []).forEach(r => { myAnswers[r.set_id + '|' + r.question_id] = { text: r.answer, at: r.updated_at }; });
+      myAnswersLoaded = true;
+    }catch(e){ exTableOk = false; }
+  }
+  function exSetVisibleFor(set, isCoach, email){
+    if(isCoach) return true;
+    if(set.forAll !== false) return true;
+    return Array.isArray(set.assignedTo) && !!email && set.assignedTo.includes(email);
+  }
+  function exChipsHtml(x, isCoach){
+    const n = (x.questions || []).length;
+    let h = '<span class="ex-chip">' + n + (n === 1 ? ' pregunta' : ' preguntas') + '</span>';
+    if(isCoach){
+      h += '<span class="ex-chip gold">' + (x.forAll !== false ? 'Para todas' : ((x.assignedTo || []).length + ((x.assignedTo || []).length === 1 ? ' alumna' : ' alumnas'))) + '</span>';
+    } else {
+      const answered = (x.questions || []).filter(q => { const a = myAnswers[x.id + '|' + q.id]; return a && a.text && a.text.trim(); }).length;
+      if(n && answered === n) h += '<span class="ex-chip gold">Enviado ✓</span>';
+      else if(answered) h += '<span class="ex-chip gold">' + answered + ' de ' + n + ' respondidas</span>';
+      else h += '<span class="ex-chip dark">Para hacer</span>';
+    }
+    return h;
+  }
+  async function renderCoachingExercises(month){
+    const wrap = document.getElementById('coaching-month-exercises');
+    const addBtn = document.getElementById('add-coaching-exercises-btn');
+    if(!wrap) return;
+    wrap.innerHTML = '';
+    const isCoach = currentRole === 'coach';
+    if(!month) return;
+    if(!Array.isArray(month.exercises)) month.exercises = [];
+    if(!isCoach && !myAnswersLoaded) await loadMyAnswers();
+    const email = currentUser ? currentUser.email : null;
+    const sets = month.exercises.map((x, i) => ({ x, i })).filter(({x}) => exSetVisibleFor(x, isCoach, email));
+    if(!sets.length) return;
+    const head = document.createElement('div');
+    head.innerHTML = '<h3 class="ex-section-title">' + (isCoach ? 'Ejercicios de este mes' : 'Tus ejercicios de este mes') + '</h3><p class="ex-section-sub">' + (isCoach ? 'Escribí las preguntas y elegí a quién le aparecen.' : 'Tomate tu tiempo. Tus respuestas las ve solo tu coach.') + '</p>';
+    wrap.appendChild(head);
+    sets.forEach(({x, i}) => {
+      if(!Array.isArray(x.questions)) x.questions = [];
+      const card = document.createElement('div');
+      card.className = 'ex-set';
+      const qHtml = x.questions.map((q, qi) => {
+        if(isCoach){
+          return '<div class="ex-q" data-qi="' + qi + '"><div class="ex-q-row"><span class="ex-q-num">' + (qi+1) + '</span>' +
+            '<div class="ex-q-text" contenteditable="true">' + escapeHtml(q.text) + '</div>' +
+            '<span class="ex-q-del ex-coach-only" title="Quitar pregunta">✕</span></div>' +
+            '<select class="ex-q-type ex-coach-only"><option value="text"' + (q.type === 'choice' ? '' : ' selected') + '>Respuesta escrita</option><option value="choice"' + (q.type === 'choice' ? ' selected' : '') + '>Opción múltiple</option></select>' +
+            (q.type === 'choice' ? '<div class="ex-opts-edit' + (q.multi ? ' multi' : '') + '">' +
+              (q.options || []).map((o, oi) => '<div class="ex-opt-row" data-oi="' + oi + '"><span class="ex-opt-dot"></span><div class="ex-opt-text" contenteditable="true">' + escapeHtml(o) + '</div><span class="ex-q-del ex-opt-del ex-coach-only" title="Quitar opción">✕</span></div>').join('') +
+              '<button type="button" class="ex-add-q ex-add-opt ex-coach-only">+ Agregar opción</button>' +
+              '<label class="ex-opts-multi ex-coach-only"><input type="checkbox" class="ex-multi-cb"' + (q.multi ? ' checked' : '') + '> Se pueden elegir varias opciones</label></div>' : '') +
+            '</div>';
+        }
+        const prev = myAnswers[x.id + '|' + q.id];
+        return '<div class="ex-q" data-qid="' + escapeHtml(q.id) + '"><div class="ex-q-row"><span class="ex-q-num">' + (qi+1) + '</span>' +
+          '<div class="ex-q-text">' + escapeHtml(q.text) + '</div></div>' +
+          (q.type === 'choice'
+            ? (q.multi ? '<div class="ex-hint">Podés elegir más de una.</div>' : '') + '<div class="ex-choices" data-multi="' + (q.multi ? '1' : '') + '">' + (q.options || []).map(o => {
+                const chosen = prev ? prev.text.split('\n').includes(o) : false;
+                return '<label class="ex-choice"><input class="client-input" type="' + (q.multi ? 'checkbox' : 'radio') + '" name="q_' + escapeHtml(x.id + '_' + q.id) + '" value="' + escapeHtml(o) + '"' + (chosen ? ' checked' : '') + '><span>' + escapeHtml(o) + '</span></label>';
+              }).join('') + '</div>'
+            : '<textarea class="ex-answer client-input" rows="3" placeholder="Escribí tu respuesta acá…">' + escapeHtml(prev ? prev.text : '') + '</textarea>') + '</div>';
+      }).join('');
+      let whoHtml = '';
+      if(isCoach){
+        const all = x.forAll !== false;
+        const rows = cachedRealStudents.map(s => '<label class="video-assign-item"><input type="checkbox" value="' + escapeHtml(s.email) + '" ' + (Array.isArray(x.assignedTo) && x.assignedTo.includes(s.email) ? 'checked' : '') + '> ' + escapeHtml(s.name || s.email) + '</label>').join('') || '<p class="comment-empty">Todavía no hay alumnas registradas.</p>';
+        whoHtml = '<div class="video-assign ex-coach-only">' +
+          '<p class="video-assign-label">¿A quién le aparecen estos ejercicios?</p>' +
+          '<label class="ex-who-all"><input type="checkbox" class="ex-all-cb" ' + (all ? 'checked' : '') + '> Todas las alumnas (también las que se sumen después)</label>' +
+          '<div class="ex-who-list" style="' + (all ? 'display:none' : '') + '">' +
+            '<div class="video-assign-tools"><button type="button" class="video-assign-link" data-act="all">Marcar todas</button><button type="button" class="video-assign-link" data-act="none">Ninguna</button></div>' +
+            '<div class="video-assign-list">' + rows + '</div></div></div>';
+      }
+      card.innerHTML =
+        '<span class="ex-num">' + (sets.findIndex(z => z.x === x) + 1) + '</span>' +
+        '<div class="ex-set-kicker">' + escapeHtml(month.label || 'Mes') + (sets.length > 1 ? ' · Ejercicio ' + (sets.indexOf(sets.find(z => z.x === x)) + 1) + ' de ' + sets.length : '') + '</div>' +
+        (isCoach
+          ? '<div class="book-title" contenteditable="true" data-field="title">' + escapeHtml(x.title || '') + '</div><div class="book-desc" contenteditable="true" data-field="intro">' + escapeHtml(x.intro || '') + '</div>'
+          : '<div class="book-title">' + escapeHtml(x.title || '') + '</div>' + (x.intro ? '<div class="book-desc">' + escapeHtml(x.intro) + '</div>' : '')) +
+        '<div class="ex-chips">' + exChipsHtml(x, isCoach) + '</div>' +
+        qHtml +
+        (isCoach ? '<button type="button" class="ex-add-q ex-coach-only">+ Agregar pregunta</button>' : '<div class="ex-actions"><button type="button" class="ex-send">Enviar mis respuestas</button><span class="ex-status"></span></div>') +
+        whoHtml +
+        (isCoach ? '<span class="book-remove">Eliminar ejercicios</span>' : '');
+      wrap.appendChild(card);
+
+      if(isCoach){
+        card.querySelectorAll('[data-field]').forEach(el => el.addEventListener('blur', () => { x[el.dataset.field] = el.textContent.trim(); saveState(); }));
+        card.querySelectorAll('.ex-q').forEach(row => {
+          const qi = +row.dataset.qi;
+          row.querySelector('.ex-q-text').addEventListener('blur', e => { x.questions[qi].text = e.target.textContent.trim(); saveState(); });
+          const q = x.questions[qi];
+          row.querySelector('.ex-q-type').addEventListener('change', e => {
+            q.type = e.target.value;
+            if(q.type === 'choice' && (!Array.isArray(q.options) || !q.options.length)) q.options = ['Opción 1', 'Opción 2', 'Opción 3'];
+            saveState(); renderCoachingMonths();
+          });
+          row.querySelectorAll('.ex-opt-row').forEach(orow => {
+            const oi = +orow.dataset.oi;
+            orow.querySelector('.ex-opt-text').addEventListener('blur', e => { q.options[oi] = e.target.textContent.trim() || q.options[oi]; saveState(); });
+            orow.querySelector('.ex-opt-del').addEventListener('click', () => {
+              if(q.options.length <= 2){ showAppNotice('Dejá al menos 2 opciones.', false); return; }
+              q.options.splice(oi, 1); saveState(); renderCoachingMonths();
+            });
+          });
+          const addOpt = row.querySelector('.ex-add-opt');
+          if(addOpt) addOpt.addEventListener('click', () => { q.options.push('Nueva opción'); saveState(); renderCoachingMonths(); });
+          const multiCb = row.querySelector('.ex-multi-cb');
+          if(multiCb) multiCb.addEventListener('change', () => { q.multi = multiCb.checked; saveState(); renderCoachingMonths(); });
+          row.querySelector('.ex-q-del').addEventListener('click', () => {
+            if(!confirm('¿Quitar esta pregunta?')) return;
+            x.questions.splice(qi, 1); saveState(); renderCoachingMonths();
+          });
+        });
+        card.querySelector('.ex-add-q').addEventListener('click', () => {
+          x.questions.push({ id: exId('q'), text: 'Nueva pregunta' }); saveState(); renderCoachingMonths();
+        });
+        card.querySelector('.book-remove').addEventListener('click', () => {
+          if(!confirm('¿Eliminar este bloque de ejercicios? Las respuestas que ya mandaron las alumnas quedan guardadas.')) return;
+          month.exercises.splice(i, 1); saveState(); renderCoachingMonths();
+        });
+        const allCb = card.querySelector('.ex-all-cb'), list = card.querySelector('.ex-who-list');
+        allCb.addEventListener('change', () => { x.forAll = allCb.checked; list.style.display = allCb.checked ? 'none' : ''; saveState(); });
+        card.querySelectorAll('.ex-who-list .video-assign-item input').forEach(cb => cb.addEventListener('change', () => {
+          if(!Array.isArray(x.assignedTo)) x.assignedTo = [];
+          const pos = x.assignedTo.indexOf(cb.value);
+          if(cb.checked && pos === -1) x.assignedTo.push(cb.value); else if(!cb.checked && pos !== -1) x.assignedTo.splice(pos, 1);
+          saveState();
+        }));
+        card.querySelectorAll('.ex-who-list .video-assign-link').forEach(b => b.addEventListener('click', () => {
+          card.querySelectorAll('.ex-who-list .video-assign-item input').forEach(cb => { cb.checked = b.dataset.act === 'all'; cb.dispatchEvent(new Event('change')); });
+        }));
+      } else {
+        const sendBtn = card.querySelector('.ex-send'), status = card.querySelector('.ex-status');
+        const last = x.questions.map(q => myAnswers[x.id + '|' + q.id]).filter(Boolean).map(a => a.at).sort().pop();
+        if(last) { status.textContent = 'Enviado ✓ ' + new Date(last).toLocaleDateString('es-AR', { day:'numeric', month:'long' }); status.classList.add('ok'); }
+        sendBtn.addEventListener('click', async () => {
+          const rows = [];
+          card.querySelectorAll('.ex-q').forEach((row, qi) => {
+            const q = x.questions[qi];
+            rows.push({ user_id: currentUser.id, set_id: x.id, question_id: q.id, month_label: month.label || '', set_title: x.title || '', question_text: q.text || '',
+              answer: (q.type === 'choice' ? [...row.querySelectorAll('.ex-choice input:checked')].map(i => i.value).join('\n') : row.querySelector('textarea').value.trim()), updated_at: new Date().toISOString() });
+          });
+          const filled = rows.filter(r => r.answer);
+          if(!filled.length){ status.classList.remove('ok'); status.textContent = 'Respondé al menos una pregunta.'; return; }
+          sendBtn.disabled = true; status.classList.remove('ok'); status.textContent = 'Enviando…';
+          try{
+            const { error } = await sb.from('exercise_answers').upsert(filled, { onConflict: 'user_id,set_id,question_id' });
+            if(error) throw error;
+            const empties = rows.filter(r => !r.answer && myAnswers[r.set_id + '|' + r.question_id]);
+            for(const r of empties){ await sb.from('exercise_answers').delete().eq('user_id', currentUser.id).eq('set_id', r.set_id).eq('question_id', r.question_id); delete myAnswers[r.set_id + '|' + r.question_id]; }
+            filled.forEach(r => { myAnswers[r.set_id + '|' + r.question_id] = { text: r.answer, at: r.updated_at }; });
+            status.classList.add('ok'); status.textContent = 'Enviado ✓ Gracias, tu coach ya puede verlo.';
+            const chipBox = card.querySelector('.ex-chips'); if(chipBox) chipBox.innerHTML = exChipsHtml(x, false);
+            renderCoachingMonthTabs();
+            showAppNotice('Respuestas enviadas ✓', true);
+          }catch(err){
+            status.textContent = 'No se pudo enviar. Revisá tu conexión y probá de nuevo. Tus respuestas siguen escritas acá.';
+            console.warn(err);
+          }
+          sendBtn.disabled = false;
+        });
+      }
+    });
+  }
+  (function(){
+    const b = document.getElementById('add-coaching-exercises-btn');
+    if(!b) return;
+    b.addEventListener('click', () => {
+      const month = STATE.coaching.months[activeCoachingMonth]; if(!month) return;
+      if(!Array.isArray(month.exercises)) month.exercises = [];
+      month.exercises.push({ id: exId('s'), title:'Ejercicio ' + (month.exercises.length + 1), intro:'Un espacio para frenar, mirarte y escribir con sinceridad.', forAll:true, assignedTo:[], questions:[ { id: exId('q'), text:'Escribí tu primera pregunta acá' } ] });
+      saveState(); renderCoachingMonths();
+    });
+  })();
+
+  // ---- Respuestas (coach) ----
+  let rspRows = [];
+  // Busca dónde está hoy un bloque de ejercicios (mes, número de mes, bloque y orden de preguntas)
+  function rspLocate(setId, qId){
+    const months = (STATE.coaching && STATE.coaching.months) || [];
+    for(let mi = 0; mi < months.length; mi++){
+      const ex = Array.isArray(months[mi].exercises) ? months[mi].exercises : [];
+      for(let si = 0; si < ex.length; si++){
+        if(ex[si].id === setId){
+          const qi = (ex[si].questions || []).findIndex(q => q.id === qId);
+          return { mi, si, monthLabel: months[mi].label, setTitle: ex[si].title, qi, qTotal: (ex[si].questions || []).length, current: ex[si] };
+        }
+      }
+    }
+    return null;
+  }
+  function rspFmtDate(iso, withTime){
+    const d = new Date(iso);
+    const day = d.toLocaleDateString('es-AR', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+    return withTime ? day + ', ' + d.toLocaleTimeString('es-AR', { hour:'2-digit', minute:'2-digit' }) : day;
+  }
+  async function loadRespuestas(){
+    const list = document.getElementById('rsp-list');
+    list.innerHTML = '<p class="panel-sub">Cargando…</p>';
+    if(cachedRealStudents.length === 0 || Date.now() - studentsFetchedAt > 15000) await fetchRealStudents();
+    try{
+      const { data, error } = await sb.from('exercise_answers').select('*').order('updated_at', { ascending:false }).limit(3000);
+      if(error){ list.innerHTML = '<p class="panel-sub">⚠️ No se pudieron cargar. ¿Corriste el archivo 7-EJERCICIOS.sql en Supabase?</p>'; return; }
+      rspRows = data || [];
+    }catch(err){ list.innerHTML = '<p class="panel-sub">⚠️ No se pudieron cargar. Revisá tu conexión.</p>'; return; }
+    const selS = document.getElementById('rsp-student'), selM = document.getElementById('rsp-month'), selB = document.getElementById('rsp-set');
+    const vs = selS.value, vm = selM.value, vb = selB.value;
+    selS.innerHTML = '<option value="">Todas las alumnas</option>' + cachedRealStudents.map(s => '<option value="' + escapeHtml(s.id) + '">' + escapeHtml(s.name || s.email) + '</option>').join('');
+    const monthsSeen = [], setsSeen = {};
+    rspRows.forEach(r => {
+      const loc = rspLocate(r.set_id, r.question_id);
+      const ml = loc ? loc.monthLabel : (r.month_label || 'Mes sin nombre');
+      if(!monthsSeen.includes(ml)) monthsSeen.push(ml);
+      setsSeen[r.set_id] = ml + ' · ' + (loc ? loc.setTitle : (r.set_title || 'Ejercicios'));
+    });
+    selM.innerHTML = '<option value="">Todos los meses</option>' + monthsSeen.map(m => '<option value="' + escapeHtml(m) + '">' + escapeHtml(m) + '</option>').join('');
+    selB.innerHTML = '<option value="">Todos los bloques</option>' + Object.keys(setsSeen).map(id => '<option value="' + escapeHtml(id) + '">' + escapeHtml(setsSeen[id]) + '</option>').join('');
+    selS.value = vs; selM.value = vm; selB.value = vb;
+    renderRespuestas();
+  }
+  function rspPlainText(name, email, block){
+    return name + ' (' + email + ')\n' + block.head + '\n' + block.when + '\n' + block.rows.map(r => '\n' + r.label + ': ' + r.q + '\n→ ' + r.a).join('\n');
+  }
+  function renderRespuestas(){
+    const list = document.getElementById('rsp-list');
+    const fs = document.getElementById('rsp-student').value, fm = document.getElementById('rsp-month').value, fb = document.getElementById('rsp-set').value;
+    const enriched = rspRows.map(r => ({ r, loc: rspLocate(r.set_id, r.question_id) }));
+    const rows = enriched.filter(({r, loc}) => (!fs || r.user_id === fs) && (!fm || (loc ? loc.monthLabel : r.month_label) === fm) && (!fb || r.set_id === fb));
+    if(!rows.length){ list.innerHTML = '<p class="panel-sub">Todavía no hay respuestas' + ((fs || fm || fb) ? ' con estos filtros' : '') + '. Cuando una alumna envíe un ejercicio, lo vas a ver acá.</p>'; return; }
+    const byStudent = {};
+    rows.forEach(x => { (byStudent[x.r.user_id] = byStudent[x.r.user_id] || []).push(x); });
+    const studentOrder = Object.keys(byStudent).sort((a, b) => {
+      const na = (cachedRealStudents.find(s => s.id === a) || {}).name || '', nb = (cachedRealStudents.find(s => s.id === b) || {}).name || '';
+      return na.localeCompare(nb, 'es');
+    });
+    rspCopyBlocks = {};
+    list.innerHTML = studentOrder.map(uid => {
+      const st = cachedRealStudents.find(s => s.id === uid);
+      const name = st ? (st.name || st.email) : 'Alumna (cuenta no encontrada)';
+      const email = st ? st.email : '';
+      const bySet = {};
+      byStudent[uid].forEach(x => { (bySet[x.r.set_id] = bySet[x.r.set_id] || []).push(x); });
+      const setIds = Object.keys(bySet).sort((a, b) => {
+        const la = bySet[a][0].loc, lb = bySet[b][0].loc;
+        const ka = la ? la.mi * 1000 + la.si : 999999, kb = lb ? lb.mi * 1000 + lb.si : 999999;
+        return ka - kb;
+      });
+      const body = setIds.map(sid => {
+        const xs = bySet[sid].slice().sort((a, b) => (a.loc ? a.loc.qi : 999) - (b.loc ? b.loc.qi : 999));
+        const loc = xs[0].loc, f = xs[0].r;
+        const monthLabel = loc ? loc.monthLabel : (f.month_label || 'Mes sin nombre');
+        const monthNum = (loc && !/^\s*mes\s*\d+/i.test(monthLabel)) ? 'Mes ' + (loc.mi + 1) + ' · ' : '';
+        const setTitle = loc ? loc.setTitle : (f.set_title || 'Ejercicios');
+        const first = xs.map(x => x.r.created_at || x.r.updated_at).sort()[0], last = xs.map(x => x.r.updated_at).sort().pop();
+        const edited = (new Date(last) - new Date(first)) > 60000;
+        const total = loc ? loc.qTotal : xs.length;
+        const when = 'Enviado: ' + rspFmtDate(first, true) + (edited ? ' · Editado: ' + rspFmtDate(last, true) : '') + ' · ' + xs.length + ' de ' + total + ' preguntas respondidas';
+        const blockRows = xs.map(x => ({ label: 'Pregunta ' + (x.loc && x.loc.qi >= 0 ? (x.loc.qi + 1) : '?') + (x.loc ? ' de ' + x.loc.qTotal : ''), q: x.r.question_text || '', a: x.r.answer || '' }));
+        const head = monthNum + monthLabel + ' · Bloque: ' + setTitle + (loc ? '' : ' (bloque eliminado o renombrado)');
+        const key = uid + '|' + sid; rspCopyBlocks[key] = rspPlainText(name, email, { head, when, rows: blockRows });
+        return '<div class="rsp-set"><span class="rsp-badge">' + escapeHtml(monthNum + monthLabel) + '</span>' +
+          '<div class="rsp-set-title">' + escapeHtml(setTitle) + '</div>' +
+          '<div class="rsp-set-meta">' + escapeHtml(when) + '</div>' +
+          blockRows.map(r => '<div class="rsp-qn">' + escapeHtml(r.label) + '</div><div class="sol-q">' + escapeHtml(r.q) + '</div><div class="sol-a">' + escapeHtml(r.a || '—') + '</div>').join('') +
+          '<button type="button" class="fu-btn rsp-copy" data-copy="' + escapeHtml(key) + '">Copiar estas respuestas</button></div>';
+      }).join('');
+      return '<div class="rsp-card"><div class="rsp-who"><b>' + escapeHtml(name) + '</b><span>' + escapeHtml(email) + '</span><span>' + byStudent[uid].length + (byStudent[uid].length === 1 ? ' respuesta' : ' respuestas') + '</span></div>' + body + '</div>';
+    }).join('');
+  }
+  let rspCopyBlocks = {};
+  document.getElementById('rsp-list').addEventListener('click', async e => {
+    const b = e.target.closest('[data-copy]'); if(!b) return;
+    try{ await navigator.clipboard.writeText(rspCopyBlocks[b.dataset.copy] || ''); showAppNotice('Respuestas copiadas ✓', true); }
+    catch(err){ showAppNotice('No se pudo copiar.', false); }
+  });
+  document.getElementById('rsp-set').addEventListener('change', renderRespuestas);
+  document.getElementById('rsp-student').addEventListener('change', renderRespuestas);
+  document.getElementById('rsp-month').addEventListener('change', renderRespuestas);
+  document.getElementById('rsp-refresh').addEventListener('click', loadRespuestas);
+  document.querySelector('.admin-tab[data-admin="respuestas"]').addEventListener('click', loadRespuestas);
+
   async function renderCoachingMonths(){
+    if(currentRole !== 'coach' && !myAnswersLoaded) await loadMyAnswers();
     renderCoachingMonthTabs();
     const container = document.getElementById('coaching-month-videos');
     if(!container || !STATE.coaching.months) return;
@@ -6060,6 +6621,7 @@
     if(!month) return;
     const isCoach = currentRole === 'coach';
     if(isCoach && (cachedRealStudents.length === 0 || Date.now() - studentsFetchedAt > 15000)) await fetchRealStudents();
+    renderCoachingExercises(month);
     const myEmail = currentUser ? currentUser.email : null;
     const entries = month.videos.map((v, idx) => ({ v, idx }))
       .filter(({v}) => isCoach || (Array.isArray(v.assignedTo) && v.assignedTo.includes(myEmail)));
