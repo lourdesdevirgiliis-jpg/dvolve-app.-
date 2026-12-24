@@ -1319,6 +1319,40 @@
   .ex-choice input{ margin-top:3px; accent-color:var(--gold); width:17px; height:17px; flex-shrink:0; }
   .ex-choice:has(input:checked){ border-color:var(--gold); background:#fff; }
   .ex-hint{ font-size:0.75rem; color:var(--ink-soft); margin:6px 0 0 32px; }
+
+  .ex-part{ margin:30px 0 4px; padding-top:20px; border-top:1px solid var(--hairline); }
+  .ex-part-title{ font-family:var(--font-serif); font-size:1.25rem; color:#804E6C; }
+  .ex-part-desc{ font-size:0.86rem; color:var(--ink-soft); margin-top:4px; line-height:1.5; }
+  .ex-scale{ display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 0 32px; }
+  .ex-sc input{ position:absolute; opacity:0; pointer-events:none; }
+  .ex-sc span{ display:flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:50%; border:1.5px solid #CCBCAC; background:#F7F0E4; font-size:0.9rem; cursor:pointer; }
+  .ex-sc{ position:relative; }
+  body.viewer-mode .app-shell .ex-sc input.client-input, .ex-sc input.client-input{ opacity:0 !important; pointer-events:none !important; position:absolute; }
+  .ex-sc input:checked + span{ background:#2B1E2E; border-color:#2B1E2E; color:#E9CEA9; }
+  .ex-fields{ margin:8px 0 0 32px; display:grid; gap:8px; }
+  .ex-fld span{ display:block; font-size:0.78rem; color:#804E6C; margin-bottom:3px; }
+  .ex-fld textarea{ width:100%; padding:10px 12px; border-radius:12px; border:1px solid var(--hairline); background:var(--cream); font:inherit; font-size:0.9rem; resize:vertical; }
+  .ex-other-txt{ border:none; border-bottom:1px solid #CCBCAC; background:transparent; font:inherit; font-size:0.9rem; padding:2px 4px; min-width:160px; outline:none; }
+  .ex-sec-desc{ margin:8px 0 0 32px; padding:8px 12px; font-size:0.85rem; color:var(--ink-soft); border:1px dashed var(--hairline); border-radius:10px; min-height:2.2em; outline:none; }
+  .ex-sec-desc:empty:before{ content:attr(data-ph); color:#b0a4b0; }
+  .ex-q-sec .ex-q-text{ font-family:var(--font-serif); font-size:1.1rem; color:#804E6C; }
+
+  /* Tarjeta tipo carta (cierre del programa) */
+  .ex-set.ex-carta{ background:linear-gradient(165deg,#F1EAFB 0%,#E4D8F6 100%); border:1px solid #CDBBEA; box-shadow:0 14px 36px rgba(128,78,108,.14); padding-top:34px; }
+  .ex-set.ex-carta::before{ content:''; position:absolute; left:0; right:0; top:0; height:8px; background:repeating-linear-gradient(135deg,#804E6C 0 14px,#A890D8 14px 28px,#E9CEA9 28px 42px,#A890D8 42px 56px); }
+  .ex-carta .carta-ribbon{ display:inline-block; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#2B1E2E; background:#A890D8; padding:5px 14px; border-radius:999px; margin-bottom:12px; }
+  .ex-carta .ex-num{ font-size:3.6rem; opacity:.35; color:#804E6C; }
+  .ex-carta .ex-set-kicker{ color:#804E6C; }
+  .ex-carta .book-title{ font-family:var(--font-serif); font-style:italic; font-size:1.55rem; color:#2B1E2E; }
+  .ex-carta .book-desc{ font-family:var(--font-serif); font-style:italic; color:#4A3550; line-height:1.6; }
+  .ex-carta .ex-part{ border-top:1px dashed #B79BD9; }
+  .ex-carta .ex-part-title{ font-style:italic; color:#804E6C; }
+  .ex-carta .ex-q-num{ color:#804E6C; }
+  .ex-carta textarea, .ex-carta .ex-fld textarea, .ex-carta input[type=text]{ background:#FFFDF8 repeating-linear-gradient(transparent 0 25px, rgba(168,144,216,.28) 25px 26px); line-height:26px; border:1px solid #D9CBEF; border-radius:14px; font-family:var(--font-serif); font-size:1rem; }
+  .ex-carta .ex-choice{ background:rgba(255,253,248,.7); }
+  .ex-carta .ex-chip, .ex-carta .ex-chip.gold{ background:rgba(255,253,248,.85); color:#4A3550; }
+  .ex-carta .ex-send{ background:#2B1E2E; color:#E9CEA9; }
+  .rsp-part{ margin-top:20px; font-family:var(--font-serif); font-size:1.02rem; color:#804E6C; border-top:1px solid var(--hairline); padding-top:12px; }
   .ex-actions{ display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:18px; }
   .ex-send{ background:var(--espresso); color:var(--gold-light); border:none; border-radius:999px; padding:11px 24px; font:inherit; font-size:0.88rem; cursor:pointer; }
   .ex-send:disabled{ opacity:0.5; cursor:default; }
@@ -3593,6 +3627,613 @@
 
   renderDateAndWeek();
 
+  // ---- Ejercicios del Mes 1 (Autoconocimiento): Llamada 1 y Llamada 2. Se cargan una sola vez y quedan SIN asignar a nadie. ----
+  function buildMes1Exercises(){
+    const T = (id, n, text) => ({ id, n, text });
+    const C = (id, n, text, options, o = {}) => Object.assign({ id, n, text, type:'choice', options }, o);
+    const S = (id, n, text) => ({ id, n, text, type:'scale' });
+    const F = (id, n, text, fields) => ({ id, n, text, type:'fields', fields });
+    const P = (id, text, desc) => ({ id, text, type:'section', desc: desc || '' });
+    const L1 = {
+      id: 'm1-llamada1', tag: 'Llamada 1', title: 'Llamada 1 · Mi punto de partida por dentro', forAll: false, assignedTo: [],
+      intro: 'Antes de cambiar nada afuera, vamos a mirar adentro. Acá no hay respuestas buenas ni malas, ni una versión tuya que tengas que mostrar. Respondé con lo que hay hoy, aunque te dé vergüenza o te salga contradictorio. Todo lo que escribas lo vamos a charlar en la llamada.',
+      thanks: 'Gracias por mirarte con honestidad. Eso ya es el primer paso.',
+      questions: [
+        P('p1', 'Parte 1 · Cómo llego hoy', 'Puntuá del 1 al 10 (1 = nada, 10 = totalmente). Estas cinco preguntas se repiten al cerrar el mes.'),
+        S('q1', '1', 'Sé lo que estoy sintiendo, no lo que «debería» sentir.'),
+        S('q2', '2', 'Cuando estoy mal, sé qué necesito.'),
+        S('q3', '3', 'Me trato con paciencia cuando me equivoco.'),
+        S('q4', '4', 'Puedo estar un rato sola, sin distracciones, y sentirme bien.'),
+        S('q5', '5', 'Siento que decido yo cómo vivo y cómo me veo, no lo que esperan de mí.'),
+        P('p2', 'Parte 2 · Cómo me escapo', 'Todas son formas de cuidarnos que aprendimos en algún momento. Ninguna es mala: lo importante es verla.'),
+        C('q6', '6', 'Cuando algo me incomoda, lo primero que hago es:', ['Agarrar el celular o meterme en redes','Poner una serie o música','Ocuparme con tareas o trabajo','Comer aunque no tenga hambre','Dormir o aislarme','Hablar enseguida con alguien','Entrenar o moverme de más','Quedarme con lo que siento'], { multi:true, other:true, otherLabel:'Otra:' }),
+        C('q7', '7', 'Agarro el celular sin darme cuenta:', ['Apenas me despierto','Cuando estoy incómoda o aburrida','Antes de dormir','Mientras como','Cuando espero algo','Cuando algo me da vergüenza o ansiedad'], { multi:true }),
+        T('q8a', '8a', 'Entrá a la configuración del teléfono, mirá el tiempo de pantalla de ayer y anotalo (en horas). Es solo un dato, no una nota.'),
+        C('q8b', '8b', '¿Qué sentiste al verlo?', ['Sorpresa','Alivio','Culpa','Nada, ya lo sabía']),
+        P('p3', 'Parte 3 · Tres pausas de un minuto', 'Entre hoy y la llamada, tres veces, cuando notes que agarraste el celular sin pensar o que algo te incomodó, frená un minuto y completá. Para nombrar lo que sentís podés usar: enojo, tristeza, miedo, vergüenza, cansancio, soledad, alegría. «No sé» también vale.'),
+        F('pausa1', 'P1', 'Pausa 1', ['¿Qué sentí?','¿Dónde lo sentí en el cuerpo?','¿Qué necesitaba?','¿Qué hice?']),
+        F('pausa2', 'P2', 'Pausa 2', ['¿Qué sentí?','¿Dónde lo sentí en el cuerpo?','¿Qué necesitaba?','¿Qué hice?']),
+        F('pausa3', 'P3', 'Pausa 3', ['¿Qué sentí?','¿Dónde lo sentí en el cuerpo?','¿Qué necesitaba?','¿Qué hice?']),
+        P('p4', 'Parte 4 · Mirarme por dentro'),
+        T('q9', '9', 'Completá: «Cuando estoy sola y en silencio, lo que suele aparecer es…»'),
+        C('q10', '10', 'Elegí la frase que más te suena:', ['«Si me conozco de verdad, no me va a gustar lo que encuentre»','«No tengo tiempo para mí»','«Lo que siento no es tan importante»','«Sé lo que me pasa, pero no hago nada con eso»','«Me cuesta saber qué quiero porque siempre pensé en lo que esperan de mí»'], { other:true, otherLabel:'Ninguna. Mi frase es:' }),
+        C('q11', '11', '¿Qué te está diciendo el cuerpo que venís sin escuchar?', ['Cansancio','Tensión en hombros, cuello o mandíbula','Hambre o saciedad que no registro','Sueño atrasado','Ganas de moverme','Ganas de frenar','No sé'], { multi:true }),
+        T('q12', '12', '¿Qué parte tuya dejaste de mostrar para encajar?'),
+        T('q13', '13', '¿A quién o a qué le pedís permiso para ser como sos?'),
+        P('p5', 'Parte 5 · Mi cuerpo, mi entrenamiento y mi comida', 'Acá miramos desde dónde llegaste al entrenamiento y a la alimentación. No importa cuánto entrenes hoy: importa con qué actitud.'),
+        C('q14', '14', 'Cuando pienso en entrenar y en comer, lo primero que siento es:', ['Ganas','Obligación','Presión o culpa','Miedo a no poder','Curiosidad','Nada especial'], { other:true, otherLabel:'Otra cosa:' }),
+        T('q15', '15', 'Acordate de un momento en que te sentiste bien en tu cuerpo, no por cómo se veía sino por lo que sentías o podías hacer. ¿Qué estabas haciendo y con quién?'),
+        S('q16', '16', 'Hoy me muevo y me alimento más para cuidarme que para que me vean de cierta manera. (Esta también se repite al cerrar el mes.)'),
+        C('q17', '17', 'Cuando pienso en mi cuerpo, la voz que más escucho es la de:', ['La mía','Mi familia','Las redes','Una pareja o un ex','Amigas o compañeras','Una persona de mi pasado','No sé de quién es']),
+        P('p6', 'Parte 6 · Cinco minutos con mi cuerpo', 'Sin celular, sentada o acostada, cerrá los ojos cinco minutos y recorré tu cuerpo de los pies a la cabeza. Solo notá: tensión, calor, cansancio, comodidad. No hace falta cambiar nada ni juzgarlo. Después respondé:'),
+        T('q18', '18', 'Lo que más me llamó la atención:'),
+        T('q19', '19', 'La parte de mi cuerpo que más pedía atención:'),
+        C('q20', '20', 'Durante esos minutos sentí:', ['Calma','Incomodidad','Aburrimiento','Ganas de terminar','Emoción','Tristeza','Nada'], { multi:true }),
+        P('p7', 'Parte 7 · Para qué quiero este cambio', 'Este programa busca un cambio real: que lo de adentro se refleje afuera, y que lo que cambie sea tuyo y no de la mirada de otros.'),
+        T('q21', '21', 'Cuando imagino mi cambio, lo que más quiero sentir es:'),
+        C('q22a', '22', 'Si nadie lo viera ni lo supiera (ni redes, ni familia, ni pareja), ¿seguiría queriendo este cambio?', ['Sí, igual','En parte','No sé','Creo que no']),
+        T('q22b', '22b', '¿Qué parte lo quiero para mí y qué parte para que me vean?'),
+        C('q23', '23', 'Lo que más me frena por dentro para empezar de verdad es:', ['Miedo a fallar','Miedo a lo que digan','No creer que puedo','Cansancio','No saber por dónde empezar','Miedo a dejar de ser quien soy'], { other:true, otherLabel:'Otra cosa:' }),
+        T('q24', '24', 'Si dentro de cuatro meses todo sale bien, ¿qué sería distinto por dentro de mí? Sin hablar del físico.'),
+        P('p8', 'Parte 8 · Lo que traigo a la llamada'),
+        C('q25', '25', 'Lo que más quiero trabajar en la llamada:', ['Entender qué siento','Dejar de escaparme con el celular','Escucharme sin juzgarme','Saber qué quiero de verdad','Entender para qué quiero cambiar'], { other:true, otherLabel:'Otra cosa:' }),
+        T('q26', '26', 'Una pregunta que me da miedo hacerme:'),
+        C('q27', '27', 'Después de hacer este ejercicio me siento:', ['Aliviada','Cansada','Movilizada','Con ganas','Con dudas'], { other:true, otherLabel:'Otra cosa:' }),
+        C('q28', '28', 'Lo que estoy dispuesta a probar esta semana, de a poco:', ['Una pausa de un minuto por día para ver cómo estoy','Treinta minutos sin celular','Escribir lo que siento antes de dormir','Contarle a alguien cómo me siento de verdad','Moverme un rato solo para disfrutar'], { multi:true, other:true, otherLabel:'Otra cosa:' }),
+        C('q29', '29', 'Lo que necesito de Lula en la llamada:', ['Que me escuche','Que me haga preguntas','Que me dé herramientas','Que me marque lo que no estoy viendo']),
+        T('q30', '30', 'Algo que quiero que sepas de mí antes de empezar:')
+      ]
+    };
+    const L2 = {
+      id: 'm1-llamada2', tag: 'Llamada 2', title: 'Llamada 2 · Hacer las paces', forAll: false, assignedTo: [],
+      intro: 'Ya te miraste por dentro. Ahora toca algo más difícil: hacer las paces con lo que encontraste. Aceptarte no es resignarte ni dejar de querer cambiar. Es dejar de pelearte con vos, para cambiar desde un lugar más firme. Respondé con honestidad y sin apuro; si algo te remueve mucho, dejalo para la llamada.',
+      thanks: 'Gracias por hacer las paces de a poco. Eso también es aceptación.',
+      questions: [
+        P('p1', 'Parte 1 · Cómo me acepto hoy', 'Puntuá del 1 al 10 (1 = nada, 10 = totalmente). Estas cinco preguntas se repiten al cerrar el mes.'),
+        S('q1', '1', 'Puedo reconocer algo que me gusta de mí sin sentir que me estoy agrandando.'),
+        S('q2', '2', 'Cuando me equivoco, me hablo como le hablaría a una amiga.'),
+        S('q3', '3', 'Puedo aceptar un elogio sin quitarle valor.'),
+        S('q4', '4', 'Acepto las partes de mí que no me gustan, aunque no las haya elegido.'),
+        S('q5', '5', 'Puedo querer cambiar cosas sin sentir que lo que soy hoy está mal.'),
+        P('p2', 'Parte 2 · Lo que encontré cuando me miré'),
+        C('q6', '6', 'De lo que apareció en el ejercicio anterior, lo que más me costó mirar fue:', ['Lo que siento','Lo que evito','Cómo me hablo','Lo que dejé de mostrar','Lo que quiero de verdad'], { other:true, otherLabel:'Otra cosa:' }),
+        T('q7', '7', 'Una cualidad mía que otras personas ven y yo casi nunca veo:'),
+        T('q8', '8', 'Algo que descubrí de mí y me sorprendió, para bien o para mal:'),
+        P('p3', 'Parte 3 · Mi voz crítica'),
+        C('q9', '9', 'Mi voz crítica aparece cuando:', ['Me equivoco','Me veo en una foto o en el espejo','Me comparo','Como algo que «no debería»','No cumplo con lo que me propuse','Me muestro ante otras personas','Descanso'], { multi:true }),
+        C('q10', '10', 'Cuando esa voz habla, su tono es el de:', ['Un juez severo','Una maestra exigente','Alguien que se burla','Alguien preocupado que me quiere «proteger»','Alguien cansado y triste','No lo sé']),
+        T('q11', '11', 'La frase más dura que me digo seguido es:'),
+        T('q12', '12', 'Ahora reescribila como se la dirías a alguien a quien querés mucho:'),
+        P('p4', 'Parte 4 · Mi historia de aceptación'),
+        T('q13', '13', '¿Cuándo fue la primera vez que sentí que no era suficiente tal como era? (edad, lugar, situación)'),
+        C('q14', '14', 'Lo que aprendí en mi casa sobre cómo se habla del cuerpo y la comida:', ['Que había cuerpos buenos y cuerpos malos','Que había que estar siempre a dieta','Que se comentaban los cuerpos de todas','Que de eso no se hablaba','Que comer bien era controlarse','Que el cuerpo se cuida y se disfruta'], { multi:true, other:true, otherLabel:'Otra cosa:' }),
+        T('q15', '15', 'Hay algo de mi pasado por lo que todavía me juzgo: (si es muy doloroso, dejalo para la llamada o para una profesional)'),
+        T('q16', '16', 'Lo que le diría hoy a la versión mía de hace cinco años:'),
+        P('p5', 'Parte 5 · Aceptar no es resignarse'),
+        C('q17', '17', 'Para mí, aceptarme significa:', ['Conformarme con lo que soy','Dejar de intentar cambiar','Dejar de pelearme conmigo','Quererme solo cuando estoy bien','No lo sé']),
+        F('q18', '18', 'Cambiar y aceptar', ['Algo que quiero cambiar de mí','Algo que no cambia y quiero aprender a aceptar']),
+        T('q19', '19', 'Si me aceptara de verdad tal como soy hoy, lo que me daría miedo que pase es:'),
+        P('p6', 'Parte 6 · Mi cuerpo y mi proceso'),
+        C('q20', '20', 'Lo que más me cuesta aceptar de mi ritmo con el entrenamiento y la comida es:', ['Ir lento','Los días que no puedo','Retroceder','No ser constante','Que mi punto de partida no sea el de otras'], { other:true, otherLabel:'Otra cosa:' }),
+        T('q21', '21', 'Un momento de esta semana en que mi cuerpo me sostuvo, y cómo:'),
+        T('q22', '22', 'Elegí tres partes de tu cuerpo y escribí para qué te sirven hoy, no cómo se ven:'),
+        C('q23', '23', 'Cuando me veo en una foto o en el espejo, lo primero que hago es:', ['Buscar lo que no me gusta','Evitar mirarme','Compararme','Mirarme con curiosidad','Depende del día']),
+        P('p7', 'Parte 7 · Disfrutar de mi compañía', 'Estar a gusto con una misma se nota cuando podemos estar solas sin necesitar escapar. Esta parte incluye un plan para hacer antes de la llamada.'),
+        C('q24', '24', 'Un sábado a la noche en casa, sola, suelo sentirme:', ['Tranquila','Aburrida','Inquieta','Sola','Libre','Depende del día']),
+        C('q25', '25', 'Lo que más me cuesta de estar sola es:', ['El silencio','Mis pensamientos','Sentir que me pierdo algo','Que piensen mal de que esté sola','No saber qué hacer','Nada, me gusta'], { multi:true }),
+        T('q26', '26', 'Algo que disfrutaba hacer sola de chica y dejé de hacer:'),
+        C('q27', '27', 'Plan para hacer sola antes de la llamada (elegí uno y hacelo):', ['Caminar sin auriculares','Tomar algo afuera sin mirar el celular','Cocinar algo rico solo para mí','Ver una pelí sin otra pantalla','Ir a un lugar lindo que no conozca'], { other:true, otherLabel:'Otro:' }),
+        T('q28', '28', 'Después de hacerlo, lo que descubrí de mí en ese rato fue:'),
+        P('p8', 'Parte 8 · Lo que traigo a la llamada'),
+        C('q29', '29', 'Lo que más quiero trabajar en la llamada:', ['Dejar de criticarme','Aceptar mi cuerpo como está hoy','Perdonar algo de mi pasado','Reconocer lo que valgo','Disfrutar de estar conmigo'], { other:true, otherLabel:'Otra cosa:' }),
+        T('q30', '30', 'Completá: «Quiero poder decirme, y creerlo…»')
+      ]
+    };
+    return [L1, L2];
+  }
+  // Devuelve true si cargó algo (para que el que llama guarde)
+  function seedMes1Exercises(){
+    if(!STATE.coaching || !Array.isArray(STATE.coaching.months)) return false;
+    if(!STATE.seeds) STATE.seeds = {};
+    if(STATE.seeds.mes1ejercicios) return false;
+    let idx = STATE.coaching.months.findIndex(m => /autoconoc/i.test(m.label || ''));
+    if(idx < 0) idx = 0;
+    const m = STATE.coaching.months[idx];
+    if(!Array.isArray(m.exercises)) m.exercises = [];
+    buildMes1Exercises().forEach(set => { if(!m.exercises.some(x => x.id === set.id)) m.exercises.push(set); });
+    STATE.seeds.mes1ejercicios = true;
+    return true;
+  }
+
+  function buildMes2Exercises(){
+    const T = (id, n, text) => ({ id, n, text });
+    const C = (id, n, text, options, o = {}) => Object.assign({ id, n, text, type:'choice', options }, o);
+    const S = (id, n, text) => ({ id, n, text, type:'scale' });
+    const F = (id, n, text, fields) => ({ id, n, text, type:'fields', fields });
+    const P = (id, text, desc) => ({ id, text, type:'section', desc: desc || '' });
+    const PUNTUA = 'Puntuá del 1 al 10 (1 = nada, 10 = totalmente). Estas cinco preguntas se repiten al cerrar el mes.';
+    const L1 = {
+      id: 'm2-llamada1', tag: 'Llamada 1', title: 'Llamada 1 · Mi valor no se negocia', forAll: false, assignedTo: [],
+      intro: 'El mes pasado te miraste y empezaste a hacer las paces con lo que sos. Este mes vamos a construir algo que se sostenga solo: un valor propio que no dependa de que otras personas te aprueben. Tener autoestima no es sentirte increíble todos los días. Es saber que valés también cuando algo sale mal o nadie aplaude. Respondé con honestidad: todo lo que escribas lo vamos a trabajar en la llamada.',
+      thanks: 'Gracias por ponerle valor a lo que sos. Es la base de todo lo que sigue.',
+      questions: [
+        P('p1', 'Parte 1 · Mi autoestima hoy', PUNTUA),
+        S('q1', '1', 'Siento que valgo aunque hoy no haya logrado nada.'),
+        S('q2', '2', 'Puedo sostener mi opinión aunque otras personas no estén de acuerdo.'),
+        S('q3', '3', 'Cuando alguien no me aprueba o me ignora, sigo sintiendo que valgo.'),
+        S('q4', '4', 'Me valoro igual en mis días buenos y en mis días malos.'),
+        S('q5', '5', 'Creo que merezco las cosas buenas que me pasan.'),
+        P('p2', 'Parte 2 · De dónde saco mi valor'),
+        C('q6', '6', 'Hoy siento que mi valor depende sobre todo de:', ['Cómo me veo','Lo que logro o produzco','Que me elijan o me quieran','Lo que opinan de mí','Ser útil para otras personas','Mi rendimiento en el entrenamiento o la alimentación','Mi trabajo o mis estudios','De nada de eso: mi valor es mío'], { multi:true, max:3 }),
+        T('q7', '7', 'Siento que valgo cuando:'),
+        T('q8', '8', 'Siento que no valgo cuando:'),
+        T('q9', '9', 'Si me sacaran todo eso (la aprobación, los logros y la apariencia), lo que quedaría en mí y seguiría teniendo valor es:'),
+        P('p3', 'Parte 3 · Mi necesidad de aprobación'),
+        C('q10', '10', 'Cuando busco aprobación, lo que hago es:', ['Preguntar «¿cómo me veo?»','Subir algo y fijarme cuántos «me gusta» tiene','Explicar de más lo que hago o lo que elijo','Decir que sí a todo','Esconder lo que hago hasta que esté perfecto','Pedir perdón sin necesidad'], { multi:true, other:true, otherLabel:'Otra cosa:' }),
+        C('q11', '11', 'La última vez que alguien me felicitó o me aprobó, la buena sensación me duró:', ['Unos minutos','Unas horas','Un día','No la sentí','No lo recuerdo']),
+        T('q12', '12', 'La última vez que sentí rechazo o crítica, lo que me pasó por dentro fue:'),
+        T('q13', '13', 'Algo que hice en el último año solo porque otras personas esperaban que lo hiciera:'),
+        P('p4', 'Parte 4 · Mis capacidades y mis logros'),
+        T('q14', '14', 'Tres cosas que logré y de las que no me siento orgullosa porque «no cuentan»:'),
+        C('q15', '15', 'Lo que esos logros muestran de mí, más allá del resultado:', ['Perseverancia','Valentía','Creatividad','Paciencia','Capacidad de aprender','Cuidado por otras personas','Humor','Disciplina'], { multi:true }),
+        C('q16', '16', 'Cuando logro algo, mi reacción es:', ['Lo minimizo: «no fue para tanto»','Enseguida pienso en lo próximo','Lo disfruto un rato','Me da miedo no poder repetirlo','Lo comparto','No me doy cuenta']),
+        T('q17', '17', 'Un halago que me costó creer, y por qué:'),
+        P('p5', 'Parte 5 · Mi autoestima en el entrenamiento y la alimentación'),
+        C('q18', '18', 'Cuando un día no cumplo con lo que me propuse entrenar o comer, lo primero que pienso es:', ['Fallé','Soy desordenada','Ya fue, no vale la pena seguir','Fue un día, mañana sigo','No pienso nada'], { other:true, otherLabel:'Otra cosa:' }),
+        S('q19', '19', 'Cuánto de mi valor siento que depende de cómo se ve mi cuerpo (1 = nada, 10 = todo).'),
+        T('q20', '20', 'Un logro de mi entrenamiento o mi alimentación que no tiene nada que ver con cómo me veo:'),
+        P('p6', 'Parte 6 · Pensamientos que sabotean', 'Son pensamientos automáticos negativos que aparecen solos: «no sirvo», «qué ridícula», «se van a dar cuenta de que no sé». Tenerlos es normal; lo que importa es cuánto poder les damos. Si alguno es muy angustiante, te lleva a pensar en hacerte daño o no te deja vivir, hablalo con una profesional.'),
+        C('q21', '21', 'Los pensamientos que más me aparecen son:', ['«No soy suficiente»','«Se van a dar cuenta de que no sé»','«Qué ridícula»','«Voy a arruinarlo»','«Me están juzgando»','«No lo merezco»','«Siempre me pasa lo mismo»'], { multi:true, other:true, otherLabel:'Otro:' }),
+        C('q22', '22', 'Aparecen más:', ['Apenas me despierto','De noche, antes de dormir','Cuando me comparo','Cuando me miro al espejo o me veo en una foto','Cuando voy a probar algo nuevo','Cuando alguien me critica','Cuando estoy sola'], { multi:true }),
+        C('q23', '23', 'Cuando aparecen, lo que hago es:', ['Les creo y me freno','Discuto con ellos en mi cabeza sin parar','Intento callarlos','Los tapo con distracciones','Los noto y sigo igual'], { other:true, otherLabel:'Otra cosa:' }),
+        T('q24', '24', 'El pensamiento que más se repite, tal cual me lo digo:'),
+        F('q25', '25', 'Sobre ese pensamiento:', ['Evidencia a favor de ese pensamiento','Evidencia en contra']),
+        P('p7', 'Parte 7 · Construyendo mi valor'),
+        T('q26', '26', 'Una cosa que hago por mí y que me hace sentir valiosa, y que quiero hacer más seguido:'),
+        C('q27', '27', 'Práctica para hacer antes de la llamada (elegí una y hacela todos los días):', ['Anotar cada noche una cosa que hice bien','Escribir el pensamiento negativo del día y una respuesta más justa','Aceptar un elogio con un «gracias», sin explicar','Hacer algo por mí sin pedir opinión a nadie','Decir que no a algo chiquito'], { other:true, otherLabel:'Otra:' }),
+        T('q28', '28', 'Después de una semana, lo que noté fue:'),
+        P('p8', 'Parte 8 · Ejercicios para construir mi autoestima', 'La autoestima no aparece sola: se entrena con acciones chicas y repetidas. Estas consignas son para empezar a construirla.'),
+        T('q29', '29', 'Tres cualidades mías como persona (no por mi trabajo ni por cómo me veo), con un momento reciente en que las usé:'),
+        T('q30', '30', 'Una persona que se valora a sí misma, en mi lugar, hoy haría:'),
+        F('q31', '31', 'Promesas chicas:', ['Una promesa chica que me hice y cumplí esta semana, y cómo me sentí','Una promesa chica que puedo cumplirme todos los días este mes']),
+        T('q32', '32', 'Mi kit para los días en que la autoestima baja: una persona a quien escribirle, un lugar o actividad que me hace bien y una frase mía, no de cartel, que me recuerde mi valor:'),
+        F('q33', '33', 'Si mi autoestima fuera más firme:', ['Lo primero que empezaría a hacer es','Lo primero que dejaría de hacer es']),
+        P('p9', 'Parte 9 · Lo que traigo a la llamada'),
+        C('q34', '34', 'Lo que más quiero trabajar en la llamada:', ['Dejar de depender de la aprobación de otras personas','Reconocer lo que valgo','Frenar los pensamientos que me sabotean','Que mi valor no dependa de mi cuerpo','Sostenerme cuando nadie aplaude'], { other:true, otherLabel:'Otra cosa:' }),
+        T('q35', '35', 'Completá: «Si mi valor no dependiera de nadie, me animaría a…»')
+      ]
+    };
+    const L2 = {
+      id: 'm2-llamada2', tag: 'Llamada 2', title: 'Llamada 2 · De la idea a la acción', forAll: false, assignedTo: [],
+      intro: 'En la llamada anterior trabajaste algo que no se negocia: tu valor. Ahora toca confiar en que podés. La confianza no es no tener miedo; es hacer igual, y sostenerte cuando sale mal. Y se construye con acciones, no con ideas. Respondé con honestidad, porque vamos a trabajar sobre todo lo que escribas.',
+      thanks: 'Gracias por animarte a mirar cómo actuás. Confiar en una misma también se entrena.',
+      questions: [
+        P('p1', 'Parte 1 · Mi confianza hoy', PUNTUA),
+        S('q1', '1', 'Cuando me propongo algo, confío en que voy a poder empezarlo.'),
+        S('q2', '2', 'Cuando algo me sale mal, confío en que puedo recuperarme.'),
+        S('q3', '3', 'Cumplo lo que me prometo a mí misma.'),
+        S('q4', '4', 'Me animo a hacer cosas nuevas aunque no sepa cómo van a salir.'),
+        S('q5', '5', 'Puedo sostener lo que empecé cuando se me pasa la motivación.'),
+        P('p2', 'Parte 2 · Mi historia con la confianza'),
+        T('q6', '6', 'Acordate de una vez en que te animaste a algo que te daba miedo. ¿Qué hiciste y qué sentiste?'),
+        T('q7', '7', 'Algo que hoy hago con soltura y al principio me parecía imposible:'),
+        C('q8', '8', 'Mi duda de «no voy a poder» viene de:', ['Cosas que me salieron mal antes','Críticas que me hicieron','Compararme con otras personas','Querer que todo salga perfecto','Cosas que me dijeron de chica','No haber visto a nadie animarse a lo que quiero','No lo sé'], { multi:true }),
+        T('q9', '9', 'Alguien que creyó en mí, y cómo me hizo sentir:'),
+        P('p3', 'Parte 3 · Lo que me detiene'),
+        T('q10', '10', 'Algo que vengo pensando hace mucho y todavía no hago:'),
+        C('q11', '11', 'Hace cuánto lo tengo en la cabeza:', ['Menos de un mes','Entre uno y seis meses','Entre seis meses y un año','Más de un año','Perdí la cuenta']),
+        C('q12', '12', 'Cuando pienso en empezar, lo primero que siento es:', ['Miedo a fallar','Miedo a que me juzguen','Miedo a no ser suficiente','Pereza','Agobio','No saber por dónde empezar'], { other:true, otherLabel:'Otra cosa:' }),
+        C('q13', '13', 'Lo que me digo para no hacerlo es:', ['«No tengo tiempo»','«Cuando tenga más energía»','«No es el momento»','«Todavía no estoy lista»','«Mejor mañana»','«Total, no va a cambiar nada»'], { multi:true, other:true, otherLabel:'Otra:' }),
+        C('q14', '14', 'Si ese obstáculo desapareciera (el tiempo, la plata, la energía), ¿empezaría igual?', ['Sí, empezaría ya','No sé','Creo que no']),
+        T('q14b', '14b', '¿Qué me pasaría ahí?'),
+        P('p4', 'Parte 4 · Procrastinar', 'Postergar no es ser vaga. Muchas veces es miedo disfrazado de falta de tiempo o de ganas.'),
+        C('q15', '15', 'Lo que más postergo es:', ['Entrenar','Cocinar o planificar mis comidas','Pedir un turno o una consulta','Una conversación difícil','Un proyecto personal','Descansar como necesito','Empezar algo nuevo'], { multi:true, other:true, otherLabel:'Otra cosa:' }),
+        T('q16', '16', 'Lo que hago y pienso justo antes de postergar:'),
+        C('q17', '17', 'Cuando por fin hago eso que postergaba, lo que siento después es:', ['Alivio','Orgullo','Ganas de seguir','Cansancio','Bronca por no haberlo hecho antes','Nada']),
+        T('q18', '18', 'Lo más chico que podría hacer hoy, en cinco minutos, de eso que postergo:'),
+        P('p5', 'Parte 5 · Afrontar el fracaso', 'La confianza real no es no fallar: es cómo te sostenés después de un tropiezo.'),
+        C('q19', '19', 'Para mí, fracasar significa:', ['No cumplir con lo que esperaban de mí','Que me vean fallar','Haber perdido el tiempo','Confirmar que no soy capaz','Decepcionar a alguien','Algo normal, parte del camino']),
+        C('q20', '20', 'La última vez que algo me salió mal, lo primero que hice fue:', ['Culparme','Culpar a otros o a las circunstancias','Esconderlo','Dejar de intentarlo','Analizar qué pasó','Pedir ayuda','Reírme y seguir']),
+        T('q21', '21', 'Un tropiezo del que aprendí algo importante, y qué aprendí:'),
+        C('q22', '22', 'Cuando abandono una rutina o un hábito, lo que pasa después es:', ['Me castigo y dejo todo','Lo retomo al día siguiente','Espero al próximo lunes o al próximo mes','Lo dejo para siempre','Lo ajusto y sigo']),
+        F('q23', '23', 'Algo que no intenté por miedo a fallar:', ['Lo peor que podría pasar de verdad','Lo mejor','Lo más probable']),
+        P('p6', 'Parte 6 · Confianza en mi cuerpo y mi proceso'),
+        C('q24', '24', 'Cuando empiezo una rutina de entrenamiento o de alimentación, lo que más me pasa es:', ['Arranco con todo y me quemo','Empiezo y abandono','Ni empiezo','Voy despacio y sostengo','Depende de mi ánimo','Nunca lo probé']),
+        S('q25', '25', 'Cuánto confío en que puedo sostener un hábito de movimiento durante cuatro meses. (Esta también se repite al cerrar el mes.)'),
+        C('q26', '26', 'Para sostener un hábito, lo que más me ayuda es:', ['Un horario fijo','Compañía','Que sea corto','Que me guste','Que alguien me pregunte cómo voy','Poder fallar un día sin culpa','Ver mi propio avance'], { multi:true, other:true, otherLabel:'Otra cosa:' }),
+        T('q27', '27', 'Un hábito que ya sostengo hace tiempo, y qué hice para lograrlo:'),
+        P('p7', 'Parte 7 · Del pensamiento a la acción'),
+        T('q28', '28', 'Elegí UNA cosa para poner en marcha este mes, la que más venís posponiendo:'),
+        F('q29', '29', 'Dividila en tres pasos chicos:', ['Paso 1, de menos de diez minutos','Paso 2','Paso 3']),
+        T('q30', '30', '¿Cuándo vas a hacer el paso 1? Día y hora:'),
+        C('q31', '31', 'Hacé el paso 1 antes de la llamada. ¿Lo hiciste?', ['Sí, completo','A medias','No lo hice']),
+        T('q32', '32', 'Lo que pasó mientras lo hacía, o mientras no lo hacía:'),
+        P('p8', 'Parte 8 · Lo que traigo a la llamada'),
+        C('q33', '33', 'Lo que más quiero trabajar en la llamada:', ['Empezar lo que postergo','Sostenerme cuando algo me sale mal','Confiar en que puedo','Dejar de esperar a sentirme lista','Animarme a lo que me da miedo','Sostener mis hábitos'], { other:true, otherLabel:'Otra cosa:' }),
+        C('q34', '34', 'Para animarme, necesito:', ['Que me acompañen','Que me lo recuerden','Un plan paso a paso','Permiso para hacerlo imperfecto','Más información','Que me saquen presión'], { multi:true }),
+        T('q35', '35', 'Completá: «Si confiara en mí al cien por ciento, esta semana yo…»')
+      ]
+    };
+    return [L1, L2];
+  }
+
+  function seedMes2Exercises(){
+    if(!STATE.coaching || !Array.isArray(STATE.coaching.months)) return false;
+    if(!STATE.seeds) STATE.seeds = {};
+    if(STATE.seeds.mes2ejercicios) return false;
+    let idx = STATE.coaching.months.findIndex(m => /autoestima|confianza/i.test(m.label || ''));
+    if(idx < 0) idx = Math.min(1, STATE.coaching.months.length - 1);
+    const m = STATE.coaching.months[idx];
+    if(!Array.isArray(m.exercises)) m.exercises = [];
+    buildMes2Exercises().forEach(set => { if(!m.exercises.some(x => x.id === set.id)) m.exercises.push(set); });
+    STATE.seeds.mes2ejercicios = true;
+    return true;
+  }
+
+  function buildMes3Exercises(){
+    const T = (id, n, text) => ({ id, n, text });
+    const C = (id, n, text, options, o = {}) => Object.assign({ id, n, text, type:'choice', options }, o);
+    const S = (id, n, text) => ({ id, n, text, type:'scale' });
+    const F = (id, n, text, fields) => ({ id, n, text, type:'fields', fields });
+    const P = (id, text, desc) => ({ id, text, type:'section', desc: desc || '' });
+    const PUNTUA = 'Puntuá del 1 al 10 (1 = nada, 10 = totalmente). Estas cinco preguntas se repiten al cerrar el mes.';
+    const OC = { other:true, otherLabel:'Otra cosa:' };
+    const L1 = {
+      id: 'm3-llamada1', tag: 'Llamada 1', title: 'Llamada 1 · Mi criterio, mis reglas', forAll: false, assignedTo: [],
+      intro: 'El qué dirán no es un enemigo de afuera: es una voz que aprendimos a llevar adentro. No se trata de que deje de importarte lo que piensan, sino de que deje de decidir por vos. Este mes empieza el camino hacia tu propio criterio. Respondé con honestidad: no hay respuestas lindas ni correctas.',
+      thanks: 'Gracias por animarte a mirar de quién es la voz que te acompaña. Tu criterio también se entrena.',
+      questions: [
+        P('p1', 'Parte 1 · Mi relación con el qué dirán hoy', PUNTUA),
+        S('q1', '1', 'Decido lo que hago pensando en lo que van a opinar.'),
+        S('q2', '2', 'Me cuesta mostrarme como soy delante de otras personas.'),
+        S('q3', '3', 'Cuando alguien me mira, siento que me están evaluando.'),
+        S('q4', '4', 'Puedo hacer algo que me gusta aunque a otros les parezca raro.'),
+        S('q5', '5', 'Cuando alguien opina distinto de mí, puedo sostener lo que pienso.'),
+        P('p2', 'Parte 2 · De dónde viene'),
+        T('q6', '6', 'La primera vez que recuerdo haberme preocupado por lo que pensaban de mí fue:'),
+        C('q7', '7', 'En mi casa, el qué dirán era:', ['Algo muy presente','Algo que se nombraba de vez en cuando','Casi no existía','No lo recuerdo']),
+        T('q8', '8', 'Una frase que escuché de chica sobre cómo «debía» ser o verme:'),
+        C('q9', '9', 'Lo que aprendí de eso, sin darme cuenta, es:', ['Que hay que quedar bien con todos','Que mostrarse es peligroso','Que no hay que llamar la atención','Que mi opinión molesta','Que lo importante es lo que ven los demás','Que se puede ser distinta'], Object.assign({ multi:true }, OC)),
+        P('p3', 'Parte 3 · Dónde aparece'),
+        C('q10', '10', 'Las personas cuyo juicio más me pesa son:', ['Mi familia','Mi pareja o ex pareja','Amistades','Compañeros o compañeras de trabajo','Desconocidos','Gente de redes sociales','Yo misma'], { multi:true }),
+        C('q11', '11', 'Las situaciones en que más me condiciona son:', ['Cuando me tengo que expresar en público','Cuando me tomo una foto o me filman','Cuando voy a un lugar donde no conozco a nadie','Cuando tengo que elegir qué ponerme','Cuando cuento algo que logré','Cuando me equivoco delante de otros','Cuando digo que no'], { multi:true, other:true, otherLabel:'Otra:' }),
+        T('q12', '12', 'Algo que dejé de hacer, de decir o de usar por miedo a lo que pensarían:'),
+        T('q13', '13', 'Lo que imagino que pasaría si lo hiciera igual:'),
+        C('q14', '14', 'Si lo pienso con calma, esa persona o ese grupo realmente estaría pensando eso en:', ['Mucho','Algo','Poco','No tengo cómo saberlo']),
+        P('p4', 'Parte 4 · El qué dirán y mi cuerpo'),
+        C('q15', '15', 'Cuando entreno en un lugar con otras personas, me pasa que:', ['Me da vergüenza que me miren','Elijo horarios o lugares vacíos','Me comparo con las demás','Me concentro en lo mío','Me olvido de que hay gente','Evito ir'], { multi:true }),
+        C('q16', '16', 'Cuando como delante de otras personas, me pasa que:', ['Como distinto que cuando estoy sola','Me siento observada','Me justifico por lo que elijo','Me da igual','Evito comer en público'], { multi:true }),
+        C('q17', '17', 'La ropa que elijo hoy es:', ['La que me gusta y me hace sentir cómoda','La que creo que se espera de mí','La que menos llama la atención','Depende de adónde voy']),
+        T('q18', '18', 'Algo que me gustaría ponerme, hacer o mostrar de mi cuerpo y no me animo:'),
+        S('q19', '19', 'Cuánto de mi relación con mi cuerpo está influida por lo que otros dicen o piensan. (Esta también se repite al cerrar el mes.)'),
+        P('p5', 'Parte 5 · Lo que me quito por agradar'),
+        C('q20', '20', 'Para ser aceptada, he cambiado:', ['Mi forma de hablar','Mi forma de vestirme','Mis gustos','Mis opiniones','Mi risa o mis emociones','Mis planes','No lo sé'], { multi:true }),
+        T('q21', '21', 'Algo que hago solo porque se espera de mí y no porque lo quiera:'),
+        T('q22', '22', 'Si mañana nadie pudiera juzgarme, lo primero que haría distinto es:'),
+        T('q23', '23', 'Lo que me costaría soltar de mi imagen para los demás:'),
+        P('p6', 'Parte 6 · Comunicación asertiva', 'Asertivo es decir lo que pensás y necesitás con claridad y respeto, sin atacar y sin callarte.'),
+        C('q24', '24', 'Cuando algo no me gusta, lo que suelo hacer es:', ['Me lo guardo','Lo digo de mala manera','Lo digo con claridad y respeto','Lo insinúo','Lo hablo más tarde, con otra persona']),
+        T('q25', '25', 'Una conversación que estoy evitando y por qué:'),
+        T('q26', '26', 'Lo que me gustaría poder decir y no digo:'),
+        C('q27', '27', 'Cuando pido algo, lo hago con:', ['Pedido de disculpas («perdón, ¿podrías…?»)','Segura y directa','Rodeos, hasta que se entienda','No pido']),
+        T('q28', '28', 'Escribí cómo diría esa frase de forma clara y respetuosa, sin pedir permiso ni atacar:'),
+        P('p7', 'Parte 7 · Ejercicios para animarme a mi criterio', 'El qué dirán pierde fuerza cuando lo ponés a prueba en pequeño. Estos ejercicios son para eso.'),
+        T('q29', '29', 'Hacé UNA cosa chica esta semana que normalmente evitás por el qué dirán (usar algo, opinar, entrenar a la vista de otros, subir algo). Escribí cuál:'),
+        F('q30', '30', 'Después de hacerlo, anotá:', ['Lo que temía que pasara','Lo que pasó de verdad']),
+        F('q31', '31', 'Escribí tres decisiones de esta semana y aclará para cada una si la tomaste por vos o por lo que otros podrían pensar:', ['Decisión 1 (por mí / por el qué dirán)','Decisión 2 (por mí / por el qué dirán)','Decisión 3 (por mí / por el qué dirán)']),
+        T('q32', '32', 'Una persona que se anima a ser ella misma y que admiro, y qué me inspira de eso:'),
+        F('q33', '33', 'Reescribí un pensamiento de qué dirán.', ['Pensamiento: «Van a pensar que…»','Evidencia real de que es cierto','Evidencia de que quizá no lo sea','Una versión más justa y más amable']),
+        F('q34', '34', 'Escalera de exposición. Escribí cinco situaciones donde te condiciona el qué dirán, de la que menos a la que más te cuesta. Hacé la primera esta semana y la segunda la semana que viene:', ['1 (la más fácil)','2','3','4','5 (la más difícil)']),
+        T('q35', '35', 'Frase ancla. Escribí una frase tuya, corta y que te la puedas creer, para cuando aparezca la voz del qué dirán (por ejemplo, algo que le dirías a una amiga en tu lugar). Anotala en el celular para tenerla a mano:'),
+        T('q36', '36', 'La pausa de diez segundos. Tres veces esta semana, antes de decidir algo, pará diez segundos y preguntate: «¿qué quiero yo?». Anotá la situación y qué elegiste cada vez:'),
+        C('q37', '37', 'Una acción con mi cuerpo, a la vista. Elegí la que vas a hacer:', ['Entrenar un día en un lugar o un horario con gente','Usar una prenda que me gusta y que vengo evitando','Comer lo que quiero sin justificarme delante de otros','Sacarme una foto o un video que me guste y guardarlo'], { other:true, otherLabel:'Otra:' }),
+        T('q37b', '37b', 'Contanos cómo te fue:'),
+        C('q38', '38', 'Practicá en voz alta la frase asertiva de la pregunta 28. Primero sola, frente al espejo o con un audio, y después decísela a una persona de confianza. ¿Lo hiciste?', ['Sí, a la persona real','Solo practiqué sola','Todavía no']),
+        T('q38b', '38b', '¿Qué pasó en mi cuerpo y en la otra persona?'),
+        T('q39', '39', 'Opiná de verdad. Esta semana, en una conversación donde normalmente dirías «yo también» o «dale, lo que quieras», decí lo que pensás realmente. Escribí dónde fue, qué dijiste y cómo reaccionó la otra persona:'),
+        T('q40', '40', 'Pedí lo que necesitás. Elegí algo concreto que necesitás de alguien (ayuda, un cambio, una respuesta) y pedilo en una frase, sin pedir perdón de más ni dar mil vueltas. Escribí qué pediste y qué pasó:'),
+        T('q41', '41', 'Una elección sin explicaciones. Esta semana tomá una decisión chica (un plan, un «no», algo que te ponga o comas) y no la justifiques ante nadie. Anotá qué sentiste mientras la otra persona lo recibía y qué pasó después:'),
+        P('p8', 'Parte 8 · Lo que traigo a la llamada'),
+        C('q42', '42', 'Lo que más quiero trabajar en la llamada:', ['Animarme a mostrarme','Dejar de decidir por lo que opinan','Decir lo que pienso','Soltar la mirada ajena en mi cuerpo','Hablar con una persona difícil'], OC),
+        C('q43', '43', 'Para animarme, necesito:', ['Que me acompañen','Un plan paso a paso','Permiso para no caer bien a todos','Palabras concretas para decir lo que pienso','Practicar antes'], Object.assign({ multi:true }, OC)),
+        T('q44', '44', 'Completá: «Si el qué dirán no existiera, esta semana yo…»')
+      ]
+    };
+    const L2 = {
+      id: 'm3-llamada2', tag: 'Llamada 2', title: 'Llamada 2 · Me voy si no me siento cómoda', forAll: false, assignedTo: [],
+      intro: 'Un límite no es un muro ni un castigo para nadie: es la forma de cuidar lo que necesitás para estar bien, en el cuerpo y en la mente. Sin límites, el cansancio, el estrés y el resentimiento se acumulan. En este ejercicio vas a observarte y también a practicar, empezando por lo que más te cuida: tu descanso, tu energía y tu paz mental. Respondé con honestidad.',
+      thanks: 'Gracias por animarte a cuidarte. Poner un límite también es quererte.',
+      questions: [
+        P('p1', 'Parte 1 · Mis límites hoy', PUNTUA),
+        S('q1', '1', 'Puedo decir que no sin sentirme mala persona.'),
+        S('q2', '2', 'Cuando algo me incomoda, lo digo en el momento.'),
+        S('q3', '3', 'Mis necesidades pesan tanto como las de los demás en mis decisiones.'),
+        S('q4', '4', 'Tengo tiempo y espacio que son solo míos.'),
+        S('q5', '5', 'Puedo sostener un límite aunque la otra persona se enoje o se ponga triste.'),
+        P('p2', 'Parte 2 · De dónde viene'),
+        C('q6', '6', 'En mi casa, cuando alguien decía que no:', ['Se respetaba','Se discutía hasta que cediera','Se lo consideraba una falta de respeto o egoísmo','Se enojaban o dejaban de hablarle','No recuerdo que se dijera']),
+        T('q7', '7', 'Una frase que escuché de chica sobre decir que no o poner límites:'),
+        C('q8', '8', 'Lo que aprendí sobre ser «buena persona» es:', ['Estar siempre disponible','Ayudar aunque no pueda','No molestar','Aguantar sin quejarme','Poner a los demás primero','Que cuidarme también es válido'], Object.assign({ multi:true }, OC)),
+        T('q9', '9', 'Alguien a quien admiro por cómo pone límites, y qué hace distinto:'),
+        P('p3', 'Parte 3 · Dónde me cuesta'),
+        C('q10', '10', 'Las personas con las que más me cuesta poner límites son:', ['Mi familia','Mi pareja o ex pareja','Amistades','Jefes o compañeros de trabajo','Mis hijos o personas a mi cargo','Desconocidos o gente que insiste','Nadie en particular'], { multi:true }),
+        C('q11', '11', 'Lo que más dejo pasar es:', ['Que me pidan favores todo el tiempo','Que me interrumpan o no me escuchen','Comentarios sobre mi cuerpo o mi vida','Que lleguen tarde o cancelen','Que me hablen mal o me hagan chistes que me duelen','Que ocupen mi tiempo libre'], Object.assign({ multi:true }, OC)),
+        T('q12', '12', 'Una situación reciente en la que dije que sí y quería decir que no:'),
+        C('q13', '13', 'Lo que hice con lo que sentí después:', ['Me lo guardé y me enojé conmigo','Lo descargué con otra persona','Me puse de mal humor con quien no tenía la culpa','Lo hablamos','Lo olvidé y ya']),
+        C('q14', '14', 'Ese sí me costó:', ['Tiempo','Energía','Plata','Un plan que quería hacer','Mi tranquilidad'], OC),
+        P('p4', 'Parte 4 · Mis señales', 'Antes de poner un límite, hay que reconocer cuándo hace falta. El cuerpo avisa antes que la cabeza.'),
+        C('q15', '15', 'Cuando algo me incomoda, mi cuerpo me avisa con:', ['Un nudo en el estómago o en la garganta','Tensión en hombros o mandíbula','Cansancio de golpe','Ganas de irme','Calor o taquicardia','Irritación o ganas de llorar','No me doy cuenta'], { multi:true }),
+        F('q16', '16', 'Mi «semáforo»: escribí una situación de cada color.', ['Verde, estoy cómoda','Amarillo, empiezo a incomodarme','Rojo, ya es demasiado']),
+        C('q17', '17', 'Normalmente me doy cuenta de que pasé mi límite:', ['Mientras está pasando','Un rato después','Al otro día','Cuando ya exploto','Casi nunca']),
+        F('q18', '18', 'Ejercicio de la semana: anotá tres veces en que sentiste esa señal de incomodidad. Qué pasó, qué sentía tu cuerpo y qué hiciste:', ['Vez 1','Vez 2','Vez 3']),
+        T('q19', '19', 'Eso que anoté me muestra que mi límite más urgente es:'),
+        P('p5', 'Parte 5 · La culpa'),
+        C('q20', '20', 'Cuando pongo un límite, lo primero que siento es:', ['Culpa','Miedo a que se enojen','Miedo a quedarme sola','Alivio','Libertad','Nada']),
+        C('q21', '21', 'Lo que me digo después de decir que no es:', ['«Soy una egoísta»','«Seguro lo tomó mal»','«Quizá debería haber dicho que sí»','«Hice lo correcto»','«Estoy cuidando lo que necesito»'], { multi:true, other:true, otherLabel:'Otra:' }),
+        S('q22', '22', 'Cuánta culpa siento cuando le digo que no a alguien que quiero.'),
+        T('q23', '23', 'Ejercicio: escribí lo que le dirías a una amiga muy querida que se siente culpable por haber puesto un límite sano. Ahora leételo a vos:'),
+        P('p6', 'Parte 6 · Límites con mi cuerpo, mi comida y mi entrenamiento'),
+        C('q24', '24', 'Los comentarios que más me cuesta frenar son:', ['Sobre mi cuerpo o cómo me veo','Sobre lo que como o dejo de comer','Sobre mi forma de entrenar','Sobre mi ropa','Sobre mis decisiones de vida','Ninguno'], { multi:true }),
+        C('q25', '25', 'Cuando alguien me insiste con comer o beber algo que no quiero, yo:', ['Acepto para no hacer un tema','Me justifico mucho','Digo «no, gracias» y listo','Evito esas situaciones','Depende de quién sea']),
+        C('q26', '26', 'Cuando estoy en un entrenamiento, una reunión o un lugar donde no me siento cómoda, yo:', ['Aguanto hasta que termine','Me voy sin decir nada','Digo lo que necesito','Evito volver','No me pasa']),
+        T('q27', '27', 'Ejercicio: escribí una frase corta y firme para cortar un comentario sobre tu cuerpo o tu comida, sin pedir perdón ni dar explicaciones (por ejemplo, «Eso prefiero no hablarlo»):'),
+        T('q28', '28', 'Un límite que necesito en mi entrenamiento o mi alimentación para sentirme bien (por ejemplo, un horario, una rutina, un día de descanso, que no me hagan comentarios):'),
+        P('p7', 'Parte 7 · Límites para cuidar mi cuerpo y mi mente', 'Poner límites también es cuidar tu energía, tu descanso y tu salud mental. No es un lujo: es lo que te permite sostener todo lo demás.'),
+        C('q29', '29', 'Hoy mi descanso es:', ['Suficiente, me levanto con energía','Me alcanza justo','Me falta','Casi no descanso']),
+        C('q30', '30', 'Lo que más le quita lugar a mi descanso es:', ['Quedarme con el celular hasta tarde','El trabajo o el estudio','Cuidar a otras personas','Planes o compromisos que acepto por compromiso','Dar vueltas a los pensamientos','Tareas de la casa'], Object.assign({ multi:true }, OC)),
+        S('q31', '31', 'Cuánto escucho a mi cuerpo cuando me pide parar. (Esta también se repite al cerrar el mes.)'),
+        C('q32', '32', 'Cuando estoy cansada, con dolor o sin energía, mi entrenamiento o mi rutina se ve así:', ['Entreno igual, a costa de lo que sea','Lo bajo de intensidad y sigo','Descanso sin culpa','Dejo todo por varios días','No tengo rutina todavía']),
+        T('q33', '33', 'Mi carga mental. Anotá todo lo que sostenés en la cabeza esta semana (tareas, pendientes, cuidados de otros). Después marcá al lado de cada cosa si podés delegarla, dividirla, soltarla o si es solo tuya:'),
+        F('q34', '34', 'Mis tres límites mínimos de cuidado. Escribí uno para cada área (que sea chico y posible):', ['Para mi cuerpo (ej: un horario para dormir, un día de descanso, parar a comer sin pantallas)','Para mi mente (ej: un rato sin celular o sin noticias, un espacio sin responder mensajes)','Para mi energía (ej: no aceptar planes seguidos, decir que no a lo que me agota)']),
+        T('q35', '35', 'Esta semana, poné en práctica esos tres límites. Cada noche anotá si los cumpliste (sí, a medias, no) y cómo estuvieron tu energía y tu ánimo:'),
+        C('q36', '36', 'Hay cosas que no se resuelven solas: pueden necesitar apoyo de un profesional (médico, psicóloga, nutricionista). ¿Siento que necesito ese apoyo en algo ahora?', ['No por ahora','Tal vez','Sí, quiero hablarlo en la llamada']),
+        P('p8', 'Parte 8 · Pareja e individualidad', 'En una pareja sana hay un «nosotros» y también un «yo». Si no tenés pareja, respondé pensando en otro vínculo cercano (familia, amistad) o en una relación pasada.'),
+        C('q37', '37', 'En mi vínculo más cercano, mi espacio propio es:', ['Amplio, lo tengo y lo cuido','Chico, pero lo tengo','Casi no existe','Lo dejé de lado hace tiempo']),
+        C('q38', '38', 'Cosas que dejé de hacer, de ver o de ser desde que estoy en esa relación:', ['Salir con mis amigas','Mis hobbies','Mi forma de vestirme','Mis metas personales','Entrenar o cuidarme como quería','Nada, sigo siendo yo'], { multi:true, other:true, otherLabel:'Otra:' }),
+        C('q39', '39', 'Cuando necesito tiempo para mí:', ['Lo digo y se respeta','Lo digo y se enoja o se molesta','Me da culpa pedirlo','Ni lo pido']),
+        T('q40', '40', 'Un tema donde me cuesta decir lo que quiero en esa relación:'),
+        T('q41', '41', 'Ejercicio: escribí una cosa que sea solo tuya y que querés sostener o recuperar (un plan, un grupo, una actividad). Cuándo y cómo lo harías esta semana:'),
+        C('q42', '42', 'Si en algún vínculo siento miedo, me controlan, me revisan el celular o me aislan de la gente que quiero, eso no es una falta de límites mía: es algo para hablar con un profesional o con alguien de mucha confianza. ¿En mi caso hay algo así?', ['No','Algo, quiero hablarlo','Prefiero no responder ahora']),
+        P('p9', 'Parte 9 · Ejercicios para poner mis límites', 'Un límite se aprende poniéndolo. Empezá por los chicos.'),
+        F('q43', '43', 'Fórmula del límite. Completála para tu límite más urgente (el de la pregunta 19):', ['Cuando pasa…','Yo siento…','Necesito…']),
+        T('q44', '44', 'Ejercicio de un no chico. Esta semana decí que no a algo de poca importancia (un favor, un plan, un mensaje). Anotá qué dijiste y qué pasó:'),
+        C('q45', '45', 'Practicá tu frase del límite en voz alta, primero sola y después decísela a la persona involucrada. ¿Lo hiciste?', ['Sí, se lo dije a la persona','Solo lo practiqué sola','Todavía no']),
+        T('q45b', '45b', 'Lo que pasó al decirlo:'),
+        T('q46', '46', 'Cuando alguien me pide algo, esta semana probá responder: «Dejame pensarlo y te aviso». Anotá cuántas veces lo usaste y qué decidiste después de pensarlo:'),
+        T('q47', '47', 'Un espacio solo mío esta semana. Agendá un momento que sea solo tuyo, sin celular ni obligaciones, y escribí qué hiciste y cómo te sentiste:'),
+        T('q48', '48', 'Si alguien se enoja o se pone triste por mi límite, puedo recordarme: «Su emoción es suya, mi límite es mi cuidado». Escribí la frase que a vos te sirve para sostenerte:'),
+        T('q49', '49', 'Un límite que quiero ponerme a mí misma (con el celular, con el trabajo, con la exigencia, con cuánto digo que sí):'),
+        P('p10', 'Parte 10 · Lo que traigo a la llamada'),
+        C('q50', '50', 'Lo que más quiero trabajar en la llamada:', ['Decir que no sin culpa','Un límite concreto con una persona','Sostener un límite cuando el otro se enoja','Cuidar mi espacio dentro de la pareja','Cuidar mi descanso y mi energía','Límites con mi cuerpo y mi comida'], OC),
+        C('q51', '51', 'Para sostener mis límites, necesito:', ['Palabras concretas','Practicar antes de decirlo','Que me recuerden que puedo','Permiso para sentir culpa y hacerlo igual','Saber qué hacer si la otra persona insiste'], Object.assign({ multi:true }, OC)),
+        T('q52', '52', 'Completá: «Si pudiera poner un límite sin culpa, esta semana yo…»')
+      ]
+    };
+    return [L1, L2];
+  }
+
+  function seedMes3Exercises(){
+    if(!STATE.coaching || !Array.isArray(STATE.coaching.months)) return false;
+    if(!STATE.seeds) STATE.seeds = {};
+    if(STATE.seeds.mes3ejercicios) return false;
+    let idx = STATE.coaching.months.findIndex(m => /qu[eé]\s*dir[aá]n|l[ií]mites|mes\s*3/i.test(m.label || ''));
+    if(idx < 0) idx = Math.min(2, STATE.coaching.months.length - 1);
+    const m = STATE.coaching.months[idx];
+    if(!Array.isArray(m.exercises)) m.exercises = [];
+    buildMes3Exercises().forEach(set => { if(!m.exercises.some(x => x.id === set.id)) m.exercises.push(set); });
+    STATE.seeds.mes3ejercicios = true;
+    return true;
+  }
+
+  function buildMes4Exercises(){
+    const T = (id, n, text) => ({ id, n, text });
+    const C = (id, n, text, options, o = {}) => Object.assign({ id, n, text, type:'choice', options }, o);
+    const S = (id, n, text) => ({ id, n, text, type:'scale' });
+    const F = (id, n, text, fields) => ({ id, n, text, type:'fields', fields });
+    const P = (id, text, desc) => ({ id, text, type:'section', desc: desc || '' });
+    const PUNTUA = 'Puntuá del 1 al 10 (1 = nada, 10 = totalmente). Estas cinco preguntas se repiten al cerrar el mes.';
+    const OC = { other:true, otherLabel:'Otra cosa:' };
+    const M = { multi:true };
+    const SEG = ['No','A veces, quiero hablarlo','Prefiero no responder ahora'];
+    const L1 = {
+      id: 'm4-llamada1', tag: 'Llamada 1', title: 'Llamada 1 · Regular la autoexigencia', forAll: false, assignedTo: [],
+      intro: '«Amor propio no es meta, es casa». Exigirte te trajo hasta acá: hay una parte de la exigencia que te impulsa y otra que te agota. Este mes no se trata de dejar de querer más, sino de aprender a sostenerte sin castigarte, para que el cambio dure. En este ejercicio vas a observar cómo te exigís y también a practicar otra forma. Respondé con honestidad.',
+      thanks: 'Gracias por animarte a mirar cómo te exigís. Sostener el cambio también es cuidarte.',
+      questions: [
+        P('p1', 'Parte 1 · Mi autoexigencia hoy', PUNTUA),
+        S('q1', '1', 'Me exijo más de lo que le exigiría a otra persona.'),
+        S('q2', '2', 'Cuando algo no me sale perfecto, siento que fallé.'),
+        S('q3', '3', 'Me cuesta descansar sin sentir que no lo merezco.'),
+        S('q4', '4', 'Reconozco mis logros antes de pasar a la siguiente meta.'),
+        S('q5', '5', 'Puedo hacer algo «bastante bien» y dejarlo así.'),
+        P('p2', 'Parte 2 · De dónde viene'),
+        C('q6', '6', 'Cuando era chica, lo que recibía como reconocimiento era:', ['Que me fuera bien en lo que hacía','Que fuera obediente o no diera problemas','Que cuidara a otros','Que me viera de cierta manera','Que fuera yo, sin tener que hacer nada']),
+        T('q7', '7', 'Una frase que escuché sobre esforzarme, rendir o ser «mejor»:'),
+        C('q8', '8', 'Aprendí que mi valor depende de:', ['Mis notas o mi trabajo','Cómo me veo','Cuánto hago por los demás','No equivocarme','Cuánto me esfuerzo','No siento que dependa de nada'], M),
+        C('q9', '9', 'La voz que me exige suena como:', ['Mi mamá o mi papá','Un docente o jefe del pasado','Una voz propia, dura','La sociedad o las redes','No lo sé']),
+        T('q10', '10', 'Una vez en que me exigí tanto que me costó caro, y qué me dejó:'),
+        P('p3', 'Parte 3 · Cómo se ve en mi vida'),
+        C('q11', '11', 'Las áreas donde más me exijo son:', ['Trabajo o estudio','Mi cuerpo y mi imagen','Mi entrenamiento','Mi alimentación','Mis vínculos','Ser buena mamá, hija o amiga','Mi casa o mis tareas','Mis metas personales'], M),
+        C('q12', '12', 'Mi forma de exigirme se parece más a:', ['Todo o nada: o es perfecto o no sirve','Siempre más: nunca es suficiente','Comparación con otras personas','Miedo a decepcionar','Presión por no perder lo que logré']),
+        C('q13', '13', 'Cuando me va bien en algo, lo que hago es:', ['Lo celebro','Me alegro un rato y pienso en lo que sigue','Lo minimizo («no fue para tanto»)','Me pongo una meta más alta']),
+        T('q14', '14', 'Una meta que me puse este año y cómo me sentí al respecto:'),
+        T('q15', '15', 'Lo que me diría alguien que me quiere sobre mi forma de exigirme:'),
+        P('p4', 'Parte 4 · Autoexigencia con mi cuerpo, mi entrenamiento y mi comida'),
+        C('q16', '16', 'Cuando un día no entreno o no cumplo mi plan, me pasa que:', ['Me castigo entrenando más después','Me siento culpable y abandono','Lo tomo con calma y retomo','Lo ajusto y sigo','No tengo plan todavía']),
+        C('q17', '17', 'Después de comer algo que «no estaba en el plan», lo que pienso o hago es:', ['Pienso que lo arruiné todo','Trato de compensarlo después','Me hablo mal','Sigo como si nada','Lo disfruté y listo','No me pasa'], M),
+        C('q18', '18', 'Mi forma de entrenar o de cuidarme es:', ['Por obligación, porque tengo que','Por cambiar mi cuerpo','Por sentirme bien','Un poco de cada una','No entreno ni me cuido todavía']),
+        S('q19', '19', 'Cuánto de mi cuidado físico está hecho desde el castigo y no desde el cuidado. (Esta también se repite al cerrar el mes.)'),
+        T('q20', '20', 'Ejercicio: escribí cómo sería un día de entrenamiento y alimentación desde el cuidado y no desde la exigencia. Qué harías distinto:'),
+        C('q21', '21', 'Si al entrenar o al comer hay pensamientos de castigarme, compensar, restringir o esconderme, no es algo para resolver sola: es para hablarlo con una profesional de la salud o con alguien de confianza. ¿Me pasa?', SEG),
+        P('p5', 'Parte 5 · El costo de exigirme tanto'),
+        C('q22', '22', 'Cuando me exijo demasiado, mi cuerpo me muestra:', ['Cansancio constante','Dolor de cabeza o contracturas','Problemas para dormir','Tensión en el estómago','Irritabilidad','Ganas de llorar','Me enfermo más seguido','Nada de esto'], M),
+        C('q23', '23', 'Mi mente, en esos momentos:', ['No para de pensar en lo que falta','Se bloquea','Me critica todo el tiempo','Se pone ansiosa','Se apaga y dejo de intentar'], M),
+        C('q24', '24', 'Lo que dejo de lado cuando me exijo de más:', ['Mi descanso','Mis vínculos','Mi alimentación tranquila','Mis hobbies','Mi disfrute','Mi salud'], M),
+        F('q25', '25', 'Ejercicio de la semana: tres veces, cuando te des cuenta de que te estás exigiendo de más, anotá qué estabas haciendo, qué te dijiste y qué sentía tu cuerpo:', ['Vez 1','Vez 2','Vez 3']),
+        T('q26', '26', 'De lo que anoté, lo que más se repite es:'),
+        P('p6', 'Parte 6 · Exigencia que me sirve y exigencia que me daña', 'Un estándar te orienta hacia donde querés ir. Una exigencia que castiga te frena aunque parezca que te empuja.'),
+        T('q27', '27', 'Para mí, la diferencia entre ser disciplinada y castigarme es:'),
+        C('q28', '28', 'Marcá cuáles de estas frases te las decís seguido:', ['«Debería estar haciendo más»','«No es suficiente»','«Si no es perfecto, no vale»','«No me puedo permitir descansar»','«Las demás pueden y yo no»','«Hice lo que pude, y está bien»','«Estoy avanzando a mi ritmo»'], M),
+        T('q29', '29', 'Reescribí una de esas frases como te la dirías desde el cuidado:'),
+        T('q30', '30', 'Un «debería» que cargo hoy y que puedo cambiar por un «quiero», un «puedo» o un «elijo no»:'),
+        F('q31', '31', 'Lo que pasaría si bajara un poco la exigencia en eso:', ['Lo peor','Lo mejor','Lo más probable']),
+        P('p7', 'Parte 7 · Solucionar problemas', 'A veces nos exigimos porque un problema nos desborda y no sabemos por dónde agarrarlo. Resolver bien es ir de a un paso.'),
+        T('q32', '32', 'El problema que hoy más me pesa o me bloquea es:'),
+        C('q33', '33', 'Cuando tengo un problema, lo primero que hago es:', ['Lo evito','Le doy vueltas sin decidir','Busco la solución perfecta','Pido ayuda o consejo','Hago una lista y avanzo','Me exijo resolverlo todo ya']),
+        F('q34', '34', 'Con ese problema, separá lo que depende de mí de lo que no:', ['Lo que sí depende de mí','Lo que no depende de mí']),
+        T('q35', '35', 'Escribí tres opciones posibles, aunque no te convenzan (podés sumar una absurda):'),
+        F('q36', '36', 'De esas, elegí la más realista y dividila en un primer paso chico, uno intermedio y uno final:', ['Primer paso (chico)','Paso intermedio','Paso final']),
+        C('q37', '37', 'Hacé el primer paso antes de la llamada. ¿Lo hiciste?', ['Sí, completo','A medias','No lo hice']),
+        T('q37b', '37b', 'Lo que pasó:'),
+        P('p8', 'Parte 8 · Ejercicios para regular mi exigencia', 'Regular no es bajar los brazos: es aprender a graduar. Estos ejercicios son para practicar.'),
+        T('q38', '38', 'La versión suficiente. Elegí una tarea de esta semana y definila antes: ¿qué sería hacerla «bastante bien»? Hacela hasta ahí y pará. Anotá qué sentiste al frenar:'),
+        T('q39', '39', 'Tope del día. Esta semana, elegí solo tres cosas importantes por día. Cuando las cumplas, el día está cumplido. Anotá cómo te fue:'),
+        T('q40', '40', 'Un descanso sin merecerlo. Hacé algo que disfrutes sin antes haber cumplido nada para ganarlo (una caminata, una serie, no hacer nada). Anotá qué pensamientos aparecieron:'),
+        T('q41', '41', 'Hablarme como a una amiga. Cuando te critiques esta semana, pará y escribí qué le dirías a una amiga querida en tu lugar:'),
+        F('q42', '42', 'Plan B del día difícil. Escribí tu plan para los días en que no llegues:', ['Si no llego a…','Entonces hago…']),
+        T('q43', '43', 'Mínimo posible para sostener. Para un hábito que querés mantener (movimiento, comida, descanso), definí la versión más chica que cuenta. Esa versión alcanza en los días difíciles:'),
+        T('q44', '44', 'Revisá la energía antes de planear. Esta semana, antes de armar tu día, ponele un número de 1 a 10 a tu energía y ajustá el plan a ese número. Anotá qué cambiaste:'),
+        T('q45', '45', 'Un logro de esta semana que celebro, sin pasar enseguida a la próxima meta:'),
+        P('p9', 'Parte 9 · Lo que traigo a la llamada'),
+        C('q46', '46', 'Lo que más quiero trabajar en la llamada:', ['Dejar de castigarme cuando no llego','Aprender a descansar sin culpa','Soltar el todo o nada','Una exigencia puntual en mi cuerpo o mi comida','Resolver un problema concreto'], OC),
+        C('q47', '47', 'Para regularme, necesito:', ['Que me recuerden que ya es suficiente','Un plan realista','Permiso para hacerlo imperfecto','Herramientas para frenar a tiempo','Acompañamiento'], Object.assign({ multi:true }, OC)),
+        T('q48', '48', 'Completá: «Si no tuviera que demostrar nada, esta semana yo…»')
+      ]
+    };
+    const L2 = {
+      id: 'm4-llamada2', tag: 'Llamada 2', title: 'Llamada 2 · Aprender a relativizar', forAll: false, assignedTo: [],
+      intro: '«Frente en alto, con el peso justo». Relativizar no es que nada te importe: es darle a cada cosa el tamaño que tiene. Cuando todo pesa lo mismo, el cuerpo y la mente se agotan. Esta es la última llamada del programa, así que el ejercicio mira cómo te tomás las cosas, te da herramientas para practicar y también te invita a mirar todo lo que recorriste. Respondé con honestidad.',
+      thanks: 'Gracias por animarte a mirar todo lo que recorriste. Lo que construiste ya es tuyo y lo sostenés vos.',
+      questions: [
+        P('p1', 'Parte 1 · Cómo me tomo las cosas hoy', PUNTUA),
+        S('q1', '1', 'Un error o un mal día me afecta más tiempo del que debería.'),
+        S('q2', '2', 'Puedo ver una situación difícil desde afuera, con perspectiva.'),
+        S('q3', '3', 'Me tomo muy a pecho lo que dicen o hacen los demás.'),
+        S('q4', '4', 'Puedo reírme de mí misma sin humillarme.'),
+        S('q5', '5', 'Distingo lo que importa de lo que no importa tanto.'),
+        P('p2', 'Parte 2 · De dónde viene'),
+        C('q6', '6', 'En mi casa, cuando algo salía mal, la reacción era:', ['Drama y mucha preocupación','Enojo o reproches','Silencio, como si no hubiera pasado','Se hablaba y se buscaba una solución','Humor y se seguía']),
+        C('q7', '7', 'Aprendí que preocuparse mucho es:', ['Una forma de cuidar','Una forma de estar preparada','Una señal de responsabilidad','Algo que cansa y no sirve','No lo pensé nunca']),
+        T('q8', '8', 'Una persona que se toma las cosas con liviandad y que admiro, y qué hace distinto:'),
+        T('q9', '9', 'Algo que hoy me preocupa mucho y que, hace un año, ni sabía que iba a pasar:'),
+        P('p3', 'Parte 3 · Cuando algo me desborda'),
+        C('q10', '10', 'Cuando algo sale mal, mi mente suele:', ['Imaginar lo peor que podría pasar','Repetir lo que pasó una y otra vez','Buscar quién tuvo la culpa','Pensar que me lo merezco','Dar por hecho lo que piensan los demás','Buscar soluciones','Soltarlo bastante rápido'], M),
+        C('q11', '11', 'Los temas que más me agrandan son:', ['Lo que dicen de mí','Mi cuerpo o mi imagen','El trabajo o el estudio','La plata','Mis vínculos','El futuro','Los errores','Lo que no controlo'], M),
+        T('q12', '12', 'Una situación reciente que me tomé como un drama enorme, y cómo salió en realidad:'),
+        C('q13', '13', 'Cuando me desbordo, mi cuerpo se pone:', ['Tenso','Agitado','Cansado','Con ganas de comer o de no comer','Con ganas de encerrarme','Se calma rápido'], M),
+        C('q14', '14', 'Cuando algo me desborda, lo primero que hago es:', ['Hablarlo con alguien','Quedarme sola','Distraerme con el celular o la comida','Moverme o entrenar','Llorar','Seguir como si nada']),
+        T('q15', '15', 'Lo que más me ayuda a bajar el volumen cuando me siento desbordada es:'),
+        P('p4', 'Parte 4 · Relativizar con mi cuerpo, mi entrenamiento y mi comida'),
+        C('q16', '16', 'Un día que salgo de mi plan de comida o de entrenamiento, lo veo como:', ['Un día más, sin importancia','Un tropiezo, pero retomo','Un fracaso que arruina el resto','Algo que me hace dudar de todo','No tengo plan todavía']),
+        C('q17', '17', 'Cuando veo mi cuerpo en el espejo o en una foto, mi reacción es:', ['Me miro con cariño','Me miro con exigencia','Me comparo','Evito mirarme','Depende del día']),
+        S('q18', '18', 'Cuánto un solo día «malo» con mi cuerpo o mi comida me cambia el ánimo de toda la semana. (Esta también se repite al cerrar el mes.)'),
+        F('q19', '19', 'Ejercicio: escribí tres cosas que de verdad importan para mi salud y mi bienestar a largo plazo, y tres que me preocupan mucho pero pesan poco:', ['Tres que de verdad importan para mi salud y mi bienestar a largo plazo','Tres que me preocupan mucho pero pesan poco']),
+        C('q20', '20', 'Si hay pensamientos de castigarme, restringirme o compensar después de un día «malo», no es algo para resolver sola: es para hablarlo con una profesional de la salud o con alguien de confianza. ¿Me pasa?', SEG),
+        P('p5', 'Parte 5 · Mirar con perspectiva', 'Para relativizar hay que practicar cambiar de mirada. Estos ejercicios te entrenan en eso.'),
+        F('q21', '21', 'Escala de importancia. Elegí algo que hoy te preocupa y puntuá:', ['Cuánto me preocupa (1 a 10)','Cuánto va a importar dentro de un año (1 a 10)','Lo que noto']),
+        F('q22', '22', 'Tres miradas. Elegí una situación difícil y descríbila desde tres lugares:', ['Desde mí, como la siento ahora','Desde una amiga que me quiere','Desde mí dentro de un año']),
+        F('q23', '23', 'Lo peor, lo mejor y lo más probable de esa situación:', ['Lo peor','Lo mejor','Lo más probable']),
+        T('q24', '24', 'Lo que de eso depende de mí y lo que no, y qué puedo hacer solo con lo primero:'),
+        F('q25', '25', 'Ejercicio de la semana: cada vez que algo te agrande, anotá el número de 1 a 10 que le ponés al principio y el que le ponés después de mirarlo con perspectiva. Hacé tres registros:', ['Registro 1','Registro 2','Registro 3']),
+        T('q26', '26', 'Algo de lo que pude reírme después, aunque en el momento me parecía terrible:'),
+        T('q27', '27', 'Una frase que me ayuda a ponerle tamaño justo a las cosas (por ejemplo, «Esto es un problema, no una tragedia»):'),
+        P('p6', 'Parte 6 · Cuidar mi cuerpo y mi mente cuando todo me pesa'),
+        C('q28', '28', 'Cuando me siento sobrepasada, lo que más me ayuda es:', ['Mover el cuerpo (caminar, estirar, bailar)','Respirar profundo','Hablar con alguien de confianza','Escribir lo que siento','Descansar o dormir','Estar en la naturaleza o al aire libre','Todavía no sé qué me ayuda'], M),
+        F('q29', '29', 'Mi «kit para los días pesados». Escribí una acción de cada tipo, chica y posible:', ['Para mi cuerpo','Para mi mente','Para mis vínculos']),
+        T('q30', '30', 'Esta semana, la primera vez que te sientas desbordada, probá una de esas acciones antes de seguir con lo demás. Anotá cuál fue y cómo cambió tu cuerpo y tu ánimo:'),
+        C('q31', '31', 'Si siento que la preocupación, la tristeza o la ansiedad ya no se van y me alteran el sueño, el apetito o mi día a día, no es algo para aguantar sola: puede necesitar a un profesional de la salud mental. ¿Me pasa?', SEG),
+        P('p7', 'Parte 7 · Cerrar ciclos', 'Cerrar un ciclo es dejar de cargar lo que ya pasó para tener lugar para lo que viene. No es olvidar ni hacer como si no hubiera pasado nada.'),
+        C('q32', '32', 'Algo que sigo cargando y que ya pasó:', ['Una relación que terminó','Una conversación que nunca tuve','Un error o una vergüenza','Una etapa de mi vida','Una versión mía que ya no soy','Una expectativa que no se cumplió','Un proyecto que dejé','Nada, siento que cerré lo que tenía que cerrar'], M),
+        T('q33', '33', 'El ciclo que más pesa hoy y por qué sigue abierto:'),
+        C('q34', '34', 'Lo que sigo esperando para poder cerrarlo:', ['Una disculpa o una explicación','Que la otra persona cambie','Sentirme lista','El momento justo','Permiso para soltarlo','No sé qué esperar']),
+        T('q35', '35', 'Lo que ese ciclo me dejó, lo que aprendí y lo que me llevo:'),
+        T('q36', '36', 'Lo que quiero soltar de ese ciclo:'),
+        T('q37', '37', 'Ejercicio: carta que no se envía. Escribí a esa persona, etapa o versión tuya lo que nunca dijiste: lo que sentiste, lo que agradecés si hay algo y lo que dejás ir. No hace falta que la mandes:'),
+        C('q38', '38', 'Si ese cierre tiene que ver con una pérdida muy dolorosa, un duelo o una situación de violencia o maltrato, no es algo para trabajar sola: es para acompañarse con una profesional o con alguien de confianza. ¿Me pasa con el ciclo que elegí?', ['No','Sí, quiero hablarlo','Prefiero no responder ahora']),
+        P('p8', 'Parte 8 · Ejercicios para relativizar y cerrar'),
+        T('q39', '39', 'Un ritual de cierre. Definí un gesto simple para despedirte de ese ciclo (guardar algo, ordenar un espacio, borrar o archivar mensajes, caminar y soltar lo que escribiste). Escribí cuál y cómo lo vas a hacer:'),
+        C('q40', '40', 'Hacé ese ritual esta semana. ¿Lo hiciste?', ['Sí, completo','A medias','No lo hice']),
+        T('q40b', '40b', 'Lo que sentí al hacerlo, o lo que me frena:'),
+        T('q41', '41', 'Regla de las tres preguntas. Antes de reaccionar a algo que te molesta esta semana, preguntate: «¿Es importante?», «¿Depende de mí?», «¿Qué pasaría si lo dejo pasar?». Anotá tres situaciones y qué hiciste:'),
+        T('q42', '42', 'Un día sin dramatizar. Elegí un día de esta semana y proponete que cuando algo salga mal, lo nombrás en tamaño real («fue un tropiezo») y seguís. Anotá qué pasó:'),
+        T('q43', '43', 'Una preocupación que le devuelvo a su dueño. Escribí algo que cargo y que en realidad es de otra persona o no depende de mí, y qué vas a hacer para dejar de sostenerlo:'),
+        T('q44', '44', 'Me sirve más desde la calma. Anotá una decisión que hoy tenés pendiente y decidí cuándo la vas a tomar: después de mover el cuerpo, de descansar o de hablarlo con alguien:'),
+        T('q45', '45', 'Algo que hice esta semana desde la perspectiva y no desde el miedo, y cómo me sentí:'),
+        P('p9', 'Parte 9 · Mi recorrido en el programa', 'Esta es la última llamada. Antes de seguir, mirá el camino que hiciste.'),
+        T('q46', '46', 'Cuando empecé el programa, lo que más me costaba era:'),
+        C('q47', '47', 'Hoy, lo que más cambió en mí es:', ['Cómo me hablo','Cómo me veo','Cómo me cuido','Cómo pongo límites','Cómo decido sin depender de lo que digan','Cómo me exijo','Cómo me tomo las cosas','Todavía no lo siento'], Object.assign({ multi:true }, OC)),
+        T('q48', '48', 'Una herramienta que me llevo y que voy a seguir usando:'),
+        P('p13', 'Parte 13 · Mi mirada sobre el programa', 'Tu opinión ayuda a que el programa mejore para quien venga después. Respondé con libertad.'),
+        C('q62', '62', 'Lo que más me ayudó del programa fue:', ['Las llamadas','Los ejercicios previos','Los videos bonus','El entrenamiento','La alimentación','Sentirme acompañada','Tener un espacio para mí'], Object.assign({ multi:true }, OC)),
+        S('q63', '63', 'Cuánto le recomendaría este programa a una amiga.'),
+        T('q64', '64', 'Lo que cambiaría, mejoraría o agregaría:'),
+        T('q65', '65', 'Una cosa que me hubiera gustado saber antes de empezar:'),
+        T('q66', '66', 'Testimonio (opcional). Si querés, contanos con tus palabras qué te dio este proceso. No es obligatorio y no se comparte sin tu permiso:'),
+        C('q67', '67', '¿Autorizás a DVOLVE a compartir ese testimonio? No se piden fotos ni se muestran antes y después.', ['Sí, con mi nombre','Sí, sin mi nombre','No, es solo para mí','Prefiero decidirlo más adelante']),
+        P('p14', 'Parte 14 · Lo que traigo a la llamada'),
+        C('q68', '68', 'Lo que más quiero trabajar en la llamada:', ['Dejar de dramatizar','Cerrar un ciclo concreto','Soltar la preocupación por el futuro','Relativizar lo que pasa con mi cuerpo','Sostener mi cambio cuando termine el programa'], OC),
+        C('q69', '69', 'Para sostener lo que logré, necesito:', ['Un plan para los días difíciles','Rutinas chicas que pueda mantener','Gente que me acompañe','Recordar lo que ya logré','Herramientas para frenar a tiempo'], Object.assign({ multi:true }, OC)),
+        F('q70', '70', 'Completá: «Si ya no tuviera que cargar con…, esta semana yo…»', ['Si ya no tuviera que cargar con…','Esta semana yo…'])
+      ]
+    };
+    const CARTA = {
+      id: 'm4-carta', tag: 'Carta final', style: 'carta', sendLabel: 'Guardar mi carta ✉', forAll: false, assignedTo: [],
+      title: 'Mi cierre y mi carta',
+      intro: 'Llegaste al final del camino. Este es un espacio solo tuyo: para mirar lo que recorriste, escribirte con tus palabras y dejar armado lo que querés sostener cuando ya no haya llamadas. Escribí sin corregir.',
+      thanks: 'Tu carta quedó guardada. Lo que construiste ya es tuyo.',
+      questions: [
+        P('p10', 'Parte 10 · Final del programa: mi cierre y mi plan para seguir', 'Llegaste al final del proceso. Esta parte es para cerrarlo y para dejar armado lo que te vas a llevar, así seguís sosteniéndote cuando ya no haya llamadas.'),
+        P('p10r', 'Mi rueda del proceso', 'Puntuá del 1 al 10 cómo estás hoy en cada área que trabajamos (1 = nada, 10 = totalmente).'),
+        S('q49a', '49a', 'Conexión conmigo misma'),
+        S('q49b', '49b', 'Aceptación de mi cuerpo y de lo que soy'),
+        S('q49c', '49c', 'Autoestima'),
+        S('q49d', '49d', 'Confianza en mí'),
+        S('q49e', '49e', 'Criterio propio, sin depender del qué dirán'),
+        S('q49f', '49f', 'Poner límites'),
+        S('q49g', '49g', 'Exigirme sin castigarme'),
+        S('q49h', '49h', 'Relativizar y soltar'),
+        F('q50', '50', 'De esa rueda:', ['El área que más creció es','La que quiero seguir cuidando es']),
+        F('q51', '51', 'Mi manifiesto. Escribí cinco reglas propias para vivir tu cuerpo y tu proceso a tu manera (por ejemplo, «Mi cuerpo, mis reglas» o «Me voy si no me siento cómoda»). Que sean tuyas, no de cartel:', ['Regla 1','Regla 2','Regla 3','Regla 4','Regla 5']),
+        F('q52', '52', 'Mi plan para sostener. Definí la versión más chica que cuenta en cada área, para los días fáciles y para los difíciles:', ['Movimiento','Comida','Descanso','Mente y emociones']),
+        T('q53', '53', 'Mi red de sostén. Escribí a quién le pido ayuda cuando me cuesta, un lugar o una actividad que me hace bien y una persona a quien le cuento mis avances:'),
+        F('q54', '54', 'Mi mapa para los días difíciles. Completá tres situaciones:', ['Si vuelvo a exigirme de más, entonces…','Si dejo de poner un límite, entonces…','Si todo me pesa y lo dramatizo, entonces…']),
+        T('q55', '55', 'Lo que quiero sostener cuando termine el programa, y cómo lo voy a hacer:'),
+        P('p11', 'Parte 11 · Escribirme a mí misma', 'Escribir te ayuda a ver lo que cambió y a dejarte un mensaje para cuando lo necesites. Escribí con tus palabras, sin corregir.'),
+        T('q56', '56', 'Carta a la que empezó. Escribí a la persona que eras cuando arrancaste el programa: lo que le dirías hoy, lo que querés que sepa y lo que le agradecés:'),
+        T('q57', '57', 'Carta a mi yo del futuro. Escribite una carta para leer dentro de tres meses: cómo espero estar, qué quiero recordar de este proceso y qué me prometo:'),
+        T('q58', '58', 'Una frase de esa carta para leer en un día difícil:'),
+        P('p12', 'Parte 12 · Cerrar y agradecer', 'Todo proceso se sostiene con esfuerzo propio y con quienes estuvieron cerca. Antes de cerrar, tomate un momento para agradecer.'),
+        T('q59', '59', 'Agradecimiento a otra persona. Escribí a alguien que te sostuvo o te acompañó en este tiempo: quién es y qué le agradecés:'),
+        T('q60', '60', 'Agradecimiento a mí misma. Escribí tres cosas que hice por mí en este proceso y de las que me siento orgullosa:'),
+        F('q61', '61', 'Consejo para quien empieza. Si pudieras decirle algo a una persona que arranca el programa hoy, ¿qué le dirías? Escribí tres consejos propios, de lo que viviste y no de lo que «se debería»:', ['Consejo 1','Consejo 2','Consejo 3'])
+      ]
+    };
+    return [L1, L2, CARTA];
+  }
+
+  function seedMes4Exercises(){
+    if(!STATE.coaching || !Array.isArray(STATE.coaching.months)) return false;
+    if(!STATE.seeds) STATE.seeds = {};
+    if(STATE.seeds.mes4ejercicios) return false;
+    let idx = STATE.coaching.months.findIndex(m => /exigencia|relativiz|mes\s*4/i.test(m.label || ''));
+    if(idx < 0) idx = Math.min(3, STATE.coaching.months.length - 1);
+    const m = STATE.coaching.months[idx];
+    if(!Array.isArray(m.exercises)) m.exercises = [];
+    buildMes4Exercises().forEach(set => { if(!m.exercises.some(x => x.id === set.id)) m.exercises.push(set); });
+    STATE.seeds.mes4ejercicios = true;
+    return true;
+  }
+
+  document.addEventListener('change', function(e){
+    const t = e.target; if(!t || t.type !== 'checkbox') return;
+    const box = t.closest && t.closest('.ex-choices[data-max]'); if(!box || !t.checked) return;
+    const max = parseInt(box.dataset.max, 10) || 99;
+    if(box.querySelectorAll('input[type=checkbox]:checked').length > max){
+      t.checked = false;
+      if(typeof showAppNotice === 'function') showAppNotice('Podés elegir hasta ' + max + '. Sacá una para elegir otra.', false);
+    }
+  });
+
   async function loadState(){
     STATE = deepClone(DEFAULT_STATE);
     try{
@@ -3601,6 +4242,8 @@
         // Merge profundo: lo guardado manda, pero los campos/categorías nuevos
         // de la app no se pierden (antes Object.assign los pisaba enteros).
         STATE = deepMerge(deepClone(DEFAULT_STATE), data.content_value);
+        // Primera vez con esta versión: carga los ejercicios del Mes 1 (sin asignar a nadie). Solo si la base cargó bien.
+        if(currentRole === 'coach'){ const s1 = seedMes1Exercises(), s2 = seedMes2Exercises(), s3 = seedMes3Exercises(), s4 = seedMes4Exercises(); if(s1 || s2 || s3 || s4) window.__seedPending = true; }
       } else if(error && error.code === 'PGRST116'){
         // La fila 'main' realmente NO existe todavía → si sos coach, la creamos.
         // SOLO en este caso. Antes, cualquier error de red caía acá y le pisaba
@@ -3626,6 +4269,7 @@
     }catch(err){
       console.error('Error mostrando el contenido:', err);
     }
+    if(window.__seedPending){ window.__seedPending = false; saveState(); }
     try{
       await loadFeelingLogFromSupabase();
     }catch(err){ /* silencioso */ }
@@ -4794,7 +5438,7 @@
   }
 
   function computeActivityStats(act, goalOv){
-    const A = act || myActivity;
+    const A = Array.isArray(act || myActivity) ? (act || myActivity) : [];
     const goal = goalOv || assignedWeekGoal();
     const trainDays = new Set(A.filter(a => a.kind === 'entreno').map(a => a.day));
     const logDays = new Set(A.filter(a => a.kind === 'registro').map(a => a.day));
@@ -6208,9 +6852,9 @@
   function monthIsDone(m){
     if(currentRole === 'coach' || !currentUser) return false;
     const email = currentUser.email;
-    const sets = (Array.isArray(m.exercises) ? m.exercises : []).filter(x => exSetVisibleFor(x, false, email) && Array.isArray(x.questions) && x.questions.length);
+    const sets = (Array.isArray(m.exercises) ? m.exercises : []).filter(x => exSetVisibleFor(x, false, email) && Array.isArray(x.questions) && exReal(x).length);
     if(!sets.length) return false;
-    return sets.every(x => x.questions.every(q => { const a = myAnswers[x.id + '|' + q.id]; return a && a.text && a.text.trim(); }));
+    return sets.every(x => exReal(x).every(q => { const a = myAnswers[x.id + '|' + q.id]; return a && a.text && a.text.trim(); }));
   }
 
   function renderCoachingMonthTabs(){
@@ -6366,21 +7010,89 @@
     return Array.isArray(set.assignedTo) && !!email && set.assignedTo.includes(email);
   }
   function exChipsHtml(x, isCoach){
-    const n = (x.questions || []).length;
+    const realQs = exReal(x), n = realQs.length;
     let h = '<span class="ex-chip">' + n + (n === 1 ? ' pregunta' : ' preguntas') + '</span>';
     if(isCoach){
-      h += '<span class="ex-chip gold">' + (x.forAll !== false ? 'Para todas' : ((x.assignedTo || []).length + ((x.assignedTo || []).length === 1 ? ' alumna' : ' alumnas'))) + '</span>';
+      h += '<span class="ex-chip gold">' + (x.forAll !== false ? 'Para todas' : ((x.assignedTo || []).length === 0 ? 'Sin asignar (nadie lo ve)' : (x.assignedTo || []).length + ((x.assignedTo || []).length === 1 ? ' alumna' : ' alumnas'))) + '</span>';
     } else {
-      const answered = (x.questions || []).filter(q => { const a = myAnswers[x.id + '|' + q.id]; return a && a.text && a.text.trim(); }).length;
+      const answered = realQs.filter(q => { const a = myAnswers[x.id + '|' + q.id]; return a && a.text && a.text.trim(); }).length;
       if(n && answered === n) h += '<span class="ex-chip gold">Enviado ✓</span>';
       else if(answered) h += '<span class="ex-chip gold">' + answered + ' de ' + n + ' respondidas</span>';
       else h += '<span class="ex-chip dark">Para hacer</span>';
     }
     return h;
   }
+  // Helpers de tipos de pregunta: text | choice | scale | fields | section
+  function exReal(x){ return (x.questions || []).filter(q => q.type !== 'section'); }
+  function exNumbers(x){   // número que se muestra de cada pregunta (q.n manda; si no, cuenta sola)
+    let auto = 0; const out = [];
+    (x.questions || []).forEach(q => { out.push(q.type === 'section' ? '' : (q.n !== undefined && q.n !== '' ? String(q.n) : String(++auto))); });
+    return out;
+  }
+  function exCollect(row, q){
+    if(q.type === 'choice'){
+      const vals = [...row.querySelectorAll('.ex-choice input:checked')].filter(i => !i.classList.contains('ex-other-cb')).map(i => i.value);
+      const ocb = row.querySelector('.ex-other-cb');
+      if(ocb && ocb.checked){
+        const lab = (q.otherLabel || 'Otra:').trim(), t = row.querySelector('.ex-other-txt').value.trim();
+        vals.push(t ? lab + ' ' + t : lab.replace(/:$/, ''));
+      }
+      return vals.join('\n');
+    }
+    if(q.type === 'scale'){ const c = row.querySelector('.ex-sc input:checked'); return c ? c.value : ''; }
+    if(q.type === 'fields'){
+      return [...row.querySelectorAll('.ex-fld-in')].map(t => t.value.trim() ? t.dataset.label + ': ' + t.value.trim() : '').filter(Boolean).join('\n');
+    }
+    const ta = row.querySelector('textarea'); return ta ? ta.value.trim() : '';
+  }
+  function exStudentInput(x, q, prev){
+    const txt = prev ? prev.text : '';
+    const nm = escapeHtml(x.id + '_' + q.id);
+    if(q.type === 'scale'){
+      let h = '<div class="ex-scale">';
+      for(let n = 1; n <= 10; n++) h += '<label class="ex-sc"><input class="client-input" type="radio" name="q_' + nm + '" value="' + n + '"' + (txt === String(n) ? ' checked' : '') + '><span>' + n + '</span></label>';
+      return h + '</div>';
+    }
+    if(q.type === 'fields'){
+      const lines = txt.split('\n');
+      return '<div class="ex-fields">' + (q.fields || []).map(f => {
+        const ln = lines.find(l => l.startsWith(f + ': '));
+        return '<label class="ex-fld"><span>' + escapeHtml(f) + '</span><textarea class="ex-fld-in client-input" rows="2" data-label="' + escapeHtml(f) + '">' + escapeHtml(ln ? ln.slice(f.length + 2) : '') + '</textarea></label>';
+      }).join('') + '</div>';
+    }
+    if(q.type === 'choice'){
+      const lines = txt.split('\n'), lab = (q.otherLabel || 'Otra:').trim();
+      const typ = q.multi ? 'checkbox' : 'radio';
+      let h = '<div class="ex-hint">' + (q.multi ? (q.max ? 'Elegí hasta ' + (q.max === 3 ? 'tres' : q.max) + '.' : 'Podés elegir más de una.') : 'Elegí una.') + '</div><div class="ex-choices"' + (q.max ? ' data-max="' + q.max + '"' : '') + '>';
+      h += (q.options || []).map(o => '<label class="ex-choice"><input class="client-input" type="' + typ + '" name="q_' + nm + '" value="' + escapeHtml(o) + '"' + (lines.includes(o) ? ' checked' : '') + '><span>' + escapeHtml(o) + '</span></label>').join('');
+      if(q.other){
+        const ol = lines.find(l => l === lab.replace(/:$/, '') || l.startsWith(lab + ' ') || l === lab);
+        const ov = ol && ol.length > lab.length ? ol.slice(lab.length + 1) : '';
+        h += '<label class="ex-choice"><input class="client-input ex-other-cb" type="' + typ + '" name="q_' + nm + '" value="__otra__"' + (ol ? ' checked' : '') + '><span>' + escapeHtml(lab) + ' <input type="text" class="client-input ex-other-txt" value="' + escapeHtml(ov) + '" placeholder="Escribí acá…"></span></label>';
+      }
+      return h + '</div>';
+    }
+    return '<textarea class="ex-answer client-input" rows="3" placeholder="Escribí tu respuesta acá…">' + escapeHtml(txt) + '</textarea>';
+  }
+  function exCoachExtras(q){
+    if(q.type === 'choice'){
+      return '<div class="ex-opts-edit' + (q.multi ? ' multi' : '') + '">' +
+        (q.options || []).map((o, oi) => '<div class="ex-opt-row" data-oi="' + oi + '"><span class="ex-opt-dot"></span><div class="ex-opt-text" contenteditable="true">' + escapeHtml(o) + '</div><span class="ex-q-del ex-opt-del ex-coach-only" title="Quitar opción">✕</span></div>').join('') +
+        '<button type="button" class="ex-add-q ex-add-opt ex-coach-only">+ Agregar opción</button>' +
+        '<label class="ex-opts-multi ex-coach-only"><input type="checkbox" class="ex-multi-cb"' + (q.multi ? ' checked' : '') + '> Se pueden elegir varias opciones</label>' +
+        '<label class="ex-opts-multi ex-coach-only"><input type="checkbox" class="ex-other-cb-edit"' + (q.other ? ' checked' : '') + '> Incluir “' + escapeHtml((q.otherLabel || 'Otra:')) + ' ______” con espacio para escribir</label></div>';
+    }
+    if(q.type === 'fields'){
+      return '<div class="ex-opts-edit">' +
+        (q.fields || []).map((o, oi) => '<div class="ex-opt-row" data-oi="' + oi + '"><span class="ex-opt-dot" style="border-radius:3px"></span><div class="ex-opt-text ex-fld-edit" contenteditable="true">' + escapeHtml(o) + '</div><span class="ex-q-del ex-opt-del ex-coach-only" title="Quitar campo">✕</span></div>').join('') +
+        '<button type="button" class="ex-add-q ex-add-fld ex-coach-only">+ Agregar campo</button></div>';
+    }
+    if(q.type === 'scale'){ return '<div class="ex-hint">La alumna elige un número del 1 al 10.</div>'; }
+    if(q.type === 'section'){ return '<div class="ex-sec-desc" contenteditable="true" data-ph="Descripción de esta parte (opcional)">' + escapeHtml(q.desc || '') + '</div>'; }
+    return '';
+  }
   async function renderCoachingExercises(month){
     const wrap = document.getElementById('coaching-month-exercises');
-    const addBtn = document.getElementById('add-coaching-exercises-btn');
     if(!wrap) return;
     wrap.innerHTML = '';
     const isCoach = currentRole === 'coach';
@@ -6396,28 +7108,24 @@
     sets.forEach(({x, i}) => {
       if(!Array.isArray(x.questions)) x.questions = [];
       const card = document.createElement('div');
-      card.className = 'ex-set';
+      card.className = 'ex-set' + (x.style === 'carta' ? ' ex-carta' : '');
+      const nums = exNumbers(x);
       const qHtml = x.questions.map((q, qi) => {
         if(isCoach){
-          return '<div class="ex-q" data-qi="' + qi + '"><div class="ex-q-row"><span class="ex-q-num">' + (qi+1) + '</span>' +
+          const isSec = q.type === 'section';
+          return '<div class="ex-q' + (isSec ? ' ex-q-sec' : '') + '" data-qi="' + qi + '"><div class="ex-q-row"><span class="ex-q-num">' + (isSec ? '§' : escapeHtml(nums[qi])) + '</span>' +
             '<div class="ex-q-text" contenteditable="true">' + escapeHtml(q.text) + '</div>' +
-            '<span class="ex-q-del ex-coach-only" title="Quitar pregunta">✕</span></div>' +
-            '<select class="ex-q-type ex-coach-only"><option value="text"' + (q.type === 'choice' ? '' : ' selected') + '>Respuesta escrita</option><option value="choice"' + (q.type === 'choice' ? ' selected' : '') + '>Opción múltiple</option></select>' +
-            (q.type === 'choice' ? '<div class="ex-opts-edit' + (q.multi ? ' multi' : '') + '">' +
-              (q.options || []).map((o, oi) => '<div class="ex-opt-row" data-oi="' + oi + '"><span class="ex-opt-dot"></span><div class="ex-opt-text" contenteditable="true">' + escapeHtml(o) + '</div><span class="ex-q-del ex-opt-del ex-coach-only" title="Quitar opción">✕</span></div>').join('') +
-              '<button type="button" class="ex-add-q ex-add-opt ex-coach-only">+ Agregar opción</button>' +
-              '<label class="ex-opts-multi ex-coach-only"><input type="checkbox" class="ex-multi-cb"' + (q.multi ? ' checked' : '') + '> Se pueden elegir varias opciones</label></div>' : '') +
-            '</div>';
+            '<span class="ex-q-del ex-coach-only" title="Quitar">✕</span></div>' +
+            '<select class="ex-q-type ex-coach-only">' +
+              [['text','Respuesta escrita'],['choice','Opción múltiple'],['scale','Escala del 1 al 10'],['fields','Varios campos (tabla)'],['section','Título de una parte']].map(([v,l]) => '<option value="' + v + '"' + ((q.type || 'text') === v ? ' selected' : '') + '>' + l + '</option>').join('') +
+            '</select>' + exCoachExtras(q) + '</div>';
+        }
+        if(q.type === 'section'){
+          return '<div class="ex-part"><div class="ex-part-title">' + escapeHtml(q.text) + '</div>' + (q.desc ? '<div class="ex-part-desc">' + escapeHtml(q.desc) + '</div>' : '') + '</div>';
         }
         const prev = myAnswers[x.id + '|' + q.id];
-        return '<div class="ex-q" data-qid="' + escapeHtml(q.id) + '"><div class="ex-q-row"><span class="ex-q-num">' + (qi+1) + '</span>' +
-          '<div class="ex-q-text">' + escapeHtml(q.text) + '</div></div>' +
-          (q.type === 'choice'
-            ? (q.multi ? '<div class="ex-hint">Podés elegir más de una.</div>' : '') + '<div class="ex-choices" data-multi="' + (q.multi ? '1' : '') + '">' + (q.options || []).map(o => {
-                const chosen = prev ? prev.text.split('\n').includes(o) : false;
-                return '<label class="ex-choice"><input class="client-input" type="' + (q.multi ? 'checkbox' : 'radio') + '" name="q_' + escapeHtml(x.id + '_' + q.id) + '" value="' + escapeHtml(o) + '"' + (chosen ? ' checked' : '') + '><span>' + escapeHtml(o) + '</span></label>';
-              }).join('') + '</div>'
-            : '<textarea class="ex-answer client-input" rows="3" placeholder="Escribí tu respuesta acá…">' + escapeHtml(prev ? prev.text : '') + '</textarea>') + '</div>';
+        return '<div class="ex-q" data-qi="' + qi + '"><div class="ex-q-row"><span class="ex-q-num">' + escapeHtml(nums[qi]) + '</span>' +
+          '<div class="ex-q-text">' + escapeHtml(q.text) + '</div></div>' + exStudentInput(x, q, prev) + '</div>';
       }).join('');
       let whoHtml = '';
       if(isCoach){
@@ -6428,17 +7136,19 @@
           '<label class="ex-who-all"><input type="checkbox" class="ex-all-cb" ' + (all ? 'checked' : '') + '> Todas las alumnas (también las que se sumen después)</label>' +
           '<div class="ex-who-list" style="' + (all ? 'display:none' : '') + '">' +
             '<div class="video-assign-tools"><button type="button" class="video-assign-link" data-act="all">Marcar todas</button><button type="button" class="video-assign-link" data-act="none">Ninguna</button></div>' +
-            '<div class="video-assign-list">' + rows + '</div></div></div>';
+            '<div class="video-assign-list">' + rows + '</div></div>' +
+          (all ? '' : ((x.assignedTo || []).length ? '' : '<p class="ex-hint" style="margin-left:0;color:#A8446E">Por ahora no se los asignaste a nadie: ninguna alumna lo ve.</p>')) + '</div>';
       }
       card.innerHTML =
-        '<span class="ex-num">' + (sets.findIndex(z => z.x === x) + 1) + '</span>' +
-        '<div class="ex-set-kicker">' + escapeHtml(month.label || 'Mes') + (sets.length > 1 ? ' · Ejercicio ' + (sets.indexOf(sets.find(z => z.x === x)) + 1) + ' de ' + sets.length : '') + '</div>' +
+        (x.style === 'carta' ? '<div class="carta-ribbon">✉ Una carta para vos</div>' : '') +
+        '<span class="ex-num">' + (x.style === 'carta' ? '✉' : x.tag ? escapeHtml((String(x.tag).match(/\d+/) || [''])[0] || (sets.findIndex(z => z.x === x) + 1)) : (sets.findIndex(z => z.x === x) + 1)) + '</span>' +
+        '<div class="ex-set-kicker">' + escapeHtml(month.label || 'Mes') + (x.tag ? ' · ' + escapeHtml(x.tag) : '') + (!x.tag && sets.length > 1 ? ' · Ejercicio ' + (sets.indexOf(sets.find(z => z.x === x)) + 1) + ' de ' + sets.length : '') + '</div>' +
         (isCoach
           ? '<div class="book-title" contenteditable="true" data-field="title">' + escapeHtml(x.title || '') + '</div><div class="book-desc" contenteditable="true" data-field="intro">' + escapeHtml(x.intro || '') + '</div>'
           : '<div class="book-title">' + escapeHtml(x.title || '') + '</div>' + (x.intro ? '<div class="book-desc">' + escapeHtml(x.intro) + '</div>' : '')) +
         '<div class="ex-chips">' + exChipsHtml(x, isCoach) + '</div>' +
         qHtml +
-        (isCoach ? '<button type="button" class="ex-add-q ex-coach-only">+ Agregar pregunta</button>' : '<div class="ex-actions"><button type="button" class="ex-send">Enviar mis respuestas</button><span class="ex-status"></span></div>') +
+        (isCoach ? '<button type="button" class="ex-add-q ex-add-main ex-coach-only">+ Agregar pregunta</button>' : '<div class="ex-actions"><button type="button" class="ex-send">' + escapeHtml(x.sendLabel || 'Enviar mis respuestas') + '</button><span class="ex-status"></span></div>') +
         whoHtml +
         (isCoach ? '<span class="book-remove">Eliminar ejercicios</span>' : '');
       wrap.appendChild(card);
@@ -6446,32 +7156,39 @@
       if(isCoach){
         card.querySelectorAll('[data-field]').forEach(el => el.addEventListener('blur', () => { x[el.dataset.field] = el.textContent.trim(); saveState(); }));
         card.querySelectorAll('.ex-q').forEach(row => {
-          const qi = +row.dataset.qi;
-          row.querySelector('.ex-q-text').addEventListener('blur', e => { x.questions[qi].text = e.target.textContent.trim(); saveState(); });
-          const q = x.questions[qi];
+          const qi = +row.dataset.qi, q = x.questions[qi];
+          row.querySelector('.ex-q-text').addEventListener('blur', e => { q.text = e.target.textContent.trim(); saveState(); });
           row.querySelector('.ex-q-type').addEventListener('change', e => {
             q.type = e.target.value;
             if(q.type === 'choice' && (!Array.isArray(q.options) || !q.options.length)) q.options = ['Opción 1', 'Opción 2', 'Opción 3'];
+            if(q.type === 'fields' && (!Array.isArray(q.fields) || !q.fields.length)) q.fields = ['Campo 1', 'Campo 2'];
             saveState(); renderCoachingMonths();
           });
+          const listKey = q.type === 'fields' ? 'fields' : 'options';
           row.querySelectorAll('.ex-opt-row').forEach(orow => {
             const oi = +orow.dataset.oi;
-            orow.querySelector('.ex-opt-text').addEventListener('blur', e => { q.options[oi] = e.target.textContent.trim() || q.options[oi]; saveState(); });
+            orow.querySelector('.ex-opt-text').addEventListener('blur', e => { q[listKey][oi] = e.target.textContent.trim() || q[listKey][oi]; saveState(); });
             orow.querySelector('.ex-opt-del').addEventListener('click', () => {
-              if(q.options.length <= 2){ showAppNotice('Dejá al menos 2 opciones.', false); return; }
-              q.options.splice(oi, 1); saveState(); renderCoachingMonths();
+              if(q[listKey].length <= (listKey === 'options' ? 2 : 1)){ showAppNotice('No se puede dejar vacío.', false); return; }
+              q[listKey].splice(oi, 1); saveState(); renderCoachingMonths();
             });
           });
           const addOpt = row.querySelector('.ex-add-opt');
           if(addOpt) addOpt.addEventListener('click', () => { q.options.push('Nueva opción'); saveState(); renderCoachingMonths(); });
+          const addFld = row.querySelector('.ex-add-fld');
+          if(addFld) addFld.addEventListener('click', () => { q.fields.push('Nuevo campo'); saveState(); renderCoachingMonths(); });
           const multiCb = row.querySelector('.ex-multi-cb');
           if(multiCb) multiCb.addEventListener('change', () => { q.multi = multiCb.checked; saveState(); renderCoachingMonths(); });
+          const otherCb = row.querySelector('.ex-other-cb-edit');
+          if(otherCb) otherCb.addEventListener('change', () => { q.other = otherCb.checked; saveState(); renderCoachingMonths(); });
+          const sd = row.querySelector('.ex-sec-desc');
+          if(sd) sd.addEventListener('blur', () => { q.desc = sd.textContent.trim(); saveState(); });
           row.querySelector('.ex-q-del').addEventListener('click', () => {
-            if(!confirm('¿Quitar esta pregunta?')) return;
+            if(!confirm('¿Quitar esto?')) return;
             x.questions.splice(qi, 1); saveState(); renderCoachingMonths();
           });
         });
-        card.querySelector('.ex-add-q').addEventListener('click', () => {
+        card.querySelector('.ex-add-main').addEventListener('click', () => {
           x.questions.push({ id: exId('q'), text: 'Nueva pregunta' }); saveState(); renderCoachingMonths();
         });
         card.querySelector('.book-remove').addEventListener('click', () => {
@@ -6479,7 +7196,7 @@
           month.exercises.splice(i, 1); saveState(); renderCoachingMonths();
         });
         const allCb = card.querySelector('.ex-all-cb'), list = card.querySelector('.ex-who-list');
-        allCb.addEventListener('change', () => { x.forAll = allCb.checked; list.style.display = allCb.checked ? 'none' : ''; saveState(); });
+        allCb.addEventListener('change', () => { x.forAll = allCb.checked; list.style.display = allCb.checked ? 'none' : ''; saveState(); renderCoachingMonths(); });
         card.querySelectorAll('.ex-who-list .video-assign-item input').forEach(cb => cb.addEventListener('change', () => {
           if(!Array.isArray(x.assignedTo)) x.assignedTo = [];
           const pos = x.assignedTo.indexOf(cb.value);
@@ -6491,14 +7208,17 @@
         }));
       } else {
         const sendBtn = card.querySelector('.ex-send'), status = card.querySelector('.ex-status');
-        const last = x.questions.map(q => myAnswers[x.id + '|' + q.id]).filter(Boolean).map(a => a.at).sort().pop();
+        const real = exReal(x);
+        const last = real.map(q => myAnswers[x.id + '|' + q.id]).filter(Boolean).map(a => a.at).sort().pop();
         if(last) { status.textContent = 'Enviado ✓ ' + new Date(last).toLocaleDateString('es-AR', { day:'numeric', month:'long' }); status.classList.add('ok'); }
+        card.querySelectorAll('.ex-other-txt').forEach(t => t.addEventListener('input', () => { const cb = t.closest('label').querySelector('.ex-other-cb'); if(cb && t.value.trim()) cb.checked = true; }));
+        card.querySelectorAll('.ex-other-txt').forEach(t => t.addEventListener('click', e => e.stopPropagation()));
         sendBtn.addEventListener('click', async () => {
           const rows = [];
-          card.querySelectorAll('.ex-q').forEach((row, qi) => {
-            const q = x.questions[qi];
+          card.querySelectorAll('.ex-q').forEach(row => {
+            const q = x.questions[+row.dataset.qi]; if(!q || q.type === 'section') return;
             rows.push({ user_id: currentUser.id, set_id: x.id, question_id: q.id, month_label: month.label || '', set_title: x.title || '', question_text: q.text || '',
-              answer: (q.type === 'choice' ? [...row.querySelectorAll('.ex-choice input:checked')].map(i => i.value).join('\n') : row.querySelector('textarea').value.trim()), updated_at: new Date().toISOString() });
+              answer: exCollect(row, q), updated_at: new Date().toISOString() });
           });
           const filled = rows.filter(r => r.answer);
           if(!filled.length){ status.classList.remove('ok'); status.textContent = 'Respondé al menos una pregunta.'; return; }
@@ -6509,7 +7229,9 @@
             const empties = rows.filter(r => !r.answer && myAnswers[r.set_id + '|' + r.question_id]);
             for(const r of empties){ await sb.from('exercise_answers').delete().eq('user_id', currentUser.id).eq('set_id', r.set_id).eq('question_id', r.question_id); delete myAnswers[r.set_id + '|' + r.question_id]; }
             filled.forEach(r => { myAnswers[r.set_id + '|' + r.question_id] = { text: r.answer, at: r.updated_at }; });
-            status.classList.add('ok'); status.textContent = 'Enviado ✓ Gracias, tu coach ya puede verlo.';
+            const faltan = real.length - filled.length;
+            status.classList.add('ok');
+            status.textContent = 'Enviado ✓ ' + (x.thanks || 'Gracias, tu coach ya puede verlo.') + (faltan > 0 ? ' (Te quedaron ' + faltan + ' sin responder; podés volver cuando quieras.)' : '');
             const chipBox = card.querySelector('.ex-chips'); if(chipBox) chipBox.innerHTML = exChipsHtml(x, false);
             renderCoachingMonthTabs();
             showAppNotice('Respuestas enviadas ✓', true);
@@ -6542,8 +7264,13 @@
       const ex = Array.isArray(months[mi].exercises) ? months[mi].exercises : [];
       for(let si = 0; si < ex.length; si++){
         if(ex[si].id === setId){
-          const qi = (ex[si].questions || []).findIndex(q => q.id === qId);
-          return { mi, si, monthLabel: months[mi].label, setTitle: ex[si].title, qi, qTotal: (ex[si].questions || []).length, current: ex[si] };
+          const all = ex[si].questions || [];
+          const raw = all.findIndex(q => q.id === qId);
+          let part = '';
+          for(let k = raw; k >= 0; k--){ if(all[k].type === 'section'){ part = all[k].text; break; } }
+          const nums = exNumbers(ex[si]);
+          const hasCustom = all.some(q => q.n !== undefined && q.n !== '');
+          return { mi, si, monthLabel: months[mi].label, setTitle: ex[si].title, qi: raw, qNum: raw >= 0 ? nums[raw] : '?', hasCustom, part, qTotal: exReal(ex[si]).length, current: ex[si] };
         }
       }
     }
@@ -6579,7 +7306,7 @@
     renderRespuestas();
   }
   function rspPlainText(name, email, block){
-    return name + ' (' + email + ')\n' + block.head + '\n' + block.when + '\n' + block.rows.map(r => '\n' + r.label + ': ' + r.q + '\n→ ' + r.a).join('\n');
+    return name + ' (' + email + ')\n' + block.head + '\n' + block.when + '\n' + block.rows.map(r => '\n' + (r.part ? '[' + r.part + '] ' : '') + r.label + ': ' + r.q + '\n→ ' + r.a).join('\n');
   }
   function renderRespuestas(){
     const list = document.getElementById('rsp-list');
@@ -6615,13 +7342,13 @@
         const edited = (new Date(last) - new Date(first)) > 60000;
         const total = loc ? loc.qTotal : xs.length;
         const when = 'Enviado: ' + rspFmtDate(first, true) + (edited ? ' · Editado: ' + rspFmtDate(last, true) : '') + ' · ' + xs.length + ' de ' + total + ' preguntas respondidas';
-        const blockRows = xs.map(x => ({ label: 'Pregunta ' + (x.loc && x.loc.qi >= 0 ? (x.loc.qi + 1) : '?') + (x.loc ? ' de ' + x.loc.qTotal : ''), q: x.r.question_text || '', a: x.r.answer || '' }));
+        const blockRows = xs.map(x => ({ label: (x.loc && /^P\d+$/.test(String(x.loc.qNum)) ? 'Tabla de pausas' : 'Pregunta ' + (x.loc ? x.loc.qNum : '?') + (x.loc && !x.loc.hasCustom ? ' de ' + x.loc.qTotal : '')), part: x.loc ? x.loc.part : '', q: x.r.question_text || '', a: x.r.answer || '' }));
         const head = monthNum + monthLabel + ' · Bloque: ' + setTitle + (loc ? '' : ' (bloque eliminado o renombrado)');
         const key = uid + '|' + sid; rspCopyBlocks[key] = rspPlainText(name, email, { head, when, rows: blockRows });
         return '<div class="rsp-set"><span class="rsp-badge">' + escapeHtml(monthNum + monthLabel) + '</span>' +
           '<div class="rsp-set-title">' + escapeHtml(setTitle) + '</div>' +
           '<div class="rsp-set-meta">' + escapeHtml(when) + '</div>' +
-          blockRows.map(r => '<div class="rsp-qn">' + escapeHtml(r.label) + '</div><div class="sol-q">' + escapeHtml(r.q) + '</div><div class="sol-a">' + escapeHtml(r.a || '—') + '</div>').join('') +
+          blockRows.map((r, ri) => (r.part && (ri === 0 || blockRows[ri-1].part !== r.part) ? '<div class="rsp-part">' + escapeHtml(r.part) + '</div>' : '') + '<div class="rsp-qn">' + escapeHtml(r.label) + '</div><div class="sol-q">' + escapeHtml(r.q) + '</div><div class="sol-a">' + escapeHtml(r.a || '—') + '</div>').join('') +
           '<button type="button" class="fu-btn rsp-copy" data-copy="' + escapeHtml(key) + '">Copiar estas respuestas</button></div>';
       }).join('');
       return '<div class="rsp-card"><div class="rsp-who"><b>' + escapeHtml(name) + '</b><span>' + escapeHtml(email) + '</span><span>' + byStudent[uid].length + (byStudent[uid].length === 1 ? ' respuesta' : ' respuestas') + '</span></div>' + body + '</div>';
